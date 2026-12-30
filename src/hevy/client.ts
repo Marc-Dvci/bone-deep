@@ -78,7 +78,7 @@ async function pages<T extends Page>(
     for (let n = rest.shift(); n !== undefined; n = rest.shift())
       onPage(await ask<T>(url(n)), ++done, first.page_count);
   };
-  await Promise.all(Array.from({ length: 4 }, worker));
+  await Promise.all(Array.from({ length: 6 }, worker));
 }
 
 export async function workouts(onPage: (list: HevyWorkout[], done: number, of: number) => void): Promise<void> {

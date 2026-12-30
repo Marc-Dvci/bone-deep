@@ -65,9 +65,9 @@ export function useLog() {
     const now = () => [...byId.values()].sort((a, b) => b.start - a.start);
     setLog({ ...base, unit: usable?.unit ?? "kg", sessions: usable?.sessions ?? [], progress: usable ? undefined : 0 });
     try {
-      const custom = new Map((await hevy.customExercises()).map((t) => [t.id, classify(t.title, t.equipment)]));
+      const [own, unit] = await Promise.all([hevy.customExercises(), hevy.weightUnit()]);
+      const custom = new Map(own.map((t) => [t.id, classify(t.title, t.equipment)]));
       const convert = (w: HevyWorkout) => toSession(w, (id, title) => known[id] ?? custom.get(id) ?? classify(title));
-      const unit = await hevy.weightUnit();
       if (usable) {
         const { updated, deleted } = await hevy.changes(usable.synced);
         for (const w of updated) byId.set(w.id, convert(w));
