@@ -103,5 +103,5 @@ export function useLog() {
     localStorage.removeItem(BODY);
     setLog(example(true));
   };
-  return { log, setBody, leave, retry: () => void load() };
+  return { log, setBody, leave, retry: () => void load(), showExample: () => setLog(example(true)) };
 }

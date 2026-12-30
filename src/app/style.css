@@ -108,6 +108,9 @@ button {
 .soft {
   background: var(--field);
 }
+.start {
+  justify-self: start;
+}
 .link {
   padding: 0;
   border: 0;

@@ -34,9 +34,11 @@ interface Props {
   chosen?: Site;
   onChoose: (site: Site | undefined) => void;
   label: string;
+  /** Without a body weight or a workout, the film shows a skeleton and no figures. */
+  blank?: boolean;
 }
 
-export function FilmView({ skeleton, reading, chosen, onChoose, label }: Props) {
+export function FilmView({ skeleton, reading, chosen, onChoose, label, blank }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const film = useRef<Film>(undefined);
@@ -95,19 +97,21 @@ export function FilmView({ skeleton, reading, chosen, onChoose, label }: Props) 
 
   return (
     <div className="film" ref={box}>
-      <canvas ref={canvas} role="img" aria-label={describe(reading)} />
+      <canvas ref={canvas} role="img" aria-label={blank ? "X-ray of a skeleton" : describe(reading)} />
       <span className="lead" aria-hidden="true">
         R
       </span>
-      <span className="stamp">
-        28 days to
-        <br />
-        {label}
-      </span>
+      {!blank && (
+        <span className="stamp">
+          28 days to
+          <br />
+          {label}
+        </span>
+      )}
       {(failed || skeleton === "failed") && (
         <p className="film-failed">This browser can't draw the film. The readings beside it are complete.</p>
       )}
-      {!chosen && size[0] > 0 && (
+      {!blank && !chosen && size[0] > 0 && (
         <div className="marks">
           {SITES.map((site) => {
             const p = place(site);
@@ -122,7 +126,7 @@ export function FilmView({ skeleton, reading, chosen, onChoose, label }: Props) 
               >
                 <i />
                 <span>
-                  {NAMES[site]} <b>{best ? inSteps(best.steps) : "nothing"}</b>
+                  {NAMES[site]} <b>{best ? inSteps(best.steps) : "not reached"}</b>
                 </span>
               </button>
             );

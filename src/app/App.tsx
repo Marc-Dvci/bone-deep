@@ -38,7 +38,7 @@ function signInNotice(): string | undefined {
 }
 
 export function App() {
-  const { log, setBody, leave, retry } = useLog();
+  const { log, setBody, leave, retry, showExample } = useLog();
   const [notice] = useState(signInNotice);
   const skeleton = useSkeleton();
   const [site, setSite] = useState<Site>();
@@ -61,6 +61,8 @@ export function App() {
     [isToday, quiet, sessions, bodyKg, now],
   );
   if (!reading || !says) return null;
+  const reads = log.progress !== undefined;
+  const blank = log.mine && (!log.bodyKg || says.kind === "empty");
 
   return (
     <>
@@ -78,6 +80,7 @@ export function App() {
             chosen={site}
             onChoose={setSite}
             label={day(reading.end, !isToday)}
+            blank={blank}
           />
           <div className="wedge" aria-hidden="true">
             <i />
@@ -91,12 +94,19 @@ export function App() {
             <BodyWeight log={log} onSet={setBody} />
           ) : (
             <>
-              <h1>{sentence(says, reading.end)}</h1>
+              <h1 aria-live="polite">
+                {reads
+                  ? `Reading your history, ${Math.round((log.progress ?? 0) * 100)}%`
+                  : sentence(says, reading.end)}
+              </h1>
               {notice && !log.mine && <p role="alert">{notice}</p>}
-              {log.progress !== undefined && (
-                <p className="quiet" role="status">
-                  Reading your history, {Math.round(log.progress * 100)}%
-                </p>
+              {blank && !reads && (
+                <>
+                  <p>Log a workout in Hevy and come back, or see what a year of training looks like.</p>
+                  <button className="main start" onClick={showExample}>
+                    Open the example log
+                  </button>
+                </>
               )}
               {log.failed && (
                 <p role="alert">
@@ -106,7 +116,7 @@ export function App() {
                   </button>
                 </p>
               )}
-              {advice && log.progress === undefined && (
+              {advice && !reads && (
                 <Change
                   key={`${advice.lift.template}${advice.workout}`}
                   advice={advice}
@@ -115,13 +125,17 @@ export function App() {
                   connected={log.mine}
                 />
               )}
-              <Bones reading={reading} unit={log.unit} open={site} onOpen={setSite} />
-              <Strip skeleton={skeleton} readings={readings} chosen={chosen} onChoose={setPast} />
-              <p className="about">
-                Walking is the yardstick: 1× is the force this bone takes at each step. Bone answers to loads beyond
-                what it meets every day, so a set counts as strong from 2×. The film shows the force of your sets, and
-                only a scan shows density.
-              </p>
+              {!blank && (
+                <>
+                  <Bones reading={reading} unit={log.unit} open={site} onOpen={setSite} />
+                  <Strip skeleton={skeleton} readings={readings} chosen={chosen} onChoose={setPast} />
+                  <p className="about">
+                    Walking is the yardstick: 1× is the force this bone takes at each step. Bone answers to loads beyond
+                    what it meets every day, so a set counts as strong from 2×. The film shows the force of your sets,
+                    and only a scan shows density.
+                  </p>
+                </>
+              )}
             </>
           )}
         </div>

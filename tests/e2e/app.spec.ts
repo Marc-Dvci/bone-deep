@@ -125,7 +125,7 @@ test.describe("a connected account", () => {
     ...Array.from({ length: 11 }, (_, i) => workout(30 + i, "Lower", "D04AC939", "Squat (Barbell)", 120)),
   ];
 
-  async function connect(page: Page, over: Partial<{ failAfter: number; saveStatus: number }> = {}) {
+  async function connect(page: Page, over: Partial<{ failAfter: number; saveStatus: number; empty: boolean }> = {}) {
     const saved: unknown[] = [];
     let connected = true;
     await page.route("**/api/session", (r) =>
@@ -144,6 +144,7 @@ test.describe("a connected account", () => {
         return r.fulfill({ status: over.saveStatus ?? 201, json: {} });
       }
       if (url.pathname.endsWith("/workouts")) {
+        if (over.empty) return r.fulfill({ json: { page: 1, page_count: 0, workouts: [] } });
         if (over.failAfter && n > over.failAfter) return r.fulfill({ status: 404, json: {} });
         return r.fulfill({ json: { page: n, page_count: 2, workouts: log.slice((n - 1) * 10, n * 10) } });
       }
@@ -217,6 +218,17 @@ test.describe("a connected account", () => {
         },
       },
     ]);
+  });
+
+  test("welcomes an account without workouts, and opens the example", async ({ page }) => {
+    await connect(page, { empty: true });
+    await expect(page.locator(".mark")).toHaveCount(0);
+    await page.getByLabel("Body weight in kilograms").fill("80");
+    await page.getByRole("button", { name: "Show my X-ray" }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("No workouts yet");
+    await expect(page.locator(".bone, .mark, .strip button")).toHaveCount(0);
+    await page.getByRole("button", { name: "Open the example log" }).click();
+    await expect(page.locator(".mark")).toHaveCount(3);
   });
 
   test("explains a full routine list", async ({ page }) => {
