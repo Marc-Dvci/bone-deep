@@ -96,9 +96,12 @@ export function useLog() {
     setLog((l) => ({ ...l, bodyKg }));
   };
   const leave = async () => {
-    await hevy.disconnect();
-    await forget();
-    setLog(example(true));
+    try {
+      await hevy.disconnect();
+    } finally {
+      await forget();
+      setLog(example(true));
+    }
   };
   return { log, setBody, leave, retry: () => void load(), showExample: () => setLog(example(true)) };
 }

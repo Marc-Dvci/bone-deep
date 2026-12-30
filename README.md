@@ -12,7 +12,7 @@
 
 Every gym app colours in your muscles. The bones underneath feel your training too, and they feel it very differently. A leg press at your full body weight loads your hips
 [14 to 25% less than walking](https://pubmed.ncbi.nlm.nih.gov/35402408/) does, as seven people with force sensors in an artificial hip have shown. A bent-over row
-hardly looks like a leg exercise, and yet it does more for them.
+hardly looks like a leg exercise, and yet with 40 kg on the bar it does more for them.
 
 Connect Hevy and you get an X-ray of a skeleton, lit by your own sets. It says in one sentence which bone has gone quiet, and which of your own lifts would wake it up.
 
@@ -35,9 +35,9 @@ older ones follow. The page also opens on an example log, without an account.
 1. The server signs you in with Hevy and passes your requests on. It stores nothing: the sign-in lives in an encrypted cookie in your browser.
 2. Your browser reads the workouts, newest first, and keeps them on your device. The next visit only asks Hevy for what changed.
 3. Each set becomes a force on the lower spine, the hips and the shins, next to the force of walking ([`src/core`](src/core)).
-4. The picture lights each bone by the highest force of the last 28 days, and the strip below holds one small film for every month.
-5. For the first bone that has gone two weeks without a strong set, Bone Deep looks through your own lifts and picks the one that loads it hardest, at a weight your log
-   supports. It places that lift in the workout where you used to do it. One press shows the new routine, and a second one saves it to Hevy. It starts from your
+4. The picture lights each bone by the highest force of the last 28 days, and the strip below holds one small film for each of the last 24 months.
+5. For the first bone without a strong set in two weeks, Bone Deep looks through your own lifts and picks the one that loads it hardest, at a weight your log
+   supports. It places that lift in the workout where you used to do it, or else in your latest one. One press shows the new routine, and a second one saves it to Hevy. It starts from your
    routine of that name or, if you log without routines, from your last workout. What you had stays as it was.
 
 | Hevy API | What it does here |
@@ -69,7 +69,7 @@ npm start              # http://localhost:8787
 
 | Kind | Tests | What they cover |
 |---|---|---|
-| Unit | 60 | Forces against published studies, the reading, the advice, the routine, the words |
+| Unit | 62 | Forces against published studies, the reading, the advice, the routine, the words |
 | Integration | 19 | Sign-in, the encrypted session, the short list of Hevy calls the server passes on |
 | Browser | 20 | The built page at five sizes and in distant time zones, a ten-year history, the routine, axe-core accessibility rules |
 

@@ -9,7 +9,7 @@
    "spine": {
     "body": 2,
     "external": 5,
-    "basis": "studied",
+    "basis": "near",
     "source": "squatSpine"
    },
    "hip": {
@@ -209,14 +209,14 @@
    "hip": {
     "body": 2.69,
     "external": 1.6,
-    "basis": "lever",
-    "source": "lever"
+    "basis": "near",
+    "source": "walkHip"
    },
    "shin": {
     "body": 2.61,
     "external": 1.4,
-    "basis": "lever",
-    "source": "lever"
+    "basis": "near",
+    "source": "knee"
    }
   },
   "shrug": {
@@ -358,7 +358,7 @@
     "body": 2.69,
     "external": 0,
     "basis": "studied",
-    "source": "stairs"
+    "source": "walkHip"
    },
    "shin": {
     "body": 2.61,
@@ -432,6 +432,10 @@
   "walkSpine": {
    "text": "Cappozzo 1984, walking at several speeds: 1.0 to 2.5 body weights at L3-L4",
    "url": "https://pubmed.ncbi.nlm.nih.gov/6481513/"
+  },
+  "walkHip": {
+   "text": "Mean of three studies with force sensors in an artificial hip: Bergmann 2001 (2.38 body weights), Schwachmeyer 2013 (2.66), Haffer 2022 (3.03)",
+   "url": "/method.html#walking"
   },
   "squatSpine": {
    "text": "Cappozzo 1985, half-squats with 0.8 to 1.6 body weights on the bar: 6 to 10 body weights at L3-L4",

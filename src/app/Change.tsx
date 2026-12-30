@@ -69,6 +69,7 @@ export function Change({ advice, now, unit, connected }: Props) {
   const base =
     step.at === "choose" || step.at === "saving" ? step.list.find((b) => b.routine.id === step.id) : undefined;
   const copy = base && withLift(base.routine, lift);
+  const known = base?.routine.exercises.some((e) => e.exercise_template_id === lift.template);
 
   return (
     <section className="change" aria-labelledby="change-title">
@@ -111,7 +112,7 @@ export function Change({ advice, now, unit, connected }: Props) {
           <ol>
             {copy.exercises.map((e, i) =>
               i === 0 ? (
-                <li key={i} className="new">
+                <li key={i} className={known ? "new known" : "new"}>
                   {lift.title}, {SETS} × {lift.reps}
                   {at}
                 </li>

@@ -28,6 +28,10 @@ const sources = {
     text: "Cappozzo 1984, walking at several speeds: 1.0 to 2.5 body weights at L3-L4",
     url: "https://pubmed.ncbi.nlm.nih.gov/6481513/",
   },
+  walkHip: {
+    text: "Mean of three studies with force sensors in an artificial hip: Bergmann 2001 (2.38 body weights), Schwachmeyer 2013 (2.66), Haffer 2022 (3.03)",
+    url: "/method.html#walking",
+  },
   squatSpine: {
     text: "Cappozzo 1985, half-squats with 0.8 to 1.6 body weights on the bar: 6 to 10 body weights at L3-L4",
     url: "https://pubmed.ncbi.nlm.nih.gov/4068969/",
@@ -102,7 +106,7 @@ const walking = { spine: 1.75, hip: 2.69, shin: 2.61 };
 const haffer = (body: number, external: number) =>
   line((body / 3.03) * walking.hip, (external / 3.03) * walking.hip, "studied", "machines");
 
-const squatSpine = line(2, 5, "studied", "squatSpine"); // the straight line through 6 BW at 0.8 and 10 BW at 1.6
+const squatSpine = line(2, 5, "near", "squatSpine"); // the straight line through 6 BW at 0.8 and 10 BW at 1.6
 const kneeSquat = line(2.53, 0.6, "studied", "squatKnee"); // 2.53 BW without load (Kutzner), about 3,100 N with a twelve-repetition weight
 const kneeLike = { ...kneeSquat, basis: "near" as const };
 /** One leg does the work: hip moments of about 0.17 BW·m in lunges, and most of the weight on that leg. */
@@ -132,8 +136,9 @@ const loads: Record<string, Partial<Record<"spine" | "hip" | "shin", Line>>> = {
   press_seated: { spine: lever(spine(0, 0.03)) },
   carry: {
     spine: lever(spine(3, 0.03)),
-    hip: line(walking.hip, 1.6, "lever", "lever"),
-    shin: line(walking.shin, 1.4, "lever", "lever"),
+    // A walking step, plus somewhat less than its share for the weight in the hands.
+    hip: line(walking.hip, 1.6, "near", "walkHip"),
+    shin: line(walking.shin, 1.4, "near", "knee"),
   },
   shrug: { spine: lever(spine(5, 0.03)) },
   lunge: { spine: lever(spine(10, 0.08)), hip: oneLegHip, shin: line(3.46, 1.5, "near", "knee") },
@@ -147,7 +152,7 @@ const loads: Record<string, Partial<Record<"spine" | "hip" | "shin", Line>>> = {
   calf_seated: { shin: line(0.2, 1.7, "lever", "lever") },
   walk: {
     spine: line(walking.spine, 0, "studied", "walkSpine"),
-    hip: line(walking.hip, 0, "studied", "stairs"),
+    hip: line(walking.hip, 0, "studied", "walkHip"),
     shin: line(walking.shin, 0, "studied", "knee"),
   },
   // On the feet, the spine follows the force from the ground: about twice a walking step in running, and three times in a landing.

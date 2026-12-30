@@ -50,15 +50,23 @@ function knownLifts(sessions: NamedSession[], now: number): Lift[] {
   for (const s of sessions) {
     if (s.start > now || s.start < now - RECENT_DAYS * DAY) continue;
     for (const set of s.sets)
-      if (set.loggedKg > 0 && set.reps <= 30)
-        byTemplate.set(set.template, [...(byTemplate.get(set.template) ?? []), set]);
+      if (set.reps <= 30) byTemplate.set(set.template, [...(byTemplate.get(set.template) ?? []), set]);
   }
   return [...byTemplate].flatMap(([template, sets]) => {
     const [first] = sets;
-    const loggedKg = weightForFive(sets);
-    if (!first || loggedKg <= 0) return [];
+    if (!first) return [];
     const { title, family } = first;
-    return [{ template, title, family, reps: REPS, loggedKg, weightKg: loggedKg * (first.weightKg / first.loggedKg) }];
+    // Done without weight: the reps the lifter knows, ten at most.
+    if (sets.every((s) => s.loggedKg <= 0))
+      return [
+        { template, title, family, reps: Math.min(10, Math.max(...sets.map((s) => s.reps))), loggedKg: 0, weightKg: 0 },
+      ];
+    const loggedKg = weightForFive(sets);
+    if (loggedKg <= 0) return [];
+    const loaded = sets.find((s) => s.loggedKg > 0) ?? first;
+    return [
+      { template, title, family, reps: REPS, loggedKg, weightKg: loggedKg * (loaded.weightKg / loaded.loggedKg) },
+    ];
   });
 }
 
@@ -76,7 +84,8 @@ export function oneChange(
   starter?: Lift,
 ): Advice | undefined {
   const past = sessions.filter((s) => s.start <= now).sort((a, b) => b.start - a.start);
-  const recent = past.filter((s) => s.start > now - WINDOW_DAYS * DAY);
+  // After a month away, the latest workout is still where to start again.
+  const recent = past.filter((s, i) => i === 0 || s.start > now - WINDOW_DAYS * DAY);
   if (recent.length === 0) return undefined;
   const force = (lift: Lift) => steps(model, lift, site, bodyWeightKg);
   const [best] = knownLifts(past, now)

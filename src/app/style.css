@@ -350,6 +350,9 @@ main {
   content: " (new)";
   color: var(--press);
 }
+.preview .known::after {
+  content: " (changed)";
+}
 
 /* The three bones */
 .bones-head,

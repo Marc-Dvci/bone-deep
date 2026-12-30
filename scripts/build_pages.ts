@@ -53,17 +53,19 @@ ${body}
 </html>
 `;
 
+/** Done without weight, so the table gives them without weight. */
+const FREE = new Set(["walk", "run", "hop", "jump", "stairs"]);
 /** Force at body weight on the bar, next to walking. */
-const cell = (site: string, line?: Line) =>
+const cell = (family: string, site: string, line?: Line) =>
   line
-    ? `<td><b>${((line.body + line.external) / (model.walking[site] ?? 1)).toFixed(1)}×</b> <a href="${model.sources[line.source]?.url ?? "#levers"}">${line.basis === "near" ? "nearest" : line.basis}</a></td>`
+    ? `<td><b>${((line.body + (FREE.has(family) ? 0 : line.external)) / (model.walking[site] ?? 1)).toFixed(1)}×</b> <a href="${model.sources[line.source]?.url ?? "#levers"}">${line.basis === "near" ? "nearest" : line.basis}</a></td>`
     : "<td>–</td>";
 const rows = Object.entries(model.loads)
   .sort((a, b) => title(a[0]).localeCompare(title(b[0]), "en"))
   .map(
     ([f, l]) =>
       `        <tr><th scope="row">${title(f)}</th>${Object.keys(SITES)
-        .map((s) => cell(s, l[s]))
+        .map((s) => cell(f, s, l[s]))
         .join("")}</tr>`,
   )
   .join("\n");
@@ -75,7 +77,14 @@ writeFileSync(
     "How Bone Deep turns a set into the force on a bone, with the source of every number.",
     `      <h1>How hard did that set load your bones?</h1>
       <p>Each repetition puts a peak force on the lower spine, the hips and the shins. Bone Deep works out that force from your body weight and the weight on the bar, and
-      sets it next to walking, because walking is what these bones meet all day. At 1×, a repetition does what a step does. A set counts as strong from 2×.</p>
+      sets it next to walking, because walking is what these bones meet all day. At 1×, a repetition does what a step does. Bone answers to loads
+      <a href="https://pubmed.ncbi.nlm.nih.gov/9823445/">beyond its daily ones</a>, so Bone Deep draws its line for a strong set at 2×, well clear of a step.</p>
+      <p id="walking">A walking step puts 1.75 body weights on the lower spine, 2.69 on the hips and 2.61 on the shins. The figure for the hips is the mean of three studies with force sensors
+      inside an artificial hip: <a href="https://pubmed.ncbi.nlm.nih.gov/11410170/">2.38</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/24204977/">2.66</a> and
+      <a href="https://pubmed.ncbi.nlm.nih.gov/35402408/">3.03</a>.</p>
+      <p>Warm-up sets count too, because a bone feels the weight whatever the set is called. When several bones are quiet, the hips come first, then the spine, then the shins: a
+      broken hip costs the most.</p>
+      <p>The weight Bone Deep proposes is 95% of what your best recent set says you can lift five times, and never more than you have already lifted.</p>
       <p>Some lifts were measured directly. Seven people with force sensors inside an artificial hip used gym machines, and a leg press at their full body weight loaded the
       hip <a href="https://pubmed.ncbi.nlm.nih.gov/35402408/">14 to 25% less than walking</a> did.</p>
       <h2 id="levers">When no study covers the lift</h2>
@@ -83,7 +92,7 @@ writeFileSync(
       times harder than the bar weighs, and the spine takes the sum. The same reasoning gives the force at the hip. This lever model finds the 3,200 N that
       <a href="https://pubmed.ncbi.nlm.nih.gov/21997449/">one study</a> found in a 16 kg kettlebell swing within 10%.</p>
       <h2>Every number</h2>
-      <p>Force of one repetition with your own body weight on the bar, or without weight for walking, running and rope jumping. "Nearest" means the closest
+      <p>Force of one repetition with your own body weight on the bar, or without weight for walking, running, stairs and jumps. "Nearest" means the closest
       activity studied, and a dash that there is no figure to go by.</p>
       <div class="wide"><table>
         <thead><tr><th scope="col">Exercise</th>${Object.values(SITES)
@@ -114,7 +123,7 @@ writeFileSync(
       <p>You type your body weight yourself. It stays on your device.</p>
       <h2>Where it is kept</h2>
       <p>The calculation runs in your browser, and your workouts are stored there so that the next visit is quick. The server signs you in and passes your requests to Hevy
-      without storing them. Your sign-in is kept in an encrypted cookie that only this server can read, for at most 90 days.</p>
+      without storing them. Your sign-in is kept in an encrypted cookie that only this server can read, for 90 days after your last visit.</p>
       <p>There are no ads, no analytics and no artificial intelligence service. Nothing is shared with anyone, and no data from different people is ever combined. The site
       runs on Cloudflare.</p>
       <h2>How to remove it</h2>

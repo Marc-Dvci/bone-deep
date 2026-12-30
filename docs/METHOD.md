@@ -1,7 +1,8 @@
 # How Bone Deep measures a set
 
 Bone Deep answers one question about each set in a Hevy log: how hard did it load the lower spine, the hips and the shins? The answer is given next to walking,
-because walking is the load these bones meet all day. At 1×, a repetition does what a step does. A set counts as strong from 2×.
+because walking is the load these bones meet all day. At 1×, a repetition does what a step does. Bone answers to loads beyond its daily ones[^5], so Bone Deep draws its line for a strong
+set at 2×, well clear of a step.
 
 ## From a set to a force
 
@@ -13,12 +14,20 @@ The coefficients of 28 kinds of exercise are in [`data/model.json`](../data/mode
 
 | Mark | Meaning | Example |
 |---|---|---|
-| `studied` | A study gives the force of this lift | Leg press, leg extension and leg curl, from force sensors inside seven people's artificial hips[^1] |
+| `studied` | A study gives the force of this lift | The hips in a leg press, a leg extension and a leg curl, from force sensors inside seven people's artificial hips[^1] |
 | `near` | Taken from the closest activity that was studied | The shins in a lunge, from walking down stairs with a sensor in the knee[^2] |
 | `lever` | Calculated from the levers of the body | The spine in a deadlift |
 
 Hevy's 452 built-in exercises are mapped to these kinds by their ID, so the app works in every language of Hevy. Exercises a lifter made themselves are recognised by
-name. Two dumbbells count twice, and help from an assisted machine doesn't count as load.
+name. Two dumbbells count twice, and help from an assisted machine doesn't count as load. Warm-up sets count, because a bone feels the weight whatever the set is called.
+
+Each repetition is read at its peak, so a set of five and a set of fifteen at one weight give the same number.
+
+## What to say first, and what to propose
+
+When several bones have gone two weeks without a strong set, the hips come first, then the spine, then the shins, because a broken hip costs the most. The lift proposed is the
+one, among the lifter's own of the last four months, that loads that bone hardest. Its weight is 95% of what the best recent set says for five repetitions, and never above the heaviest weight already
+lifted.
 
 ## The levers
 
@@ -36,3 +45,4 @@ The model is checked against lifts that were studied, in [`tests/unit/model.test
 [^2]: Kutzner I. et al., 2010, [PubMed](https://pubmed.ncbi.nlm.nih.gov/20537336/).
 [^3]: Cappozzo A. et al., 1985, [PubMed](https://pubmed.ncbi.nlm.nih.gov/4068969/).
 [^4]: McGill S. M., Marshall L. W., 2012, [PubMed](https://pubmed.ncbi.nlm.nih.gov/21997449/).
+[^5]: Turner C. H., 1998, the third of his rules for bone adaptation, [PubMed](https://pubmed.ncbi.nlm.nih.gov/9823445/).

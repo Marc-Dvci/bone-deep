@@ -74,8 +74,19 @@ describe("the one change", () => {
     expect(change(log)).toBeUndefined();
     expect(change(log, starter)).toMatchObject({ lift: starter, workout: "Machines", steps: 1 });
   });
-  it("forgets lifts older than four months, and has nothing to say without a workout this month", () => {
+  it("forgets lifts older than four months, and has nothing to say to an empty log", () => {
     expect(change([day(130, "Legs", set("squat", 100)), day(3, "Push", set("leg_extension", 40))])).toBeUndefined();
-    expect(change([day(40, "Legs", set("squat", 100))])).toBeUndefined();
+    expect(change([])).toBeUndefined();
+  });
+  it("starts again from the latest workout after a month away", () => {
+    expect(change([day(40, "Legs", set("squat", 100)), day(45, "Push", set("leg_extension", 40))])).toMatchObject({
+      workout: "Legs",
+      lift: { family: "squat" },
+    });
+  });
+  it("knows a lift done without weight, at the reps it was done", () => {
+    const jumps = { ...model, loads: { ...model.loads, jump: { hip: { body: 6, external: 4 } } } };
+    const log = [day(5, "Legs", set("jump", 0, 20), set("jump", 0, 8))];
+    expect(oneChange(jumps, log, "hip", 80, NOW)?.lift).toMatchObject({ family: "jump", reps: 10, loggedKg: 0 });
   });
 });

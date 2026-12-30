@@ -86,7 +86,7 @@ export function App() {
             <i />
             <span>1× walking</span>
             <span>Brighter means more force</span>
-            <span>4×</span>
+            <span>4× or more</span>
           </div>
         </div>
         <div className="right">
@@ -134,7 +134,7 @@ export function App() {
                   <p className="about">
                     1× is the force of one walking step on this bone, at {weight(bodyKg, log.unit)} of body weight. Bone
                     answers to loads beyond what it meets every day, so a set counts as strong from 2×. The picture
-                    shows the force of your sets, and only a scan shows bone density.
+                    shows the estimated force of your sets, and only a scan shows bone density.
                   </p>
                 </>
               )}
