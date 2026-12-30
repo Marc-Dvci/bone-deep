@@ -74,6 +74,12 @@ test.describe("the example log", () => {
     await expect(row).toHaveAttribute("aria-expanded", "false");
   });
 
+  test("says what happened when Hevy wasn't connected", async ({ page }) => {
+    await page.goto("/?sign-in=declined");
+    await expect(page.getByRole("alert")).toContainText("access was declined");
+    expect(new URL(page.url()).search).toBe("");
+  });
+
   test("goes back to any month", async ({ page }) => {
     await page.goto("/");
     const months = page.getByRole("group", { name: "Months" }).getByRole("button");

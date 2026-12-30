@@ -205,6 +205,8 @@ main {
   position: absolute;
   right: var(--space-4);
   bottom: var(--space-3);
+  text-align: right;
+  line-height: 1.2;
   font-size: var(--text-small);
   color: #a9c0cf;
 }

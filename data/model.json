@@ -9,7 +9,7 @@
    "spine": {
     "body": 2,
     "external": 5,
-    "basis": "measured",
+    "basis": "studied",
     "source": "squatSpine"
    },
    "hip": {
@@ -21,7 +21,7 @@
    "shin": {
     "body": 2.53,
     "external": 0.6,
-    "basis": "measured",
+    "basis": "studied",
     "source": "squatKnee"
    }
   },
@@ -271,13 +271,13 @@
    "hip": {
     "body": 2.6,
     "external": 1,
-    "basis": "measured",
+    "basis": "studied",
     "source": "stairs"
    },
    "shin": {
     "body": 3.46,
     "external": 1,
-    "basis": "measured",
+    "basis": "studied",
     "source": "knee"
    }
   },
@@ -299,13 +299,13 @@
    "hip": {
     "body": 0.59,
     "external": 1.53,
-    "basis": "measured",
+    "basis": "studied",
     "source": "machines"
    },
    "shin": {
     "body": 0.3,
     "external": 2,
-    "basis": "measured",
+    "basis": "studied",
     "source": "squatKnee"
    }
   },
@@ -313,7 +313,7 @@
    "hip": {
     "body": 0.62,
     "external": 1.24,
-    "basis": "measured",
+    "basis": "studied",
     "source": "machines"
    },
    "shin": {
@@ -327,7 +327,7 @@
    "hip": {
     "body": 0.06,
     "external": 3.82,
-    "basis": "measured",
+    "basis": "studied",
     "source": "machines"
    }
   },
@@ -351,19 +351,19 @@
    "spine": {
     "body": 1.75,
     "external": 0,
-    "basis": "measured",
+    "basis": "studied",
     "source": "walkSpine"
    },
    "hip": {
     "body": 2.69,
     "external": 0,
-    "basis": "measured",
+    "basis": "studied",
     "source": "stairs"
    },
    "shin": {
     "body": 2.61,
     "external": 0,
-    "basis": "measured",
+    "basis": "studied",
     "source": "knee"
    }
   },
@@ -377,13 +377,13 @@
    "hip": {
     "body": 5.5,
     "external": 0,
-    "basis": "measured",
+    "basis": "studied",
     "source": "jog"
    },
    "shin": {
     "body": 5.5,
     "external": 0,
-    "basis": "measured",
+    "basis": "studied",
     "source": "runKnee"
    }
   },

@@ -77,8 +77,8 @@ function Lifts({ r, unit }: { r: SiteReading; unit: Unit }) {
 }
 
 const HOW: Record<Basis, string> = {
-  measured: "Measured in",
-  near: "Taken from the closest activity measured, in",
+  studied: "From a study of this lift:",
+  near: "From the closest activity studied:",
   lever: "Calculated with a",
 };
 
@@ -87,7 +87,7 @@ function Source({ hit, site }: { hit: Hit | undefined; site: Site }) {
   if (!source) return null;
   return (
     <p className="source">
-      {hit.set.title}: {HOW[source.basis].toLowerCase()}{" "}
+      {hit.set.title}: {HOW[source.basis].replace(/^./, (c) => c.toLowerCase())}{" "}
       <a href={source.url}>{source.basis === "lever" ? "lever model of the body" : source.text}</a>
     </p>
   );

@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 interface Line {
   body: number;
   external: number;
-  basis: "measured" | "near" | "lever";
+  basis: "studied" | "near" | "lever";
   source: string;
 }
 const model = JSON.parse(readFileSync("data/model.json", "utf8")) as {
@@ -57,7 +57,7 @@ ${body}
 const cell = (site: string, line?: Line) =>
   line
     ? `<td><b>${((line.body + line.external) / (model.walking[site] ?? 1)).toFixed(1)}×</b> <a href="${model.sources[line.source]?.url ?? "#levers"}">${line.basis === "near" ? "nearest" : line.basis}</a></td>`
-    : "<td>0</td>";
+    : "<td>–</td>";
 const rows = Object.entries(model.loads)
   .sort((a, b) => title(a[0]).localeCompare(title(b[0]), "en"))
   .map(
@@ -78,13 +78,13 @@ writeFileSync(
       sets it next to walking, because walking is what these bones meet all day. At 1×, a repetition does what a step does. A set counts as strong from 2×.</p>
       <p>Some lifts were measured directly. Seven people with force sensors inside an artificial hip used gym machines, and a leg press at their full body weight loaded the
       hip <a href="https://pubmed.ncbi.nlm.nih.gov/35402408/">14 to 25% less than walking</a> did.</p>
-      <h2 id="levers">When nobody has measured the lift</h2>
+      <h2 id="levers">When no study covers the lift</h2>
       <p>Lean forward with a bar and its weight sits well in front of your spine, while the muscles that hold you up pull from about 6 cm behind it. They have to pull many
       times harder than the bar weighs, and the spine takes the sum. The same reasoning gives the force at the hip. This lever model finds the 3,200 N that
-      <a href="https://pubmed.ncbi.nlm.nih.gov/21997449/">one study</a> measured in a 16 kg kettlebell swing within 10%.</p>
+      <a href="https://pubmed.ncbi.nlm.nih.gov/21997449/">one study</a> found in a 16 kg kettlebell swing within 10%.</p>
       <h2>Every number</h2>
-      <p>Force of one repetition with your own body weight on the bar, or without weight for walking, running and rope jumping. "Nearest" means the closest activity that
-      was measured.</p>
+      <p>Force of one repetition with your own body weight on the bar, or without weight for walking, running and rope jumping. "Nearest" means the closest
+      activity studied, and a dash that there is no figure to go by.</p>
       <div class="wide"><table>
         <thead><tr><th scope="col">Exercise</th>${Object.values(SITES)
           .map((s) => `<th scope="col">${s}</th>`)

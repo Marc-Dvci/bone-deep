@@ -1,12 +1,12 @@
 /**
  * Builds data/model.json, the force of each exercise on each bone: node scripts/build_model.ts
  *
- * A line is `measured` when a study gives the force of that lift, `near` when it is taken from the closest activity that was measured,
+ * A line is `studied` when a study gives the force of that lift, `near` when it is taken from the closest activity that was measured,
  * and `lever` when it comes from the model below. Forces are in body weights (BW), and external weight is in body weights too.
  */
 import { writeFileSync } from "node:fs";
 
-type Basis = "measured" | "near" | "lever";
+type Basis = "studied" | "near" | "lever";
 interface Line {
   body: number;
   external: number;
@@ -100,10 +100,10 @@ const lever = ([body, external]: [number, number], source: keyof typeof sources 
 const walking = { spine: 1.75, hip: 2.69, shin: 2.61 };
 /** Haffer reports forces next to walking in the same people (3.03 BW), so they are carried over as a share of walking. */
 const haffer = (body: number, external: number) =>
-  line((body / 3.03) * walking.hip, (external / 3.03) * walking.hip, "measured", "machines");
+  line((body / 3.03) * walking.hip, (external / 3.03) * walking.hip, "studied", "machines");
 
-const squatSpine = line(2, 5, "measured", "squatSpine"); // the straight line through 6 BW at 0.8 and 10 BW at 1.6
-const kneeSquat = line(2.53, 0.6, "measured", "squatKnee"); // 2.53 BW without load (Kutzner), about 3,100 N with a twelve-repetition weight
+const squatSpine = line(2, 5, "studied", "squatSpine"); // the straight line through 6 BW at 0.8 and 10 BW at 1.6
+const kneeSquat = line(2.53, 0.6, "studied", "squatKnee"); // 2.53 BW without load (Kutzner), about 3,100 N with a twelve-repetition weight
 const kneeLike = { ...kneeSquat, basis: "near" as const };
 /** One leg does the work: hip moments of about 0.17 BW·m in lunges, and most of the weight on that leg. */
 const oneLegHip = line(0.17 / MUSCLE + 0.7, 0.14 / MUSCLE + 0.7, "lever", "lever");
@@ -138,23 +138,23 @@ const loads: Record<string, Partial<Record<"spine" | "hip" | "shin", Line>>> = {
   shrug: { spine: lever(spine(5, 0.03)) },
   lunge: { spine: lever(spine(10, 0.08)), hip: oneLegHip, shin: line(3.46, 1.5, "near", "knee") },
   step_up: { spine: lever(spine(15, 0.08)), hip: oneLegHip, shin: line(3.46, 1.5, "near", "knee") },
-  stairs: { hip: line(2.6, 1, "measured", "stairs"), shin: line(3.46, 1, "measured", "knee") },
+  stairs: { hip: line(2.6, 1, "studied", "stairs"), shin: line(3.46, 1, "studied", "knee") },
   hip_thrust: { spine: line(1.75, 3.3, "near", "bridge"), hip: line(3.03 / 2, 2.1, "near", "physio") },
-  leg_press: { hip: haffer(0.67, 1.72), shin: line(0.3, 2, "measured", "squatKnee") },
+  leg_press: { hip: haffer(0.67, 1.72), shin: line(0.3, 2, "studied", "squatKnee") },
   leg_extension: { hip: haffer(0.7, 1.4), shin: line(0.2, 3, "near", "squatKnee") },
   leg_curl: { hip: haffer(0.07, 4.3) },
   calf_raise: { shin: line(2.1, 2.1, "lever", "lever") },
   calf_seated: { shin: line(0.2, 1.7, "lever", "lever") },
   walk: {
-    spine: line(walking.spine, 0, "measured", "walkSpine"),
-    hip: line(walking.hip, 0, "measured", "stairs"),
-    shin: line(walking.shin, 0, "measured", "knee"),
+    spine: line(walking.spine, 0, "studied", "walkSpine"),
+    hip: line(walking.hip, 0, "studied", "stairs"),
+    shin: line(walking.shin, 0, "studied", "knee"),
   },
   // On the feet, the spine follows the force from the ground: about twice a walking step in running, and three times in a landing.
   run: {
     spine: line(2 * walking.spine, 0, "near", "walkSpine"),
-    hip: line(5.5, 0, "measured", "jog"),
-    shin: line(5.5, 0, "measured", "runKnee"),
+    hip: line(5.5, 0, "studied", "jog"),
+    shin: line(5.5, 0, "studied", "runKnee"),
   },
   hop: {
     spine: line(2 * walking.spine, 0, "near", "walkSpine"),

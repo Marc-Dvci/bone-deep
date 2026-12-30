@@ -99,7 +99,11 @@ export function FilmView({ skeleton, reading, chosen, onChoose, label }: Props) 
       <span className="lead" aria-hidden="true">
         R
       </span>
-      <span className="stamp">{label}</span>
+      <span className="stamp">
+        28 days to
+        <br />
+        {label}
+      </span>
       {(failed || skeleton === "failed") && (
         <p className="film-failed">This browser can't draw the film. The readings beside it are complete.</p>
       )}

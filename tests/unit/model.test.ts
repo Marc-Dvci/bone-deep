@@ -36,7 +36,7 @@ describe("the load table against the studies", () => {
       for (const site of Object.keys(sites) as ("spine" | "hip" | "shin")[])
         expect(sourceOf(family, site)?.url, `${family} ${site}`).toBeTruthy();
     expect(sourceOf("light", "hip")).toBeUndefined();
-    expect(sourceOf("leg_press", "hip")?.basis).toBe("measured");
+    expect(sourceOf("leg_press", "hip")?.basis).toBe("studied");
     expect(sourceOf("deadlift", "hip")?.basis).toBe("lever");
     expect(Object.keys(sources).length).toBeGreaterThan(8);
   });

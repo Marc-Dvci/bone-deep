@@ -25,8 +25,21 @@ const starter = (site: Site, bodyKg: number): Lift => {
   };
 };
 
+const NOTICES: Record<string, string> = {
+  declined: "Hevy wasn't connected, because access was declined. You can connect at any time.",
+  failed: "Hevy didn't confirm the sign-in. Please try once more.",
+  off: "This copy of Bone Deep has no Hevy sign-in. The example log works in full.",
+};
+/** What happened on the way back from Hevy, read once and cleared from the address. */
+function signInNotice(): string | undefined {
+  const why = new URLSearchParams(location.search).get("sign-in");
+  if (why) history.replaceState(null, "", location.pathname);
+  return why ? NOTICES[why] : undefined;
+}
+
 export function App() {
   const { log, setBody, leave, retry } = useLog();
+  const [notice] = useState(signInNotice);
   const skeleton = useSkeleton();
   const [site, setSite] = useState<Site>();
   const [past, setPast] = useState<number>();
@@ -64,7 +77,7 @@ export function App() {
             reading={reading}
             chosen={site}
             onChoose={setSite}
-            label={isToday ? `28 days to ${day(reading.end)}` : `28 days to ${day(reading.end, true)}`}
+            label={day(reading.end, !isToday)}
           />
           <div className="wedge" aria-hidden="true">
             <i />
@@ -79,6 +92,7 @@ export function App() {
           ) : (
             <>
               <h1>{sentence(says, reading.end)}</h1>
+              {notice && !log.mine && <p role="alert">{notice}</p>}
               {log.progress !== undefined && (
                 <p className="quiet" role="status">
                   Reading your history, {Math.round(log.progress * 100)}%
