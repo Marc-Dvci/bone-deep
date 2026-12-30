@@ -10,15 +10,15 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && vite build --config vite.worker.config.ts",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run --coverage --sequence.shuffle",
     "test:e2e": "playwright test",
-    "start": "wrangler dev --port 8787",
-    "deploy": "npm run build && wrangler deploy"
+    "start": "wrangler pages dev --port 8787",
+    "deploy": "npm run build && wrangler pages deploy --branch main"
   },
   "dependencies": {
     "react": "^19.3.1",

@@ -67,6 +67,11 @@ describe("signing in", () => {
     expect(r.headers.get("Location")).toBe("/?sign-in=failed");
   });
 
+  it("answers a link checker, which asks for the headers only", async () => {
+    expect((await call("/auth/login", { method: "HEAD" })).status).toBe(302);
+    expect((await call("/api/health", { method: "HEAD" })).status).toBe(200);
+  });
+
   it("runs without keys: the page works and sign-in is off", async () => {
     const bare = { ASSETS: env.ASSETS };
     expect(await (await call("/api/health", {}, bare)).json()).toEqual({ ok: true, signIn: false });

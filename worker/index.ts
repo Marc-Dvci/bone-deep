@@ -149,7 +149,8 @@ async function route(request: Request, env: Env): Promise<Response> {
   if (!pathname.startsWith("/api/") && !pathname.startsWith("/auth/")) return env.ASSETS.fetch(request);
   if (!ready(env))
     return pathname === "/api/session" ? json({ connected: false, signIn: false }) : redirect("/?sign-in=off");
-  if (request.method !== "GET" && !fromThisPage(request)) return json({ error: "Refused" }, 403);
+  const reads = request.method === "GET" || request.method === "HEAD";
+  if (!reads && !fromThisPage(request)) return json({ error: "Refused" }, 403);
 
   if (pathname === "/auth/login") return login(request, env);
   if (pathname === "/auth/callback") return callback(request, env);

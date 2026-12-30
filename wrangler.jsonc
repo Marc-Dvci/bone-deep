@@ -1,13 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "bone-deep",
-  "main": "worker/index.ts",
+  "pages_build_output_dir": "dist",
   "compatibility_date": "2026-12-01",
-  "assets": {
-    "directory": "dist",
-    "binding": "ASSETS",
-    "run_worker_first": true,
-    "not_found_handling": "none",
-  },
-  "observability": { "enabled": false },
 }
