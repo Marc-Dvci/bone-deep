@@ -13,11 +13,11 @@ export interface Hit {
 
 export interface SiteReading {
   site: Site;
-  /** The hardest set of the last 28 days. */
+  /** The set of the last 28 days with the highest force. */
   best?: Hit;
   /** The latest set of at least two steps, however long ago. */
   strong?: Hit;
-  /** The hardest set of each exercise in the last 28 days, hardest first. */
+  /** The set with the highest force of each exercise in the last 28 days, highest first. */
   lifts: Hit[];
 }
 
@@ -57,13 +57,13 @@ export function read(model: ScoreModel, sessions: NamedSession[], bodyWeightKg: 
   return { end, sites: { spine: one("spine"), hip: one("hip"), shin: one("shin") } };
 }
 
-/** Month ends from the first workout to now, newest last, at most `limit` of them. The last one is today. */
+/** Month ends on the lifter's own calendar, from the first workout to now, newest last, at most `limit` of them. The last one is today. */
 export function monthEnds(sessions: NamedSession[], now: number, limit = 24): number[] {
   const first = Math.min(now, ...sessions.map((s) => s.start));
   const ends = [now];
   const d = new Date(now);
   for (let k = 0; ends.length < limit; k++) {
-    const end = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - k, 1) - 1;
+    const end = new Date(d.getFullYear(), d.getMonth() - k, 1).getTime() - 1;
     if (end < first) break;
     ends.unshift(end);
   }

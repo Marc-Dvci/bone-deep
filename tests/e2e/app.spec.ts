@@ -45,6 +45,8 @@ test.describe("the example log", () => {
           expect(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top, "labels apart").toBe(
             true,
           );
+      const header = (await page.locator("header").boundingBox())!;
+      expect(header.height, "the header stays on one line").toBeLessThan(60);
       if (size.width > 1000) {
         const heading = await page.getByRole("heading", { level: 2 }).boundingBox();
         expect(heading!.y + heading!.height).toBeLessThan(size.height);
@@ -69,7 +71,9 @@ test.describe("the example log", () => {
     await row.click();
     await expect(row).toHaveAttribute("aria-expanded", "true");
     await expect(page.locator(".lift-name").first()).toContainText("Bent Over Row");
-    await expect(page.locator(".lifts li", { hasText: "Leg Press" })).toContainText("1.2× walking");
+    const press = page.locator(".lifts li", { hasText: "Leg Press" });
+    await expect(press).toContainText("1.2×");
+    await expect(press.getByRole("link", { name: "studied" })).toHaveAttribute("href", /pubmed/);
     await page.getByRole("button", { name: "Whole skeleton" }).click();
     await expect(row).toHaveAttribute("aria-expanded", "false");
   });
@@ -85,11 +89,20 @@ test.describe("the example log", () => {
     const months = page.getByRole("group", { name: "Months" }).getByRole("button");
     await months.nth(1).click();
     await expect(months.nth(1)).toHaveAttribute("aria-pressed", "true");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-      "Your hips haven't had one strong set in this log.",
-    );
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your hips hadn't had one strong set by then.");
+    await expect(page.locator(".bone-row").first()).toContainText("None by then");
     await expect(page.locator(".change")).toHaveCount(0);
   });
+
+  for (const timezoneId of ["Pacific/Honolulu", "Asia/Tokyo"])
+    test.describe(`in ${timezoneId}`, () => {
+      test.use({ timezoneId });
+      test("a month ends on its last day", async ({ page }) => {
+        await page.goto("/");
+        await page.getByRole("button", { name: "Dec 2025" }).click();
+        await expect(page.locator(".stamp")).toContainText("31 December 2025");
+      });
+    });
 
   test("passes the accessibility rules, closed and open", async ({ page }) => {
     await page.goto("/");
@@ -297,7 +310,7 @@ test.describe("a connected account", () => {
     await page.getByRole("button", { name: "Show my X-ray" }).click();
     await expect(page.locator(".mark")).toHaveCount(3);
     await page.getByRole("button", { name: "Disconnect" }).click();
-    await expect(page.getByText("This is an example log.")).toBeVisible();
+    await expect(page.getByText("Example log", { exact: true })).toBeVisible();
     expect(await page.evaluate(() => Object.keys(localStorage))).toEqual([]);
     const kept = await page.evaluate(
       () =>

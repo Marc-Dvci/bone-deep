@@ -15,6 +15,13 @@ describe("the words on the page", () => {
     expect(sentence({ kind: "all" }, 0)).toContain("have all had a strong set");
     expect(sentence({ kind: "empty" }, 0)).toContain("No workouts yet");
   });
+  it("speak of a past month in the past, because later sets don't count there", () => {
+    expect(sentence({ kind: "never", site: "hip" }, 0, true)).toBe("Your hips hadn't had one strong set by then.");
+    expect(sentence({ kind: "since", site: "spine", start: 0 }, 21 * DAY, true)).toBe(
+      "Your lower spine hadn't had a strong set for three weeks.",
+    );
+    expect(sentence({ kind: "all" }, 0, true)).toContain("had all had a strong set");
+  });
   it("count time the way people do", () => {
     expect([0.5, 1.2, 9, 15, 100].map((d) => ago(0, d * DAY))).toEqual([
       "today",

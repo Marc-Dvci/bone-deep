@@ -86,7 +86,13 @@ describe("the film", () => {
   });
   it("has one frame a month, from the first workout to today", () => {
     const ends = monthEnds([day(70, set("squat", 80))], NOW);
-    expect(ends.map((e) => new Date(e).toISOString().slice(0, 10))).toEqual(["2026-10-31", "2026-11-30", "2026-12-30"]);
+    // On the calendar of the place where the page is open.
+    expect(ends.map((e) => new Date(e).toLocaleDateString("en-GB"))).toEqual([
+      "31/10/2026",
+      "30/11/2026",
+      "30/12/2026",
+    ]);
+    for (const e of ends.slice(0, -1)) expect(new Date(e + 1).getDate()).toBe(1);
     expect(monthEnds([day(3000, set("squat", 80))], NOW)).toHaveLength(24);
     expect(monthEnds([], NOW)).toEqual([NOW]);
   });

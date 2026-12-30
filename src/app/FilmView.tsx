@@ -144,5 +144,5 @@ export function FilmView({ skeleton, reading, chosen, onChoose, label, blank }: 
 
 const describe = (r: Reading): string => {
   const one = (s: Site) => `${NAMES[s].toLowerCase()} ${inSteps(r.sites[s].best?.steps ?? 0)}`;
-  return `X-ray of a skeleton lit by training. Hardest set in 28 days: ${SITES.map(one).join(", ")}.`;
+  return `X-ray of a skeleton lit by training. Highest force in 28 days: ${SITES.map(one).join(", ")}.`;
 };

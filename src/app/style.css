@@ -138,9 +138,17 @@ footer {
   align-items: center;
   gap: var(--space-4);
 }
+/* Above the glow of the film. */
+header,
+.right,
+.wedge {
+  position: relative;
+  z-index: 1;
+}
 header {
   justify-content: space-between;
   min-height: 3.5rem;
+  white-space: nowrap;
 }
 .name {
   font-size: var(--text-heading);
@@ -404,7 +412,7 @@ main {
 }
 .lifts li {
   display: grid;
-  grid-template-columns: 13rem minmax(0, 1fr) 6.5rem;
+  grid-template-columns: 14.5rem minmax(0, 1fr);
   gap: var(--space-3);
   align-items: center;
 }
@@ -413,12 +421,24 @@ main {
   font-size: var(--text-small);
   color: var(--muted);
 }
-.lifts b {
-  font-weight: 500;
-}
+/* The value stands at the end of its bar, so the scale leaves room for it. */
 .lift-bar {
   position: relative;
   height: 0.75rem;
+  margin-right: 3.5rem;
+}
+.lift-bar b {
+  position: absolute;
+  top: 50%;
+  left: calc(100% * var(--steps) / var(--top));
+  z-index: 1;
+  translate: 0 -50%;
+  margin-left: var(--space-1);
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-small);
+  background: var(--box);
+  font-weight: 500;
+  white-space: nowrap;
 }
 .lift-bar i {
   position: absolute;
@@ -452,10 +472,6 @@ main {
 }
 .lifts .scale {
   height: 1.75rem;
-}
-.source {
-  font-size: var(--text-small);
-  color: var(--muted);
 }
 
 /* One small film for each month */
@@ -534,6 +550,9 @@ main {
     grid-row: 2;
     font-size: var(--text-small);
     color: var(--muted);
+  }
+  .bone-row > span:nth-child(3)::before {
+    content: "Last strong set: ";
   }
   .bone-row svg {
     grid-column: 3;

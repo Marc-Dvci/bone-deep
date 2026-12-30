@@ -6,7 +6,7 @@ import { day, NAMES, times, weight, type Unit } from "./words";
 
 interface Props {
   advice: Advice;
-  /** The hardest set of the last 28 days for this bone, in steps. */
+  /** The highest force of the last 28 days on this bone, in steps. */
   now: number;
   unit: Unit;
   connected: boolean;
@@ -79,7 +79,7 @@ export function Change({ advice, now, unit, connected }: Props) {
       </h2>
       <p>
         Each repetition would load your {NAMES[site].toLowerCase()} with <b>{times(advice.steps)}</b> the force of
-        walking. The hardest set of the last 28 days gave {times(now)}.
+        walking. A set counts as strong from 2×, and your highest in the last 28 days is {times(now)}.
       </p>
       {step.at === "idle" &&
         (connected ? (
@@ -87,7 +87,7 @@ export function Change({ advice, now, unit, connected }: Props) {
             Put it in a routine
           </button>
         ) : (
-          <a className="main" href="/auth/login">
+          <a className="soft" href="/auth/login">
             Connect Hevy to see yours
           </a>
         ))}

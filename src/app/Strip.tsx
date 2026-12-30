@@ -44,8 +44,8 @@ export function Strip({ skeleton, readings, chosen, onChoose }: Props) {
     <div className="strip" ref={list} role="group" aria-label="Months">
       {readings.map((r, i) => {
         const d = new Date(r.end);
-        const month = d.toLocaleDateString("en-GB", { month: "short", timeZone: "UTC" });
-        const showsYear = d.getUTCMonth() === 0 || i === 0;
+        const month = d.toLocaleDateString("en-GB", { month: "short" });
+        const showsYear = d.getMonth() === 0 || i === 0;
         return (
           <button key={r.end} aria-pressed={i === chosen} onClick={() => onChoose(i)}>
             <canvas width={W} height={H} style={{ width: W, height: H }} />
@@ -53,7 +53,7 @@ export function Strip({ skeleton, readings, chosen, onChoose }: Props) {
               {month}
               <span className={showsYear ? undefined : "unseen"}>
                 {" "}
-                {showsYear ? String(d.getUTCFullYear()).slice(2) : d.getUTCFullYear()}
+                {showsYear ? String(d.getFullYear()).slice(2) : d.getFullYear()}
               </span>
             </span>
           </button>

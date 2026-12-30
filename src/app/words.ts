@@ -26,13 +26,17 @@ export function ago(ms: number, now: number): string {
   return `${Math.round(days / 30.4)} months ago`;
 }
 
-export function sentence(h: Headline, end: number): string {
+/** The headline, for today or for the end of a past month. */
+export function sentence(h: Headline, end: number, past = false): string {
   if (h.kind === "empty") return "No workouts yet. Your skeleton lights up with the first one.";
-  if (h.kind === "all") return "Your spine, hips and shins have all had a strong set in the last two weeks.";
+  if (h.kind === "all")
+    return past
+      ? "Your spine, hips and shins had all had a strong set in those two weeks."
+      : "Your spine, hips and shins have all had a strong set in the last two weeks.";
   const [who, many] = YOUR[h.site];
-  const have = many ? "haven't" : "hasn't";
+  const have = past ? "hadn't" : many ? "haven't" : "hasn't";
   return h.kind === "never"
-    ? `${who} ${have} had one strong set in this log.`
+    ? `${who} ${have} had one strong set ${past ? "by then" : "in this log"}.`
     : `${who} ${have} had a strong set for ${weeks(end - h.start)}.`;
 }
 

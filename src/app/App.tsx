@@ -85,7 +85,7 @@ export function App() {
           <div className="wedge" aria-hidden="true">
             <i />
             <span>1× walking</span>
-            <span>Hardest set in 28 days</span>
+            <span>Brighter means more force</span>
             <span>4×</span>
           </div>
         </div>
@@ -99,7 +99,7 @@ export function App() {
               <h1 aria-live="polite">
                 {reads
                   ? `Reading your history, ${Math.round((log.progress ?? 0) * 100)}%`
-                  : sentence(says, reading.end)}
+                  : sentence(says, reading.end, !isToday)}
               </h1>
               {notice && !log.mine && <p role="alert">{notice}</p>}
               {blank && !reads && (
@@ -129,12 +129,12 @@ export function App() {
               )}
               {!blank && (
                 <>
-                  <Bones reading={reading} unit={log.unit} open={site} onOpen={setSite} />
+                  <Bones reading={reading} past={!isToday} unit={log.unit} open={site} onOpen={setSite} />
                   <Strip skeleton={skeleton} readings={readings} chosen={chosen} onChoose={setPast} />
                   <p className="about">
-                    Walking is the yardstick: 1× is the force this bone takes at each step. Bone answers to loads beyond
-                    what it meets every day, so a set counts as strong from 2×. The film shows the force of your sets,
-                    and only a scan shows density.
+                    1× is the force of one walking step on this bone, at {weight(bodyKg, log.unit)} of body weight. Bone
+                    answers to loads beyond what it meets every day, so a set counts as strong from 2×. The picture
+                    shows the force of your sets, and only a scan shows bone density.
                   </p>
                 </>
               )}
@@ -168,7 +168,7 @@ function Account({ log, onLeave }: { log: Log; onLeave: () => void }) {
     );
   return (
     <div className="account">
-      <span>This is an example log.</span>
+      <span>Example log</span>
       {log.signIn && (
         <a className="main" href="/auth/login">
           Connect Hevy

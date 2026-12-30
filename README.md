@@ -26,7 +26,7 @@ To try it with your own account: open the site, press **Connect Hevy**, type you
 1. The server signs you in with Hevy and passes your requests on. It stores nothing: the sign-in lives in an encrypted cookie in your browser.
 2. Your browser reads the workouts, newest first, and keeps them on your device. The next visit only asks Hevy for what changed.
 3. Each set becomes a force on the lower spine, the hips and the shins, next to the force of walking ([`src/core`](src/core)).
-4. The film lights each bone by its hardest set of the last 28 days, and the strip below holds one small film for every month.
+4. The picture lights each bone by the highest force of the last 28 days, and the strip below holds one small film for every month.
 5. For the first bone that has gone two weeks without a strong set, Bone Deep looks through your own lifts, picks the one that loads it hardest at a weight your log supports,
    and places it in the workout where you used to do it. One press shows a copy of that routine, and a second one saves it to Hevy. Your own routine stays as it was.
 
