@@ -14,7 +14,7 @@ export interface HevyWorkout {
   id: string;
   title?: string;
   start_time: string;
-  exercises: { title: string; exercise_template_id: string; sets: HevySet[] }[];
+  exercises: { title: string; exercise_template_id: string; superset_id?: number | null; sets: HevySet[] }[];
 }
 
 /** Steps taken by one leg in a minute. */

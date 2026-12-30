@@ -62,7 +62,7 @@ export function App() {
   );
   if (!reading || !says) return null;
   const reads = log.progress !== undefined;
-  const blank = log.mine && (!log.bodyKg || says.kind === "empty");
+  const blank = log.mine && (log.waiting || !log.bodyKg || says.kind === "empty");
 
   return (
     <>
@@ -90,7 +90,9 @@ export function App() {
           </div>
         </div>
         <div className="right">
-          {log.mine && !log.bodyKg ? (
+          {log.waiting ? (
+            <p className="quiet">Opening your log…</p>
+          ) : log.mine && !log.bodyKg ? (
             <BodyWeight log={log} onSet={setBody} />
           ) : (
             <>

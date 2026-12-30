@@ -117,6 +117,10 @@ export async function routines(): Promise<HevyRoutine[]> {
   return all;
 }
 
+/** The ten latest workouts, as Hevy returns them. */
+export const latest = async (): Promise<HevyWorkout[]> =>
+  (await ask<{ workouts?: HevyWorkout[] }>("workouts?page=1&pageSize=10")).workouts ?? [];
+
 export const weightUnit = async (): Promise<"kg" | "lbs"> =>
   (await ask<{ data?: { weight_unit?: "kg" | "lbs" }; weight_unit?: "kg" | "lbs" }>("user/info").then(
     (u) => u.data?.weight_unit ?? u.weight_unit,

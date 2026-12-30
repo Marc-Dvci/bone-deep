@@ -4,11 +4,14 @@ import { toSession, type HevyWorkout, type NamedSession } from "../core/convert"
 import { classify, type Exercise } from "../core/families";
 import { EXAMPLE_BODY_KG, exampleLog } from "../example/log";
 import * as hevy from "../hevy/client";
+import { forget, keepBody, keepLog, lastUser, readBody, readLog } from "./keep";
 import type { Unit } from "./words";
 
 export interface Log {
   mine: boolean;
   signIn: boolean;
+  /** Someone used this device before, and the page is finding out whether they are still connected. */
+  waiting?: boolean;
   username?: string;
   sessions: NamedSession[];
   unit: Unit;
@@ -25,23 +28,8 @@ interface Saved {
   unit: Unit;
   sessions: NamedSession[];
 }
-const LOG = "bone-deep.log";
-const BODY = "bone-deep.body";
-
-const read = <T>(key: string): T | undefined => {
-  try {
-    return JSON.parse(localStorage.getItem(key) ?? "null") ?? undefined;
-  } catch {
-    return undefined;
-  }
-};
-const write = (key: string, value: unknown) => {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    // Without room on the device, the history is read again next time.
-  }
-};
+/** Time between two drawings of a history that is still being read. */
+const REDRAW = 700;
 
 const known = exercises as Record<string, Exercise>;
 const example = (signIn: boolean): Log => ({
@@ -53,54 +41,63 @@ const example = (signIn: boolean): Log => ({
 });
 
 export function useLog() {
-  const [log, setLog] = useState<Log>(() => example(false));
+  const [log, setLog] = useState<Log>(() => {
+    const username = lastUser();
+    return username
+      ? { mine: true, signIn: true, waiting: true, username, unit: "kg", sessions: [], bodyKg: readBody() }
+      : example(false);
+  });
 
   const load = useCallback(async () => {
     const account = await hevy.account();
     if (!account.connected || !account.username) {
+      // The access ended in Hevy, so nothing read through it stays here.
+      if (account.signIn && lastUser()) await forget();
       setLog(example(account.signIn));
       return;
     }
     const { username } = account;
-    const base = { mine: true, signIn: true, username, bodyKg: read<number>(BODY) };
-    const saved = read<Saved>(LOG);
+    const base = { mine: true, signIn: true, username, bodyKg: readBody() };
+    const saved = await readLog<Saved>();
     const usable = saved?.version === 2 && saved.username === username ? saved : undefined;
     const synced = Date.now();
+    const byId = new Map((usable?.sessions ?? []).map((s) => [s.id, s]));
+    const now = () => [...byId.values()].sort((a, b) => b.start - a.start);
     setLog({ ...base, unit: usable?.unit ?? "kg", sessions: usable?.sessions ?? [], progress: usable ? undefined : 0 });
     try {
       const custom = new Map((await hevy.customExercises()).map((t) => [t.id, classify(t.title, t.equipment)]));
       const convert = (w: HevyWorkout) => toSession(w, (id, title) => known[id] ?? custom.get(id) ?? classify(title));
       const unit = await hevy.weightUnit();
-      const byId = new Map((usable?.sessions ?? []).map((s) => [s.id, s]));
-      const now = () => [...byId.values()].sort((a, b) => b.start - a.start);
       if (usable) {
         const { updated, deleted } = await hevy.changes(usable.synced);
         for (const w of updated) byId.set(w.id, convert(w));
         for (const id of deleted) byId.delete(id);
       } else {
+        let drawn = 0;
         await hevy.workouts((list, done, of) => {
           for (const w of list) byId.set(w.id, convert(w));
-          setLog((l) => ({ ...l, unit, sessions: now(), progress: done / Math.max(1, of) }));
+          const draw = Date.now() - drawn > REDRAW;
+          if (draw) drawn = Date.now();
+          setLog((l) => ({ ...l, unit, progress: done / Math.max(1, of), ...(draw ? { sessions: now() } : {}) }));
         });
       }
       const sessions = now();
-      write(LOG, { version: 2, username, synced, unit, sessions } satisfies Saved);
+      await keepLog(username, { version: 2, username, synced, unit, sessions } satisfies Saved);
       setLog((l) => ({ ...l, unit, sessions, progress: undefined }));
     } catch {
-      setLog((l) => ({ ...l, progress: undefined, failed: true }));
+      setLog((l) => ({ ...l, sessions: now(), progress: undefined, failed: true }));
     }
   }, []);
 
   useEffect(() => void load(), [load]);
 
   const setBody = (bodyKg: number) => {
-    write(BODY, bodyKg);
+    keepBody(bodyKg);
     setLog((l) => ({ ...l, bodyKg }));
   };
   const leave = async () => {
     await hevy.disconnect();
-    localStorage.removeItem(LOG);
-    localStorage.removeItem(BODY);
+    await forget();
     setLog(example(true));
   };
   return { log, setBody, leave, retry: () => void load(), showExample: () => setLog(example(true)) };

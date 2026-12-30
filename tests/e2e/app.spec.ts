@@ -125,7 +125,21 @@ test.describe("a connected account", () => {
     ...Array.from({ length: 11 }, (_, i) => workout(30 + i, "Lower", "D04AC939", "Squat (Barbell)", 120)),
   ];
 
-  async function connect(page: Page, over: Partial<{ failAfter: number; saveStatus: number; empty: boolean }> = {}) {
+  /** The nth workout back of a long history: six lifts, twenty-four sets, three times a week. */
+  const long = (n: number) => ({
+    ...workout(n * 2.34, "Upper", "", "", 0),
+    id: `long${n}`,
+    exercises: ["79D0BB3A", "7B8D84E8", "6A6C31A5", "0393F233", "37FCC2BB", "422B08F1"].map((id) => ({
+      title: `Lift ${id}`,
+      exercise_template_id: id,
+      sets: Array.from({ length: 4 }, () => ({ type: "normal", weight_kg: 40, reps: 10 })),
+    })),
+  });
+
+  async function connect(
+    page: Page,
+    over: Partial<{ failAfter: number; saveStatus: number; empty: boolean; noRoutine: boolean; years: number }> = {},
+  ) {
     const saved: unknown[] = [];
     let connected = true;
     await page.route("**/api/session", (r) =>
@@ -146,6 +160,11 @@ test.describe("a connected account", () => {
       if (url.pathname.endsWith("/workouts")) {
         if (over.empty) return r.fulfill({ json: { page: 1, page_count: 0, workouts: [] } });
         if (over.failAfter && n > over.failAfter) return r.fulfill({ status: 404, json: {} });
+        if (over.years) {
+          const pages = Math.round((over.years * 156) / 10);
+          const list = Array.from({ length: 10 }, (_, i) => long((n - 1) * 10 + i));
+          return r.fulfill({ json: { page: n, page_count: pages, workouts: list } });
+        }
         return r.fulfill({ json: { page: n, page_count: 2, workouts: log.slice((n - 1) * 10, n * 10) } });
       }
       if (url.pathname.endsWith("/events"))
@@ -157,7 +176,7 @@ test.describe("a connected account", () => {
             page: 1,
             page_count: 1,
             routines: [
-              {
+              !over.noRoutine && {
                 id: "u",
                 title: "Upper",
                 folder_id: null,
@@ -169,7 +188,7 @@ test.describe("a connected account", () => {
                   },
                 ],
               },
-            ],
+            ].filter(Boolean),
           },
         });
       return r.fulfill({ json: { page: 1, page_count: 1, exercise_templates: [] } });
@@ -208,7 +227,7 @@ test.describe("a connected account", () => {
     expect(saved).toHaveLength(0);
     await page.getByRole("button", { name: "Save this copy to Hevy" }).click();
     await expect(page.getByRole("status")).toHaveText(
-      "Saved to Hevy as Upper · Bone Deep. Your own routine is unchanged.",
+      "Saved to your Hevy routines as Upper · Bone Deep. Everything you had is unchanged.",
     );
     expect(saved).toMatchObject([
       {
@@ -218,6 +237,30 @@ test.describe("a connected account", () => {
         },
       },
     ]);
+  });
+
+  test("starts from the last workout when the account has no routine", async ({ page }) => {
+    const saved = await connect(page, { noRoutine: true });
+    await page.getByLabel("Body weight in kilograms").fill("80");
+    await page.getByRole("button", { name: "Show my X-ray" }).click();
+    await page.getByRole("button", { name: "Put it in a routine" }).click();
+    await expect(page.getByLabel("Copy of").locator("option")).toHaveText([/^Upper, your workout of \d+ \w+$/]);
+    await expect(page.locator(".preview li")).toHaveText([/Squat/, "Bench Press (Barbell), 3 sets"]);
+    await page.getByRole("button", { name: "Save this copy to Hevy" }).click();
+    await expect(page.getByRole("status")).toContainText("Upper · Bone Deep");
+    expect(saved).toHaveLength(1);
+  });
+
+  test("reads ten years of training, shows the latest at once, and keeps it for the next visit", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("bone-deep.body", "80"));
+    await connect(page, { years: 10 });
+    await expect(page.locator(".mark")).toHaveCount(3, { timeout: 2000 });
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("strong set", { timeout: 15_000 });
+    let asked = 0;
+    page.on("request", (r) => (asked += /\/hevy\/workouts\?/.test(r.url()) ? 1 : 0));
+    await page.reload();
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("strong set", { timeout: 2000 });
+    expect(asked).toBe(0);
   });
 
   test("welcomes an account without workouts, and opens the example", async ({ page }) => {
@@ -256,5 +299,16 @@ test.describe("a connected account", () => {
     await page.getByRole("button", { name: "Disconnect" }).click();
     await expect(page.getByText("This is an example log.")).toBeVisible();
     expect(await page.evaluate(() => Object.keys(localStorage))).toEqual([]);
+    const kept = await page.evaluate(
+      () =>
+        new Promise((done) => {
+          const r = indexedDB.open("bone-deep");
+          r.onsuccess = () => {
+            const count = r.result.transaction("kept").objectStore("kept").count();
+            count.onsuccess = () => done(count.result);
+          };
+        }),
+    );
+    expect(kept).toBe(0);
   });
 });

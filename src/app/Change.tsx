@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { SETS, type Advice } from "../core/advice";
-import { copyWithLift, matching, type HevyRoutine } from "../core/routine";
-import { addRoutine, HevyError, routines as loadRoutines } from "../hevy/client";
-import { NAMES, times, weight, type Unit } from "./words";
+import { fromWorkout, matching, toBody, withLift, type HevyRoutine } from "../core/routine";
+import { addRoutine, HevyError, latest, routines as loadRoutines } from "../hevy/client";
+import { day, NAMES, times, weight, type Unit } from "./words";
 
 interface Props {
   advice: Advice;
@@ -12,10 +12,15 @@ interface Props {
   connected: boolean;
 }
 
+/** What the copy starts from: a routine, or a workout already done. */
+interface Base {
+  routine: HevyRoutine;
+  label: string;
+}
+
 type Step =
   | { at: "idle" | "loading" }
-  | { at: "choose"; list: HevyRoutine[]; id: string }
-  | { at: "saving"; list: HevyRoutine[]; id: string }
+  | { at: "choose" | "saving"; list: Base[]; id: string }
   | { at: "saved"; title: string }
   | { at: "failed"; why: string };
 
@@ -28,23 +33,29 @@ export function Change({ advice, now, unit, connected }: Props) {
   const start = async () => {
     setStep({ at: "loading" });
     try {
-      const list = await loadRoutines();
-      const id = (matching(list, advice.workout) ?? list[0])?.id;
-      setStep(
-        id ? { at: "choose", list, id } : { at: "failed", why: "There is no routine in this Hevy account to copy." },
-      );
+      const routines = await loadRoutines();
+      const list: Base[] = routines.map((routine) => ({ routine, label: routine.title }));
+      const same = matching(routines, advice.workout);
+      let id = same?.id;
+      if (!same) {
+        const done = await latest();
+        const workout = matching(done, advice.workout) ?? done[0];
+        if (workout) {
+          const routine = fromWorkout(workout);
+          list.unshift({ routine, label: `${routine.title}, your workout of ${day(Date.parse(workout.start_time))}` });
+          id = routine.id;
+        }
+      }
+      setStep(id ? { at: "choose", list, id } : { at: "failed", why: "There is nothing in this account to copy yet." });
     } catch {
       setStep({ at: "failed", why: "Hevy didn't answer. Try again in a moment." });
     }
   };
-  const save = async (list: HevyRoutine[], id: string) => {
-    const routine = list.find((r) => r.id === id);
-    if (!routine) return;
+  const save = async (list: Base[], id: string, copy: HevyRoutine) => {
     setStep({ at: "saving", list, id });
-    const body = copyWithLift(routine, lift);
     try {
-      await addRoutine(body);
-      setStep({ at: "saved", title: body.routine.title });
+      await addRoutine(toBody(copy));
+      setStep({ at: "saved", title: copy.title });
     } catch (e) {
       const full = e instanceof HevyError && e.status === 403;
       setStep({
@@ -55,7 +66,9 @@ export function Change({ advice, now, unit, connected }: Props) {
       });
     }
   };
-  const chosen = step.at === "choose" || step.at === "saving" ? step.list.find((r) => r.id === step.id) : undefined;
+  const base =
+    step.at === "choose" || step.at === "saving" ? step.list.find((b) => b.routine.id === step.id) : undefined;
+  const copy = base && withLift(base.routine, lift);
 
   return (
     <section className="change" aria-labelledby="change-title">
@@ -79,7 +92,7 @@ export function Change({ advice, now, unit, connected }: Props) {
           </a>
         ))}
       {step.at === "loading" && <p className="quiet">Reading your routines…</p>}
-      {(step.at === "choose" || step.at === "saving") && chosen && (
+      {(step.at === "choose" || step.at === "saving") && copy && (
         <div className="preview">
           <label>
             Copy of
@@ -88,25 +101,28 @@ export function Change({ advice, now, unit, connected }: Props) {
               disabled={step.at === "saving"}
               onChange={(e) => setStep({ ...step, at: "choose", id: e.target.value })}
             >
-              {step.list.map((r) => (
-                <option key={r.id} value={r.id}>
-                  {r.title}
+              {step.list.map(({ routine, label }) => (
+                <option key={routine.id} value={routine.id}>
+                  {label}
                 </option>
               ))}
             </select>
           </label>
           <ol>
-            <li className="new">
-              {lift.title}, {SETS} × {lift.reps}
-              {at}
-            </li>
-            {chosen.exercises.map((e, i) => (
-              <li key={i}>
-                {e.title}, {e.sets.length} {e.sets.length === 1 ? "set" : "sets"}
-              </li>
-            ))}
+            {copy.exercises.map((e, i) =>
+              i === 0 ? (
+                <li key={i} className="new">
+                  {lift.title}, {SETS} × {lift.reps}
+                  {at}
+                </li>
+              ) : (
+                <li key={i}>
+                  {e.title}, {e.sets.length} {e.sets.length === 1 ? "set" : "sets"}
+                </li>
+              ),
+            )}
           </ol>
-          <button className="main" disabled={step.at === "saving"} onClick={() => void save(step.list, step.id)}>
+          <button className="main" disabled={step.at === "saving"} onClick={() => void save(step.list, step.id, copy)}>
             {step.at === "saving" ? "Saving…" : "Save this copy to Hevy"}
           </button>
           <button className="soft" onClick={() => setStep({ at: "idle" })}>
@@ -116,7 +132,7 @@ export function Change({ advice, now, unit, connected }: Props) {
       )}
       {step.at === "saved" && (
         <p role="status">
-          Saved to Hevy as <b>{step.title}</b>. Your own routine is unchanged.
+          Saved to your Hevy routines as <b>{step.title}</b>. Everything you had is unchanged.
         </p>
       )}
       {step.at === "failed" && (

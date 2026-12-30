@@ -1,4 +1,5 @@
 import { SETS, type Lift } from "./advice";
+import type { HevyWorkout } from "./convert";
 
 /** A routine as Hevy returns it. */
 export interface HevyRoutine {
@@ -47,17 +48,38 @@ const sameSet = ({
   ...(rep_range ? { rep_range } : {}),
 });
 
-/** The body that asks Hevy for a copy of a routine with the lift added at the start, while the legs and back are fresh. */
-export function copyWithLift(routine: HevyRoutine, lift: Lift, title = `${routine.title} · Bone Deep`) {
+const MARK = " · Bone Deep";
+
+/**
+ * A copy of a routine with the lift at the start, while the legs and back are fresh. A routine that already holds the lift gets the new
+ * working sets in its place, with the warm-ups, rest and notes it had.
+ */
+export function withLift(routine: HevyRoutine, lift: Lift): HevyRoutine {
+  const old = routine.exercises.find((e) => e.exercise_template_id === lift.template);
+  const others = routine.exercises.filter((e) => e !== old);
+  const left = others.filter((e) => e.superset_id != null && e.superset_id === old?.superset_id);
   const added = {
+    ...old,
+    title: lift.title,
     exercise_template_id: lift.template,
     superset_id: null,
-    rest_seconds: REST_SECONDS,
-    sets: Array.from({ length: SETS }, () =>
-      sameSet({ type: "normal", weight_kg: lift.loggedKg || null, reps: lift.reps }),
-    ),
+    rest_seconds: old?.rest_seconds ?? REST_SECONDS,
+    sets: [
+      ...(old?.sets.filter((s) => s.type === "warmup") ?? []),
+      ...Array.from({ length: SETS }, () => ({ type: "normal", weight_kg: lift.loggedKg || null, reps: lift.reps })),
+    ],
   };
-  const kept = routine.exercises.map((e) => ({
+  return {
+    ...routine,
+    title: routine.title.trim().replace(MARK, "") + MARK,
+    // An exercise can't stay in a superset with nothing else in it.
+    exercises: [added, ...others.map((e) => (left.length === 1 && e === left[0] ? { ...e, superset_id: null } : e))],
+  };
+}
+
+/** The body that asks Hevy to add a routine. */
+export function toBody(routine: HevyRoutine) {
+  const exercises = routine.exercises.map((e) => ({
     exercise_template_id: e.exercise_template_id,
     superset_id: e.superset_id ?? null,
     rest_seconds: e.rest_seconds ?? null,
@@ -68,11 +90,22 @@ export function copyWithLift(routine: HevyRoutine, lift: Lift, title = `${routin
         : {}),
     sets: e.sets.map(sameSet),
   }));
-  return { routine: { title, folder_id: routine.folder_id ?? null, exercises: [added, ...kept] } };
+  return { routine: { title: routine.title, folder_id: routine.folder_id ?? null, exercises } };
 }
 
-/** The routine a workout came from, by its name. */
-export function matching(routines: HevyRoutine[], workout: string): HevyRoutine | undefined {
+/** A workout as a routine to repeat, for people who log without routines. Notes written about that day stay out. */
+export function fromWorkout(workout: HevyWorkout): HevyRoutine {
+  const exercises = workout.exercises.map(({ title, exercise_template_id, superset_id, sets }) => ({
+    title,
+    exercise_template_id,
+    superset_id: superset_id ?? null,
+    sets: sets.map((s) => sameSet({ ...s, type: s.type ?? "normal" })),
+  }));
+  return { id: workout.id, title: workout.title?.trim() || "Workout", exercises };
+}
+
+/** The routine or workout with a given name. */
+export function matching<T extends { title?: string }>(list: T[], workout: string): T | undefined {
   const name = workout.trim().toLowerCase();
-  return routines.find((r) => r.title.trim().toLowerCase() === name);
+  return list.find((r) => r.title?.trim().toLowerCase() === name);
 }

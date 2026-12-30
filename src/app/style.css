@@ -66,6 +66,7 @@ h2 {
 }
 p {
   margin: 0;
+  text-wrap: pretty;
 }
 a {
   color: var(--press);
@@ -342,7 +343,7 @@ main {
   color: var(--press);
 }
 
-/* The four bones */
+/* The three bones */
 .bones-head,
 .bone-row {
   display: grid;
@@ -465,6 +466,7 @@ main {
   overflow-x: auto;
   padding: var(--space-1);
   scrollbar-width: thin;
+  scrollbar-color: #a9bac6 transparent;
 }
 .strip button {
   flex: none;
