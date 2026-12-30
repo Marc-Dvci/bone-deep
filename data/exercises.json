@@ -1,1896 +1,454 @@
 {
-"3BC06AD3": {
-"title": "21s Bicep Curl",
-"family": "light"
-},
-"B4F2FF72": {
-"title": "Ab Scissors",
-"family": "sit_up"
-},
-"99D5F10E": {
-"title": "Ab Wheel",
-"family": "hands"
-},
-"5E0DDACE": {
-"title": "Aerobics",
-"family": "run"
-},
-"43573BB8": {
-"title": "Air Bike",
-"family": "nothing"
-},
-"A69FF221": {
-"title": "Arnold Press (Dumbbell)",
-"family": "press_seated",
-"implements": 2
-},
-"D4A2FE7E": {
-"title": "Around The World",
-"family": "light"
-},
-"5BFF35BA": {
-"title": "Assisted Pistol Squats",
-"family": "lunge",
-"oneLeg": true,
-"assisted": true
-},
-"4F5866F8": {
-"title": "Back Extension (Hyperextension)",
-"family": "back_extension"
-},
-"A05C064D": {
-"title": "Back Extension (Machine)",
-"family": "back_extension"
-},
-"091737FA": {
-"title": "Back Extension (Weighted Hyperextension)",
-"family": "back_extension"
-},
-"F51D9080": {
-"title": "Ball Slams",
-"family": "light"
-},
-"E8D86EE8": {
-"title": "Band Pullaparts",
-"family": "light"
-},
-"084A67CA": {
-"title": "Battle Ropes",
-"family": "nothing"
-},
-"B3B1D947": {
-"title": "Bear Crawl",
-"family": "hands"
-},
-"DDB29047": {
-"title": "Behind the Back Bicep Wrist Curl (Barbell)",
-"family": "light"
-},
-"2DBCA395": {
-"title": "Behind the Back Curl (Cable)",
-"family": "light"
-},
-"3D1CDC75": {
-"title": "Belt Squat (Machine)",
-"family": "hack_squat"
-},
-"CD6DC8E5": {
-"title": "Bench Dip",
-"family": "dip"
-},
-"79D0BB3A": {
-"title": "Bench Press (Barbell)",
-"family": "bench"
-},
-"99C1F2AD": {
-"title": "Bench Press (Cable)",
-"family": "bench"
-},
-"3601968B": {
-"title": "Bench Press (Dumbbell)",
-"family": "bench",
-"implements": 2
-},
-"0FBF7195": {
-"title": "Bench Press (Smith Machine)",
-"family": "bench"
-},
-"35B51B87": {
-"title": "Bench Press - Close Grip (Barbell)",
-"family": "bench"
-},
-"E644F828": {
-"title": "Bench Press - Wide Grip (Barbell)",
-"family": "bench"
-},
-"EA820646": {
-"title": "Bent Over Row (Band)",
-"family": "row_bent"
-},
-"55E6546F": {
-"title": "Bent Over Row (Barbell)",
-"family": "row_bent"
-},
-"23E92538": {
-"title": "Bent Over Row (Dumbbell)",
-"family": "row_bent"
-},
-"EB813C91": {
-"title": "Bent Over Row (Smith Machine)",
-"family": "row_bent"
-},
-"A5AC6449": {
-"title": "Bicep Curl (Barbell)",
-"family": "light"
-},
-"ADA8623C": {
-"title": "Bicep Curl (Cable)",
-"family": "light"
-},
-"37FCC2BB": {
-"title": "Bicep Curl (Dumbbell)",
-"family": "light",
-"implements": 2
-},
-"AF328E3D": {
-"title": "Bicep Curl (Machine)",
-"family": "light"
-},
-"0B4C1902": {
-"title": "Bicep Curl (Suspension)",
-"family": "light"
-},
-"A41C7261": {
-"title": "Bicycle Crunch",
-"family": "sit_up"
-},
-"594450D2": {
-"title": "Bicycle Crunch Raised Legs",
-"family": "sit_up"
-},
-"BD0AD077": {
-"title": "Bird Dog",
-"family": "hip_extension"
-},
-"56092DD1": {
-"title": "Box Jump",
-"family": "jump"
-},
-"38FC1AB9": {
-"title": "Box Squat (Barbell)",
-"family": "squat"
-},
-"A0D8FA1B": {
-"title": "Boxing",
-"family": "nothing"
-},
-"B5D3A742": {
-"title": "Bulgarian Split Squat",
-"family": "lunge",
-"oneLeg": true
-},
-"0F24286A": {
-"title": "Bulgarian Split Squat (Barbell)",
-"family": "lunge",
-"oneLeg": true
-},
-"BB792A36": {
-"title": "Burpee",
-"family": "jump"
-},
-"115CC72C": {
-"title": "Burpee Broad Jumps",
-"family": "jump"
-},
-"86B00DDE": {
-"title": "Burpee Over the Bar",
-"family": "jump"
-},
-"9DCE2D64": {
-"title": "Butterfly (Pec Deck)",
-"family": "light"
-},
-"CC55119B": {
-"title": "Cable Core Palloff Press",
-"family": "light"
-},
-"23A48484": {
-"title": "Cable Crunch",
-"family": "sit_up"
-},
-"651F844C": {
-"title": "Cable Fly Crossovers",
-"family": "light"
-},
-"8C331CD8": {
-"title": "Cable Pull Through",
-"family": "good_morning"
-},
-"92D858EA": {
-"title": "Cable Twist (Down to up)",
-"family": "light"
-},
-"A2D838BD": {
-"title": "Cable Twist (Up to down)",
-"family": "light"
-},
-"47B9DF13": {
-"title": "Calf Extension (Machine)",
-"family": "calf_standing"
-},
-"91237BDD": {
-"title": "Calf Press (Machine)",
-"family": "calf_standing"
-},
-"6FCD7755": {
-"title": "Chest Dip",
-"family": "dip"
-},
-"E9E4089F": {
-"title": "Chest Dip (Assisted)",
-"family": "dip",
-"assisted": true
-},
-"29472BE1": {
-"title": "Chest Dip (Weighted)",
-"family": "dip"
-},
-"DDB7C19F": {
-"title": "Chest Fly (Band)",
-"family": "light"
-},
-"12017185": {
-"title": "Chest Fly (Dumbbell)",
-"family": "light",
-"implements": 2
-},
-"78683336": {
-"title": "Chest Fly (Machine)",
-"family": "light"
-},
-"720B0D70": {
-"title": "Chest Fly (Suspension)",
-"family": "light"
-},
-"EAC7D9C5": {
-"title": "Chest Press (Band)",
-"family": "bench"
-},
-"7EB3F7C3": {
-"title": "Chest Press (Machine)",
-"family": "bench"
-},
-"914F3A96": {
-"title": "Chest Supported Incline Row (Dumbbell)",
-"family": "row_supported",
-"implements": 2
-},
-"B582299E": {
-"title": "Chest Supported Reverse Fly (Dumbbell)",
-"family": "row_supported",
-"implements": 2
-},
-"6A8D3193": {
-"title": "Chest Supported T Bar Row",
-"family": "row_supported"
-},
-"F21D5693": {
-"title": "Chest Supported Y Raise (Dumbbell)",
-"family": "row_supported",
-"implements": 2
-},
-"29083183": {
-"title": "Chin Up",
-"family": "pull"
-},
-"D23C609B": {
-"title": "Chin Up (Assisted)",
-"family": "pull",
-"assisted": true
-},
-"023943F1": {
-"title": "Chin Up (Weighted)",
-"family": "pull"
-},
-"CC016611": {
-"title": "Clamshell",
-"family": "hip_abduction"
-},
-"10D76E8F": {
-"title": "Clap Push Ups",
-"family": "hands"
-},
-"ABB00838": {
-"title": "Clean",
-"family": "olympic"
-},
-"652FEA39": {
-"title": "Clean Pull",
-"family": "olympic"
-},
-"9E09CEC3": {
-"title": "Clean and Jerk",
-"family": "olympic"
-},
-"D3095577": {
-"title": "Clean and Press",
-"family": "olympic"
-},
-"E23F1F2B": {
-"title": "Climbing",
-"family": "nothing"
-},
-"724CDE60": {
-"title": "Concentration Curl",
-"family": "light"
-},
-"32C4D4A2": {
-"title": "Cross Body Hammer Curl",
-"family": "light"
-},
-"DCF3B31B": {
-"title": "Crunch",
-"family": "sit_up"
-},
-"EB43ADD4": {
-"title": "Crunch (Machine)",
-"family": "sit_up"
-},
-"D928C232": {
-"title": "Crunch (Weighted)",
-"family": "sit_up"
-},
-"D39EC9EB": {
-"title": "Curtsy Lunge (Dumbbell)",
-"family": "lunge",
-"implements": 2,
-"oneLeg": true
-},
-"D8F7F851": {
-"title": "Cycling",
-"family": "nothing"
-},
-"D8911FC4": {
-"title": "Dead Bug",
-"family": "light"
-},
-"B9380898": {
-"title": "Dead Hang",
-"family": "pull"
-},
-"99507114": {
-"title": "Deadlift (Band)",
-"family": "deadlift"
-},
-"C6272009": {
-"title": "Deadlift (Barbell)",
-"family": "deadlift"
-},
-"5F4E6DD3": {
-"title": "Deadlift (Dumbbell)",
-"family": "deadlift",
-"implements": 2
-},
-"20870ED5": {
-"title": "Deadlift (Smith Machine)",
-"family": "deadlift"
-},
-"B923B230": {
-"title": "Deadlift (Trap bar)",
-"family": "deadlift"
-},
-"FA5D0DE1": {
-"title": "Deadlift High Pull",
-"family": "olympic"
-},
-"DA0F0470": {
-"title": "Decline Bench Press (Barbell)",
-"family": "bench"
-},
-"18487FA7": {
-"title": "Decline Bench Press (Dumbbell)",
-"family": "bench",
-"implements": 2
-},
-"FAF31231": {
-"title": "Decline Bench Press (Machine)",
-"family": "bench"
-},
-"FFC106CB": {
-"title": "Decline Bench Press (Smith Machine)",
-"family": "bench"
-},
-"A351AED7": {
-"title": "Decline Chest Fly (Dumbbell)",
-"family": "light",
-"implements": 2
-},
-"BC10A922": {
-"title": "Decline Crunch",
-"family": "sit_up"
-},
-"B2398CD1": {
-"title": "Decline Crunch (Weighted)",
-"family": "sit_up"
-},
-"C43825EA": {
-"title": "Decline Push Up",
-"family": "hands"
-},
-"6575F52D": {
-"title": "Diamond Push Up",
-"family": "hands"
-},
-"7DA843A3": {
-"title": "Downward Dog",
-"family": "nothing"
-},
-"D950429E": {
-"title": "Drag Curl",
-"family": "light"
-},
-"AFC29472": {
-"title": "Dragon Flag",
-"family": "sit_up"
-},
-"B7192800": {
-"title": "Dragonfly",
-"family": "sit_up"
-},
-"F1E57334": {
-"title": "Dumbbell Row",
-"family": "row_supported"
-},
-"F3717B0E": {
-"title": "Dumbbell Snatch",
-"family": "olympic"
-},
-"F72FA239": {
-"title": "Dumbbell Squeeze Press",
-"family": "bench",
-"implements": 2
-},
-"BF6ECE89": {
-"title": "Dumbbell Step Up",
-"family": "step_up",
-"implements": 2,
-"oneLeg": true
-},
-"01A35BF9": {
-"title": "EZ Bar Biceps Curl",
-"family": "light"
-},
-"A01BE509": {
-"title": "Elbow to Knee",
-"family": "sit_up"
-},
-"3303376C": {
-"title": "Elliptical Trainer",
-"family": "nothing"
-},
-"BE640BA0": {
-"title": "Face Pull",
-"family": "light"
-},
-"50C613D0": {
-"title": "Farmers Walk",
-"family": "carry",
-"implements": 2
-},
-"867AC3B6": {
-"title": "Feet Up Bench Press (Barbell)",
-"family": "bench"
-},
-"2AF8B552": {
-"title": "Fire Hydrants",
-"family": "hip_abduction"
-},
-"D53F2886": {
-"title": "Floor Press (Barbell)",
-"family": "bench"
-},
-"756EE329": {
-"title": "Floor Press (Dumbbell)",
-"family": "bench",
-"implements": 2
-},
-"A57D38D5": {
-"title": "Floor Triceps Dip",
-"family": "dip"
-},
-"2FA77B28": {
-"title": "Flutter Kicks",
-"family": "sit_up"
-},
-"207DC636": {
-"title": "Frog Jumps",
-"family": "jump"
-},
-"F6948F17": {
-"title": "Frog Pumps (Dumbbell)",
-"family": "hip_thrust"
-},
-"0E608350": {
-"title": "Front Lever Hold",
-"family": "hands"
-},
-"30F03BF0": {
-"title": "Front Lever Raise",
-"family": "hands"
-},
-"47B036EF": {
-"title": "Front Raise (Band)",
-"family": "upright"
-},
-"BD86EFD5": {
-"title": "Front Raise (Barbell)",
-"family": "upright"
-},
-"DBB91A3C": {
-"title": "Front Raise (Cable)",
-"family": "upright"
-},
-"8293E554": {
-"title": "Front Raise (Dumbbell)",
-"family": "upright",
-"implements": 2
-},
-"796E8E2C": {
-"title": "Front Raise (Suspension)",
-"family": "upright"
-},
-"5046D0A9": {
-"title": "Front Squat",
-"family": "goblet_squat"
-},
-"1283BBA6": {
-"title": "Full Squat",
-"family": "squat"
-},
-"CDA23948": {
-"title": "Glute Bridge",
-"family": "hip_thrust"
-},
-"49C922A1": {
-"title": "Glute Bridge (Barbell)",
-"family": "hip_thrust"
-},
-"68B83EE0": {
-"title": "Glute Ham Raise",
-"family": "leg_curl"
-},
-"CBA02382": {
-"title": "Glute Kickback (Machine)",
-"family": "hip_extension"
-},
-"987234AB": {
-"title": "Glute Kickback on Floor",
-"family": "hip_extension"
-},
-"3D0C7C75": {
-"title": "Goblet Squat",
-"family": "goblet_squat"
-},
-"4180C405": {
-"title": "Good Morning (Barbell)",
-"family": "good_morning"
-},
-"05487216": {
-"title": "Gorilla Row (Kettlebell)",
-"family": "row_bent"
-},
-"023947AB": {
-"title": "HIIT",
-"family": "run"
-},
-"AC5A4C58": {
-"title": "Hack Squat",
-"family": "hack_squat"
-},
-"1E42FD5F": {
-"title": "Hack Squat (Machine)",
-"family": "hack_squat"
-},
-"1D4B3D6B": {
-"title": "Hammer Curl (Band)",
-"family": "light"
-},
-"36E8F14E": {
-"title": "Hammer Curl (Cable)",
-"family": "light"
-},
-"7E3BC8B6": {
-"title": "Hammer Curl (Dumbbell)",
-"family": "light",
-"implements": 2
-},
-"BE3615CF": {
-"title": "Handstand Hold",
-"family": "hands"
-},
-"90B04F96": {
-"title": "Handstand Push Up",
-"family": "hands"
-},
-"BD4E7E53": {
-"title": "Hang Clean",
-"family": "olympic"
-},
-"F4E77594": {
-"title": "Hang Snatch",
-"family": "olympic"
-},
-"08590920": {
-"title": "Hanging Knee Raise",
-"family": "pull"
-},
-"F8356514": {
-"title": "Hanging Leg Raise",
-"family": "pull"
-},
-"567FB505": {
-"title": "Heel Taps",
-"family": "sit_up"
-},
-"BE89C631": {
-"title": "Hex Press (Dumbbell)",
-"family": "bench",
-"implements": 2
-},
-"C9CCB878": {
-"title": "High Knee Skips",
-"family": "light"
-},
-"150E076B": {
-"title": "High Knees",
-"family": "light"
-},
-"1C34A172": {
-"title": "Hiking",
-"family": "walk"
-},
-"C469EA70": {
-"title": "Hip Abduction (Cable)",
-"family": "hip_abduction"
-},
-"F4B4C6EE": {
-"title": "Hip Abduction (Machine)",
-"family": "hip_abduction"
-},
-"22578A94": {
-"title": "Hip Adduction (Cable)",
-"family": "hip_adduction"
-},
-"8BEBFED6": {
-"title": "Hip Adduction (Machine)",
-"family": "hip_adduction"
-},
-"92B8C7E1": {
-"title": "Hip Thrust",
-"family": "hip_thrust"
-},
-"D57C2EC7": {
-"title": "Hip Thrust (Barbell)",
-"family": "hip_thrust"
-},
-"DA5430FC": {
-"title": "Hip Thrust (Dumbbell)",
-"family": "hip_thrust"
-},
-"68CE0B9B": {
-"title": "Hip Thrust (Machine)",
-"family": "hip_thrust"
-},
-"291ABA92": {
-"title": "Hip Thrust (Smith Machine)",
-"family": "hip_thrust"
-},
-"970ADF87": {
-"title": "Hollow Rock",
-"family": "sit_up"
-},
-"50DFDFAB": {
-"title": "Incline Bench Press (Barbell)",
-"family": "bench"
-},
-"07B38369": {
-"title": "Incline Bench Press (Dumbbell)",
-"family": "bench",
-"implements": 2
-},
-"3A6FA3D1": {
-"title": "Incline Bench Press (Smith Machine)",
-"family": "bench"
-},
-"D3E2AB55": {
-"title": "Incline Chest Fly (Dumbbell)",
-"family": "light",
-"implements": 2
-},
-"FBF92739": {
-"title": "Incline Chest Press (Machine)",
-"family": "bench"
-},
-"39C99849": {
-"title": "Incline Push Ups",
-"family": "hands"
-},
-"425805F4": {
-"title": "Inverted Row",
-"family": "row_supported"
-},
-"24706DCD": {
-"title": "Iso-Lateral Chest Press (Machine)",
-"family": "bench"
-},
-"BC3492DA": {
-"title": "Iso-Lateral High Row (Machine)",
-"family": "row_supported"
-},
-"91FAFBA3": {
-"title": "Iso-Lateral Low Row",
-"family": "row_supported"
-},
-"AA1EB7D8": {
-"title": "Iso-Lateral Row (Machine)",
-"family": "row_supported"
-},
-"74103F24": {
-"title": "JM Press (Barbell)",
-"family": "bench"
-},
-"D410F649": {
-"title": "Jack Knife (Suspension)",
-"family": "sit_up"
-},
-"32B0B590": {
-"title": "Jackknife Sit Up",
-"family": "sit_up"
-},
-"040BA2E3": {
-"title": "Jump Rope",
-"family": "hop"
-},
-"BA3DE542": {
-"title": "Jump Shrug",
-"family": "olympic"
-},
-"70D4EBBF": {
-"title": "Jump Squat",
-"family": "jump"
-},
-"991833C2": {
-"title": "Jumping Jack",
-"family": "jump"
-},
-"5CC07A1F": {
-"title": "Jumping Lunge",
-"family": "jump",
-"oneLeg": true
-},
-"55BA475A": {
-"title": "Kettlebell Around the World",
-"family": "light"
-},
-"F99C211D": {
-"title": "Kettlebell Clean",
-"family": "olympic"
-},
-"4E239ED8": {
-"title": "Kettlebell Curl",
-"family": "light"
-},
-"A127DA73": {
-"title": "Kettlebell Goblet Squat",
-"family": "goblet_squat"
-},
-"4288G454": {
-"title": "Kettlebell Halo",
-"family": "light"
-},
-"9B13BA4B": {
-"title": "Kettlebell High Pull",
-"family": "olympic"
-},
-"6433CD93": {
-"title": "Kettlebell Shoulder Press",
-"family": "press_standing"
-},
-"89304423": {
-"title": "Kettlebell Snatch",
-"family": "olympic"
-},
-"F8A0FCCA": {
-"title": "Kettlebell Swing",
-"family": "swing"
-},
-"5F8903BF": {
-"title": "Kettlebell Turkish Get Up",
-"family": "carry"
-},
-"A91838C0": {
-"title": "Kipping Pull Up",
-"family": "pull"
-},
-"98237BA2": {
-"title": "Knee Raise Parallel Bars",
-"family": "pull"
-},
-"D82EA543": {
-"title": "Kneeling Pulldown (band)",
-"family": "pull"
-},
-"B74A95BB": {
-"title": "Kneeling Push Up",
-"family": "hands"
-},
-"6D54A050": {
-"title": "L-Sit Hold",
-"family": "pull"
-},
-"923874CA": {
-"title": "Landmine 180",
-"family": "light"
-},
-"D7D7FCCE": {
-"title": "Landmine Row",
-"family": "row_bent"
-},
-"983274DD": {
-"title": "Landmine Squat and Press",
-"family": "thruster"
-},
-"D2FE7B2E": {
-"title": "Lat Pulldown (Band)",
-"family": "pull"
-},
-"6A6C31A5": {
-"title": "Lat Pulldown (Cable)",
-"family": "pull"
-},
-"473CF5B8": {
-"title": "Lat Pulldown (Machine)",
-"family": "pull"
-},
-"4E5257DE": {
-"title": "Lat Pulldown - Close Grip (Cable)",
-"family": "pull"
-},
-"EC02979E": {
-"title": "Lateral Band Walks",
-"family": "hip_abduction"
-},
-"07EBC4DC": {
-"title": "Lateral Box Jump",
-"family": "jump"
-},
-"DC59D143": {
-"title": "Lateral Leg Raises",
-"family": "hip_abduction"
-},
-"F2A37357": {
-"title": "Lateral Lunge",
-"family": "lunge",
-"oneLeg": true
-},
-"DF200976": {
-"title": "Lateral Raise (Band)",
-"family": "upright"
-},
-"BE289E45": {
-"title": "Lateral Raise (Cable)",
-"family": "upright"
-},
-"422B08F1": {
-"title": "Lateral Raise (Dumbbell)",
-"family": "upright",
-"implements": 2
-},
-"D5D0354D": {
-"title": "Lateral Raise (Machine)",
-"family": "upright"
-},
-"D731CCA8": {
-"title": "Lateral Squat",
-"family": "squat"
-},
-"75A4F6C4": {
-"title": "Leg Extension (Machine)",
-"family": "leg_extension"
-},
-"C7973E0E": {
-"title": "Leg Press (Machine)",
-"family": "leg_press"
-},
-"0EB695C9": {
-"title": "Leg Press Horizontal (Machine)",
-"family": "leg_press"
-},
-"0482DA98": {
-"title": "Leg Raise Parallel Bars",
-"family": "pull"
-},
-"293483AD": {
-"title": "Low Cable Fly Crossovers",
-"family": "light"
-},
-"8A2E6481": {
-"title": "Low Row (Suspension)",
-"family": "row_supported"
-},
-"5E1A7777": {
-"title": "Lunge",
-"family": "lunge",
-"oneLeg": true
-},
-"6E6EE645": {
-"title": "Lunge (Barbell)",
-"family": "lunge",
-"oneLeg": true
-},
-"B537D09F": {
-"title": "Lunge (Dumbbell)",
-"family": "lunge",
-"implements": 2,
-"oneLeg": true
-},
-"BD5935CF": {
-"title": "Lying Knee Raise",
-"family": "sit_up"
-},
-"B8127AD1": {
-"title": "Lying Leg Curl (Machine)",
-"family": "leg_curl"
-},
-"09C9F635": {
-"title": "Lying Leg Raise",
-"family": "sit_up"
-},
-"22FEDCA4": {
-"title": "Lying Neck Curls",
-"family": "light"
-},
-"31B8DA0F": {
-"title": "Lying Neck Curls (Weighted)",
-"family": "light"
-},
-"0910BD28": {
-"title": "Lying Neck Extension",
-"family": "light"
-},
-"D6A73CF2": {
-"title": "Lying Neck Extension (Weighted)",
-"family": "light"
-},
-"C732C341": {
-"title": "Meadows Rows (Barbell)",
-"family": "row_bent"
-},
-"F49E31D6": {
-"title": "Mountain Climber",
-"family": "hands"
-},
-"9F9C164B": {
-"title": "Muscle Up",
-"family": "pull"
-},
-"F60BDDF8": {
-"title": "Negative Pull Up",
-"family": "pull"
-},
-"108D7A14": {
-"title": "Nordic Hamstrings Curls",
-"family": "leg_curl"
-},
-"DBE341AA": {
-"title": "Oblique Crunch",
-"family": "sit_up"
-},
-"B140095E": {
-"title": "One Arm Push Up",
-"family": "hands"
-},
-"582ADA23": {
-"title": "Overhead Curl (Cable)",
-"family": "light"
-},
-"4C6721B9": {
-"title": "Overhead Dumbbell Lunge",
-"family": "lunge",
-"implements": 2,
-"oneLeg": true
-},
-"54E60954": {
-"title": "Overhead Plate Raise",
-"family": "upright"
-},
-"7B8D84E8": {
-"title": "Overhead Press (Barbell)",
-"family": "press_standing"
-},
-"6AC96645": {
-"title": "Overhead Press (Dumbbell)",
-"family": "press_standing",
-"implements": 2
-},
-"B09A1304": {
-"title": "Overhead Press (Smith Machine)",
-"family": "press_seated"
-},
-"2CFED196": {
-"title": "Overhead Squat",
-"family": "goblet_squat"
-},
-"B5EFBF9C": {
-"title": "Overhead Triceps Extension (Cable)",
-"family": "light"
-},
-"FBEE8279": {
-"title": "Partial Glute Bridge (Barbell)",
-"family": "hip_thrust"
-},
-"CE1054CE": {
-"title": "Pause Squat (Barbell)",
-"family": "squat"
-},
-"018ADC12": {
-"title": "Pendlay Row (Barbell)",
-"family": "row_bent"
-},
-"30E293E3": {
-"title": "Pendulum Squat (Machine)",
-"family": "hack_squat"
-},
-"0EFE8162": {
-"title": "Pike Pushup",
-"family": "hands"
-},
-"EC2510CD": {
-"title": "Pilates",
-"family": "nothing"
-},
-"942BAD12": {
-"title": "Pinwheel Curl (Dumbbell)",
-"family": "light",
-"implements": 2
-},
-"3FF6A22E": {
-"title": "Pistol Squat",
-"family": "lunge",
-"oneLeg": true
-},
-"C6C9B8A0": {
-"title": "Plank",
-"family": "hands"
-},
-"31436F5D": {
-"title": "Plank Pushup",
-"family": "hands"
-},
-"9283ABD5": {
-"title": "Plate Curl",
-"family": "light"
-},
-"DBF9273A": {
-"title": "Plate Front Raise",
-"family": "upright"
-},
-"982734D4": {
-"title": "Plate Press",
-"family": "light"
-},
-"9373FSD1": {
-"title": "Plate Squeeze (Svend Press)",
-"family": "light"
-},
-"C628D768": {
-"title": "Power Clean",
-"family": "olympic"
-},
-"E22F9358": {
-"title": "Power Snatch",
-"family": "olympic"
-},
-"4F942934": {
-"title": "Preacher Curl (Barbell)",
-"family": "light"
-},
-"FAB6EB2F": {
-"title": "Preacher Curl (Dumbbell)",
-"family": "light",
-"implements": 2
-},
-"1E9A6B8E": {
-"title": "Preacher Curl (Machine)",
-"family": "light"
-},
-"84A77566": {
-"title": "Press Under",
-"family": "olympic"
-},
-"1B2B1E7C": {
-"title": "Pull Up",
-"family": "pull"
-},
-"2C37EC5E": {
-"title": "Pull Up (Assisted)",
-"family": "pull",
-"assisted": true
-},
-"56808FD2": {
-"title": "Pull Up (Band)",
-"family": "pull"
-},
-"729237D1": {
-"title": "Pull Up (Weighted)",
-"family": "pull"
-},
-"67280085": {
-"title": "Pullover (Dumbbell)",
-"family": "light"
-},
-"B123DD01": {
-"title": "Pullover (Machine)",
-"family": "light"
-},
-"542F3CD5": {
-"title": "Push Press",
-"family": "press_standing"
-},
-"392887AA": {
-"title": "Push Up",
-"family": "hands"
-},
-"19372ABC": {
-"title": "Push Up (Weighted)",
-"family": "hands"
-},
-"947DAC23": {
-"title": "Push Up - Close Grip",
-"family": "hands"
-},
-"FE389074": {
-"title": "Rack Pull",
-"family": "deadlift"
-},
-"C315DC2A": {
-"title": "Rear Delt Reverse Fly (Cable)",
-"family": "light"
-},
-"E5988A0A": {
-"title": "Rear Delt Reverse Fly (Dumbbell)",
-"family": "light",
-"implements": 2
-},
-"D8281C62": {
-"title": "Rear Delt Reverse Fly (Machine)",
-"family": "light"
-},
-"1ADF8723": {
-"title": "Rear Kick (Machine)",
-"family": "hip_extension"
-},
-"7FD2EC3E": {
-"title": "Recumbent Bike",
-"family": "nothing"
-},
-"1B89CA1B": {
-"title": "Renegade Row (Dumbbell)",
-"family": "row_bent",
-"implements": 2
-},
-"7952B5CD": {
-"title": "Reverse Crunch",
-"family": "sit_up"
-},
-"112FC6B7": {
-"title": "Reverse Curl (Barbell)",
-"family": "light"
-},
-"9F48F858": {
-"title": "Reverse Curl (Cable)",
-"family": "light"
-},
-"B567DD46": {
-"title": "Reverse Curl (Dumbbell)",
-"family": "light",
-"implements": 2
-},
-"9264ADA1": {
-"title": "Reverse Fly Single Arm (Cable)",
-"family": "light"
-},
-"1FF4097B": {
-"title": "Reverse Grip Concentration Curl",
-"family": "light"
-},
-"046E25A2": {
-"title": "Reverse Grip Lat Pulldown (Cable)",
-"family": "pull"
-},
-"8B5BED30": {
-"title": "Reverse Grip Triceps Pushdown",
-"family": "light"
-},
-"7C0028C3": {
-"title": "Reverse Hyperextension",
-"family": "back_extension"
-},
-"C284D923": {
-"title": "Reverse Lunge",
-"family": "lunge",
-"oneLeg": true
-},
-"818BA121": {
-"title": "Reverse Lunge (Barbell)",
-"family": "lunge",
-"oneLeg": true
-},
-"FFDA283B": {
-"title": "Reverse Lunge (Dumbbell)",
-"family": "lunge",
-"implements": 2,
-"oneLeg": true
-},
-"99B49684": {
-"title": "Reverse Plank",
-"family": "hands"
-},
-"D8460FA6": {
-"title": "Reverse Wrist Curl (Dumbbell)",
-"family": "light",
-"implements": 2
-},
-"51A0EDAA": {
-"title": "Ring Dips",
-"family": "dip"
-},
-"5F09F0FC": {
-"title": "Ring Pull Up",
-"family": "pull"
-},
-"AEA56BDC": {
-"title": "Ring Push Up",
-"family": "hands"
-},
-"2B4B7310": {
-"title": "Romanian Deadlift (Barbell)",
-"family": "good_morning"
-},
-"72CFFAD5": {
-"title": "Romanian Deadlift (Dumbbell)",
-"family": "good_morning",
-"implements": 2
-},
-"0B9B92BA": {
-"title": "Romanian Deadlift (Smith Machine)",
-"family": "good_morning"
-},
-"234897AB": {
-"title": "Rope Cable Curl",
-"family": "light"
-},
-"9273BA17": {
-"title": "Rope Straight Arm Pulldown",
-"family": "pull"
-},
-"0222DB42": {
-"title": "Rowing Machine",
-"family": "rowing"
-},
-"AC1BB830": {
-"title": "Running",
-"family": "run"
-},
-"BB83BDDE": {
-"title": "Russian Twist (Bodyweight)",
-"family": "sit_up"
-},
-"2982AA23": {
-"title": "Russian Twist (Weighted)",
-"family": "sit_up"
-},
-"C7AE420A": {
-"title": "Scapular Pull Ups",
-"family": "pull"
-},
-"DF3BDB9C": {
-"title": "Seal Row (Barbell)",
-"family": "row_supported"
-},
-"7E93E23F": {
-"title": "Seal Row (Dumbbell)",
-"family": "row_supported",
-"implements": 2
-},
-"F1D60854": {
-"title": "Seated Cable Row - Bar Grip",
-"family": "row_supported"
-},
-"C3BCABB3": {
-"title": "Seated Cable Row - Bar Wide Grip",
-"family": "row_supported"
-},
-"0393F233": {
-"title": "Seated Cable Row - V Grip (Cable)",
-"family": "row_supported"
-},
-"062AB91A": {
-"title": "Seated Calf Raise",
-"family": "calf_seated"
-},
-"6B4C797E": {
-"title": "Seated Chest Flys (Cable)",
-"family": "light"
-},
-"5122E7D9": {
-"title": "Seated Dip Machine",
-"family": "dip"
-},
-"8BAB2735": {
-"title": "Seated Incline Curl (Dumbbell)",
-"family": "light",
-"implements": 2
-},
-"C01F58D1": {
-"title": "Seated Incline Hammer Curl (Dumbbell)",
-"family": "light",
-"implements": 2
-},
-"9372FFAA": {
-"title": "Seated Lateral Raise (Dumbbell)",
-"family": "upright",
-"implements": 2
-},
-"11A123F3": {
-"title": "Seated Leg Curl (Machine)",
-"family": "leg_curl"
-},
-"91AF29E0": {
-"title": "Seated Overhead Press (Barbell)",
-"family": "press_seated"
-},
-"9930DF71": {
-"title": "Seated Overhead Press (Dumbbell)",
-"family": "press_seated",
-"implements": 2
-},
-"1006DF48": {
-"title": "Seated Palms Up Wrist Curl",
-"family": "light"
-},
-"1DF4A847": {
-"title": "Seated Row (Machine)",
-"family": "row_supported"
-},
-"9237BAD1": {
-"title": "Seated Shoulder Press (Machine)",
-"family": "press_seated"
-},
-"234BC743": {
-"title": "Seated Triceps Press",
-"family": "light"
-},
-"95F2E076": {
-"title": "Seated Wrist Curl (Barbell)",
-"family": "light"
-},
-"9202CC23": {
-"title": "Seated Wrist Extension (Barbell)",
-"family": "light"
-},
-"878CD1D0": {
-"title": "Shoulder Press (Dumbbell)",
-"family": "press_seated",
-"implements": 2
-},
-"059E835D": {
-"title": "Shoulder Press (Machine Plates)",
-"family": "press_seated"
-},
-"502FCE31": {
-"title": "Shoulder Taps",
-"family": "hands"
-},
-"0B841777": {
-"title": "Shrug (Barbell)",
-"family": "shrug"
-},
-"FFABC123": {
-"title": "Shrug (Cable)",
-"family": "shrug"
-},
-"ABEC557F": {
-"title": "Shrug (Dumbbell)",
-"family": "shrug",
-"implements": 2
-},
-"19A38071": {
-"title": "Shrug (Machine)",
-"family": "shrug"
-},
-"742E5BD5": {
-"title": "Shrug (Smith Machine)",
-"family": "shrug"
-},
-"37F9EDA7": {
-"title": "Side Bend",
-"family": "light"
-},
-"026FD047": {
-"title": "Side Bend (Dumbbell)",
-"family": "light"
-},
-"E3EDA509": {
-"title": "Side Plank",
-"family": "hands"
-},
-"8372BBCC": {
-"title": "Single Arm Cable Crossover",
-"family": "light"
-},
-"D0C4A899": {
-"title": "Single Arm Cable Row",
-"family": "row_supported"
-},
-"B33B526E": {
-"title": "Single Arm Curl (Cable)",
-"family": "light"
-},
-"1837BA23": {
-"title": "Single Arm Landmine Press (Barbell)",
-"family": "press_standing"
-},
-"2EE45F81": {
-"title": "Single Arm Lat Pulldown",
-"family": "pull"
-},
-"DE68C825": {
-"title": "Single Arm Lateral Raise (Cable)",
-"family": "upright"
-},
-"8347DFD1": {
-"title": "Single Arm Tricep Extension (Dumbbell)",
-"family": "light"
-},
-"552AB030": {
-"title": "Single Arm Triceps Pushdown (Cable)",
-"family": "light"
-},
-"629AE73D": {
-"title": "Single Leg Extensions",
-"family": "leg_extension",
-"oneLeg": true
-},
-"CBC0D834": {
-"title": "Single Leg Glute Bridge",
-"family": "hip_thrust",
-"oneLeg": true
-},
-"487B3755": {
-"title": "Single Leg Hip Thrust",
-"family": "hip_thrust",
-"oneLeg": true
-},
-"D1CD146F": {
-"title": "Single Leg Hip Thrust (Dumbbell)",
-"family": "hip_thrust",
-"oneLeg": true
-},
-"3FD83744": {
-"title": "Single Leg Press (Machine)",
-"family": "leg_press",
-"oneLeg": true
-},
-"93472AC1": {
-"title": "Single Leg Romanian Deadlift (Barbell)",
-"family": "good_morning",
-"oneLeg": true
-},
-"937292AB": {
-"title": "Single Leg Romanian Deadlift (Dumbbell)",
-"family": "good_morning",
-"implements": 2,
-"oneLeg": true
-},
-"238BA231": {
-"title": "Single Leg Standing Calf Raise",
-"family": "calf_standing",
-"oneLeg": true
-},
-"E51CCBE5": {
-"title": "Single Leg Standing Calf Raise (Barbell)",
-"family": "calf_standing",
-"oneLeg": true
-},
-"5DA40761": {
-"title": "Single Leg Standing Calf Raise (Dumbbell)",
-"family": "calf_standing",
-"implements": 2,
-"oneLeg": true
-},
-"B05C2C29": {
-"title": "Single Leg Standing Calf Raise (Machine)",
-"family": "calf_standing",
-"oneLeg": true
-},
-"F5DEF1EB": {
-"title": "Sissy Squat (Weighted)",
-"family": "light"
-},
-"022DF610": {
-"title": "Sit Up",
-"family": "sit_up"
-},
-"9237BA12": {
-"title": "Sit Up (Weighted)",
-"family": "sit_up"
-},
-"24A809EF": {
-"title": "Skating",
-"family": "nothing"
-},
-"5D99A2FA": {
-"title": "Ski Erg",
-"family": "nothing"
-},
-"84325755": {
-"title": "Skiing",
-"family": "nothing"
-},
-"875F585F": {
-"title": "Skullcrusher (Barbell)",
-"family": "light"
-},
-"68F8A292": {
-"title": "Skullcrusher (Dumbbell)",
-"family": "light",
-"implements": 2
-},
-"7D1BD41D": {
-"title": "Sled Pull",
-"family": "walk"
-},
-"7757171F": {
-"title": "Sled Push",
-"family": "walk"
-},
-"AC0A1BF3": {
-"title": "Sled Push",
-"family": "walk"
-},
-"FB09C938": {
-"title": "Snatch",
-"family": "olympic"
-},
-"911A58D3": {
-"title": "Snowboarding",
-"family": "nothing"
-},
-"2348AB72": {
-"title": "Spider Curl (Barbell)",
-"family": "light"
-},
-"90427D4A": {
-"title": "Spider Curl (Dumbbell)",
-"family": "light",
-"implements": 2
-},
-"C10A5AC9": {
-"title": "Spiderman",
-"family": "hands"
-},
-"213AB238": {
-"title": "Spinning",
-"family": "nothing"
-},
-"E764B907": {
-"title": "Split Jerk",
-"family": "olympic"
-},
-"20C1A3CB": {
-"title": "Split Squat (Dumbbell)",
-"family": "lunge",
-"implements": 2,
-"oneLeg": true
-},
-"9283BABA": {
-"title": "Sprints",
-"family": "run"
-},
-"F1258206": {
-"title": "Squat (Band)",
-"family": "squat"
-},
-"D04AC939": {
-"title": "Squat (Barbell)",
-"family": "squat"
-},
-"9694DA61": {
-"title": "Squat (Bodyweight)",
-"family": "squat"
-},
-"DCFF3E9F": {
-"title": "Squat (Dumbbell)",
-"family": "goblet_squat",
-"implements": 2
-},
-"CC35A01F": {
-"title": "Squat (Machine)",
-"family": "hack_squat"
-},
-"DDCC3821": {
-"title": "Squat (Smith Machine)",
-"family": "squat"
-},
-"B82D6418": {
-"title": "Squat (Suspension)",
-"family": "light"
-},
-"A8814C06": {
-"title": "Squat Row",
-"family": "light"
-},
-"4377A52B": {
-"title": "Stair Machine (Floors)",
-"family": "stairs"
-},
-"4377A52C": {
-"title": "Stair Machine (Steps)",
-"family": "stairs"
-},
-"ACB2751D": {
-"title": "Standing Cable Glute Kickbacks",
-"family": "hip_extension"
-},
-"06745E58": {
-"title": "Standing Calf Raise",
-"family": "calf_standing"
-},
-"E53CCBE5": {
-"title": "Standing Calf Raise (Barbell)",
-"family": "calf_standing"
-},
-"6DA40660": {
-"title": "Standing Calf Raise (Dumbbell)",
-"family": "calf_standing",
-"implements": 2
-},
-"E05C2C38": {
-"title": "Standing Calf Raise (Machine)",
-"family": "calf_standing"
-},
-"AA52E8D2": {
-"title": "Standing Calf Raise (Smith)",
-"family": "calf_standing"
-},
-"6120CAAB": {
-"title": "Standing Leg Curls",
-"family": "leg_curl"
-},
-"073032BB": {
-"title": "Standing Military Press (Barbell)",
-"family": "press_standing"
-},
-"28927A36": {
-"title": "Standing Y Raise (Cable)",
-"family": "upright"
-},
-"128A2381": {
-"title": "Step Up",
-"family": "step_up",
-"oneLeg": true
-},
-"EE2938D1": {
-"title": "Sternum Pull up (Gironda)",
-"family": "pull"
-},
-"D2387AB1": {
-"title": "Straight Arm Lat Pulldown (Cable)",
-"family": "pull"
-},
-"2A48E443": {
-"title": "Straight Leg Deadlift",
-"family": "good_morning"
-},
-"527DA061": {
-"title": "Stretching",
-"family": "nothing"
-},
-"7593855D": {
-"title": "Suitcase Carry (Dumbbell)",
-"family": "carry"
-},
-"D20D7BBE": {
-"title": "Sumo Deadlift",
-"family": "deadlift"
-},
-"3F5F8D40": {
-"title": "Sumo Squat",
-"family": "squat"
-},
-"6622E5A0": {
-"title": "Sumo Squat (Barbell)",
-"family": "squat"
-},
-"05293BCA": {
-"title": "Sumo Squat (Dumbbell)",
-"family": "goblet_squat"
-},
-"5E10D0E6": {
-"title": "Sumo Squat (Kettlebell)",
-"family": "goblet_squat"
-},
-"218DA87C": {
-"title": "Superman",
-"family": "back_extension"
-},
-"B60A678F": {
-"title": "Swimming",
-"family": "nothing"
-},
-"08A2974E": {
-"title": "T Bar Row",
-"family": "row_bent"
-},
-"90E506D5": {
-"title": "Thruster (Barbell)",
-"family": "thruster"
-},
-"10313AFD": {
-"title": "Thruster (Kettlebell)",
-"family": "thruster"
-},
-"75BAC5C3": {
-"title": "Toe Touch",
-"family": "sit_up"
-},
-"B94E35E1": {
-"title": "Toes to Bar",
-"family": "pull"
-},
-"FBB62888": {
-"title": "Torso Rotation",
-"family": "light"
-},
-"243710DE": {
-"title": "Treadmill",
-"family": "run"
-},
-"28BB4A95": {
-"title": "Triceps Dip",
-"family": "dip"
-},
-"4B4BF8C2": {
-"title": "Triceps Dip (Assisted)",
-"family": "dip",
-"assisted": true
-},
-"10347BAC": {
-"title": "Triceps Dip (Weighted)",
-"family": "dip"
-},
-"2F8D3067": {
-"title": "Triceps Extension (Barbell)",
-"family": "light"
-},
-"21310F5F": {
-"title": "Triceps Extension (Cable)",
-"family": "light"
-},
-"3765684D": {
-"title": "Triceps Extension (Dumbbell)",
-"family": "light"
-},
-"3092FADD": {
-"title": "Triceps Extension (Machine)",
-"family": "light"
-},
-"6182EE83": {
-"title": "Triceps Extension (Suspension)",
-"family": "light"
-},
-"EC3B69A3": {
-"title": "Triceps Kickback (Cable)",
-"family": "light"
-},
-"6127A3AD": {
-"title": "Triceps Kickback (Dumbbell)",
-"family": "light"
-},
-"CDC472B1": {
-"title": "Triceps Pressdown",
-"family": "light"
-},
-"93A552C6": {
-"title": "Triceps Pushdown",
-"family": "light"
-},
-"94B7239B": {
-"title": "Triceps Rope Pushdown",
-"family": "light"
-},
-"7AB9A362": {
-"title": "Upright Row (Barbell)",
-"family": "upright"
-},
-"286C1D0B": {
-"title": "Upright Row (Cable)",
-"family": "upright"
-},
-"797F0782": {
-"title": "Upright Row (Dumbbell)",
-"family": "upright",
-"implements": 2
-},
-"6BE68B62": {
-"title": "V Up",
-"family": "sit_up"
-},
-"72880C57": {
-"title": "Vertical Traction (Machine)",
-"family": "pull"
-},
-"72297E8C": {
-"title": "Waiter Curl (Dumbbell)",
-"family": "light",
-"implements": 2
-},
-"33EDD7DB": {
-"title": "Walking",
-"family": "walk"
-},
-"32HKJ34K": {
-"title": "Walking Lunge",
-"family": "lunge",
-"oneLeg": true
-},
-"A733CC5B": {
-"title": "Walking Lunge (Dumbbell)",
-"family": "lunge",
-"implements": 2,
-"oneLeg": true
-},
-"F30A4F01": {
-"title": "Walking Lunge (Sandbag)",
-"family": "lunge",
-"oneLeg": true
-},
-"A1F47ACC": {
-"title": "Wall Ball",
-"family": "thruster"
-},
-"C8706C80": {
-"title": "Wall Sit",
-"family": "light"
-},
-"79EF4E4F": {
-"title": "Warm Up",
-"family": "nothing"
-},
-"7C50F118": {
-"title": "Wide Pull Up",
-"family": "pull"
-},
-"B31EB524": {
-"title": "Wide-Elbow Triceps Press (Dumbbell)",
-"family": "light"
-},
-"0E4523F4": {
-"title": "Wrist Roller",
-"family": "light"
-},
-"8C9D2928": {
-"title": "Yoga",
-"family": "nothing"
-},
-"40C6A9FC": {
-"title": "Zercher Squat",
-"family": "goblet_squat"
-},
-"123EE239": {
-"title": "Zottman Curl (Dumbbell)",
-"family": "light",
-"implements": 2
-}
+"3BC06AD3": {"title":"21s Bicep Curl","family":"light"},
+"B4F2FF72": {"title":"Ab Scissors","family":"sit_up"},
+"99D5F10E": {"title":"Ab Wheel","family":"push_up"},
+"5E0DDACE": {"title":"Aerobics","family":"run"},
+"43573BB8": {"title":"Air Bike","family":"none"},
+"A69FF221": {"title":"Arnold Press (Dumbbell)","family":"press_seated","implements":2},
+"D4A2FE7E": {"title":"Around The World","family":"light","implements":2},
+"5BFF35BA": {"title":"Assisted Pistol Squats","family":"lunge","oneLeg":true,"assisted":true},
+"4F5866F8": {"title":"Back Extension (Hyperextension)","family":"back_extension"},
+"A05C064D": {"title":"Back Extension (Machine)","family":"back_extension"},
+"091737FA": {"title":"Back Extension (Weighted Hyperextension)","family":"back_extension"},
+"F51D9080": {"title":"Ball Slams","family":"light"},
+"E8D86EE8": {"title":"Band Pullaparts","family":"light"},
+"084A67CA": {"title":"Battle Ropes","family":"none"},
+"B3B1D947": {"title":"Bear Crawl","family":"push_up"},
+"DDB29047": {"title":"Behind the Back Bicep Wrist Curl (Barbell)","family":"light"},
+"2DBCA395": {"title":"Behind the Back Curl (Cable)","family":"light"},
+"3D1CDC75": {"title":"Belt Squat (Machine)","family":"hack_squat"},
+"CD6DC8E5": {"title":"Bench Dip","family":"dip"},
+"35B51B87": {"title":"Bench Press - Close Grip (Barbell)","family":"bench"},
+"E644F828": {"title":"Bench Press - Wide Grip (Barbell)","family":"bench"},
+"79D0BB3A": {"title":"Bench Press (Barbell)","family":"bench"},
+"99C1F2AD": {"title":"Bench Press (Cable)","family":"bench"},
+"3601968B": {"title":"Bench Press (Dumbbell)","family":"bench","implements":2},
+"0FBF7195": {"title":"Bench Press (Smith Machine)","family":"bench"},
+"EA820646": {"title":"Bent Over Row (Band)","family":"row"},
+"55E6546F": {"title":"Bent Over Row (Barbell)","family":"row"},
+"23E92538": {"title":"Bent Over Row (Dumbbell)","family":"row"},
+"EB813C91": {"title":"Bent Over Row (Smith Machine)","family":"row"},
+"A5AC6449": {"title":"Bicep Curl (Barbell)","family":"light"},
+"ADA8623C": {"title":"Bicep Curl (Cable)","family":"light"},
+"37FCC2BB": {"title":"Bicep Curl (Dumbbell)","family":"light","implements":2},
+"AF328E3D": {"title":"Bicep Curl (Machine)","family":"light"},
+"0B4C1902": {"title":"Bicep Curl (Suspension)","family":"light"},
+"A41C7261": {"title":"Bicycle Crunch","family":"sit_up"},
+"594450D2": {"title":"Bicycle Crunch Raised Legs","family":"sit_up"},
+"BD0AD077": {"title":"Bird Dog","family":"hip_extension"},
+"56092DD1": {"title":"Box Jump","family":"jump"},
+"38FC1AB9": {"title":"Box Squat (Barbell)","family":"squat"},
+"A0D8FA1B": {"title":"Boxing","family":"none"},
+"B5D3A742": {"title":"Bulgarian Split Squat","family":"lunge","implements":2,"oneLeg":true},
+"0F24286A": {"title":"Bulgarian Split Squat (Barbell)","family":"lunge","oneLeg":true},
+"BB792A36": {"title":"Burpee","family":"jump"},
+"115CC72C": {"title":"Burpee Broad Jumps","family":"jump"},
+"86B00DDE": {"title":"Burpee Over the Bar","family":"jump"},
+"9DCE2D64": {"title":"Butterfly (Pec Deck)","family":"light"},
+"CC55119B": {"title":"Cable Core Palloff Press","family":"light"},
+"23A48484": {"title":"Cable Crunch","family":"sit_up"},
+"651F844C": {"title":"Cable Fly Crossovers","family":"light"},
+"8C331CD8": {"title":"Cable Pull Through","family":"good_morning"},
+"92D858EA": {"title":"Cable Twist (Down to up)","family":"light"},
+"A2D838BD": {"title":"Cable Twist (Up to down)","family":"light"},
+"47B9DF13": {"title":"Calf Extension (Machine)","family":"calf_seated"},
+"91237BDD": {"title":"Calf Press (Machine)","family":"calf_seated"},
+"6FCD7755": {"title":"Chest Dip","family":"dip"},
+"E9E4089F": {"title":"Chest Dip (Assisted)","family":"dip","assisted":true},
+"29472BE1": {"title":"Chest Dip (Weighted)","family":"dip"},
+"DDB7C19F": {"title":"Chest Fly (Band)","family":"light"},
+"12017185": {"title":"Chest Fly (Dumbbell)","family":"light","implements":2},
+"78683336": {"title":"Chest Fly (Machine)","family":"light"},
+"720B0D70": {"title":"Chest Fly (Suspension)","family":"light"},
+"EAC7D9C5": {"title":"Chest Press (Band)","family":"bench"},
+"7EB3F7C3": {"title":"Chest Press (Machine)","family":"bench"},
+"914F3A96": {"title":"Chest Supported Incline Row (Dumbbell)","family":"row_supported","implements":2},
+"B582299E": {"title":"Chest Supported Reverse Fly (Dumbbell)","family":"row_supported","implements":2},
+"6A8D3193": {"title":"Chest Supported T Bar Row","family":"row_supported"},
+"F21D5693": {"title":"Chest Supported Y Raise (Dumbbell)","family":"light","implements":2},
+"29083183": {"title":"Chin Up","family":"pull_up"},
+"D23C609B": {"title":"Chin Up (Assisted)","family":"pull_up","assisted":true},
+"023943F1": {"title":"Chin Up (Weighted)","family":"pull_up"},
+"CC016611": {"title":"Clamshell","family":"hip_abduction"},
+"10D76E8F": {"title":"Clap Push Ups","family":"push_up"},
+"ABB00838": {"title":"Clean","family":"olympic"},
+"9E09CEC3": {"title":"Clean and Jerk","family":"olympic"},
+"D3095577": {"title":"Clean and Press","family":"olympic"},
+"652FEA39": {"title":"Clean Pull","family":"olympic"},
+"E23F1F2B": {"title":"Climbing","family":"none"},
+"724CDE60": {"title":"Concentration Curl","family":"light","implements":2},
+"32C4D4A2": {"title":"Cross Body Hammer Curl","family":"light","implements":2},
+"DCF3B31B": {"title":"Crunch","family":"sit_up"},
+"EB43ADD4": {"title":"Crunch (Machine)","family":"sit_up"},
+"D928C232": {"title":"Crunch (Weighted)","family":"sit_up"},
+"D39EC9EB": {"title":"Curtsy Lunge (Dumbbell)","family":"lunge","implements":2,"oneLeg":true},
+"D8F7F851": {"title":"Cycling","family":"none"},
+"D8911FC4": {"title":"Dead Bug","family":"light"},
+"B9380898": {"title":"Dead Hang","family":"pull_up"},
+"99507114": {"title":"Deadlift (Band)","family":"deadlift"},
+"C6272009": {"title":"Deadlift (Barbell)","family":"deadlift"},
+"5F4E6DD3": {"title":"Deadlift (Dumbbell)","family":"deadlift","implements":2},
+"20870ED5": {"title":"Deadlift (Smith Machine)","family":"deadlift"},
+"B923B230": {"title":"Deadlift (Trap bar)","family":"deadlift"},
+"FA5D0DE1": {"title":"Deadlift High Pull","family":"olympic"},
+"DA0F0470": {"title":"Decline Bench Press (Barbell)","family":"bench"},
+"18487FA7": {"title":"Decline Bench Press (Dumbbell)","family":"bench","implements":2},
+"FAF31231": {"title":"Decline Bench Press (Machine)","family":"bench"},
+"FFC106CB": {"title":"Decline Bench Press (Smith Machine)","family":"bench"},
+"A351AED7": {"title":"Decline Chest Fly (Dumbbell)","family":"light","implements":2},
+"BC10A922": {"title":"Decline Crunch","family":"sit_up"},
+"B2398CD1": {"title":"Decline Crunch (Weighted)","family":"sit_up"},
+"C43825EA": {"title":"Decline Push Up","family":"push_up"},
+"6575F52D": {"title":"Diamond Push Up","family":"push_up"},
+"7DA843A3": {"title":"Downward Dog","family":"none"},
+"D950429E": {"title":"Drag Curl","family":"light"},
+"AFC29472": {"title":"Dragon Flag","family":"sit_up"},
+"B7192800": {"title":"Dragonfly","family":"sit_up"},
+"F1E57334": {"title":"Dumbbell Row","family":"row_supported"},
+"F3717B0E": {"title":"Dumbbell Snatch","family":"olympic"},
+"F72FA239": {"title":"Dumbbell Squeeze Press","family":"bench","implements":2},
+"BF6ECE89": {"title":"Dumbbell Step Up","family":"step_up","implements":2,"oneLeg":true},
+"A01BE509": {"title":"Elbow to Knee","family":"sit_up"},
+"3303376C": {"title":"Elliptical Trainer","family":"none"},
+"01A35BF9": {"title":"EZ Bar Biceps Curl","family":"light"},
+"BE640BA0": {"title":"Face Pull","family":"light"},
+"50C613D0": {"title":"Farmers Walk","family":"carry","implements":2},
+"867AC3B6": {"title":"Feet Up Bench Press (Barbell)","family":"bench"},
+"2AF8B552": {"title":"Fire Hydrants","family":"hip_abduction"},
+"D53F2886": {"title":"Floor Press (Barbell)","family":"bench"},
+"756EE329": {"title":"Floor Press (Dumbbell)","family":"bench","implements":2},
+"A57D38D5": {"title":"Floor Triceps Dip","family":"dip"},
+"2FA77B28": {"title":"Flutter Kicks","family":"sit_up"},
+"207DC636": {"title":"Frog Jumps","family":"jump"},
+"F6948F17": {"title":"Frog Pumps (Dumbbell)","family":"hip_thrust"},
+"0E608350": {"title":"Front Lever Hold","family":"pull_up"},
+"30F03BF0": {"title":"Front Lever Raise","family":"pull_up"},
+"47B036EF": {"title":"Front Raise (Band)","family":"light"},
+"BD86EFD5": {"title":"Front Raise (Barbell)","family":"light"},
+"DBB91A3C": {"title":"Front Raise (Cable)","family":"light"},
+"8293E554": {"title":"Front Raise (Dumbbell)","family":"light","implements":2},
+"796E8E2C": {"title":"Front Raise (Suspension)","family":"light"},
+"5046D0A9": {"title":"Front Squat","family":"front_squat"},
+"1283BBA6": {"title":"Full Squat","family":"squat"},
+"CDA23948": {"title":"Glute Bridge","family":"hip_thrust"},
+"49C922A1": {"title":"Glute Bridge (Barbell)","family":"hip_thrust"},
+"68B83EE0": {"title":"Glute Ham Raise","family":"leg_curl"},
+"CBA02382": {"title":"Glute Kickback (Machine)","family":"hip_extension"},
+"987234AB": {"title":"Glute Kickback on Floor","family":"hip_extension"},
+"3D0C7C75": {"title":"Goblet Squat","family":"front_squat"},
+"4180C405": {"title":"Good Morning (Barbell)","family":"good_morning"},
+"05487216": {"title":"Gorilla Row (Kettlebell)","family":"row"},
+"AC5A4C58": {"title":"Hack Squat","family":"hack_squat"},
+"1E42FD5F": {"title":"Hack Squat (Machine)","family":"hack_squat"},
+"1D4B3D6B": {"title":"Hammer Curl (Band)","family":"light"},
+"36E8F14E": {"title":"Hammer Curl (Cable)","family":"light"},
+"7E3BC8B6": {"title":"Hammer Curl (Dumbbell)","family":"light","implements":2},
+"BE3615CF": {"title":"Handstand Hold","family":"push_up"},
+"90B04F96": {"title":"Handstand Push Up","family":"push_up"},
+"BD4E7E53": {"title":"Hang Clean","family":"olympic"},
+"F4E77594": {"title":"Hang Snatch","family":"olympic"},
+"08590920": {"title":"Hanging Knee Raise","family":"pull_up"},
+"F8356514": {"title":"Hanging Leg Raise","family":"pull_up"},
+"567FB505": {"title":"Heel Taps","family":"sit_up"},
+"BE89C631": {"title":"Hex Press (Dumbbell)","family":"bench","implements":2},
+"C9CCB878": {"title":"High Knee Skips","family":"light"},
+"150E076B": {"title":"High Knees","family":"light"},
+"023947AB": {"title":"HIIT","family":"run"},
+"1C34A172": {"title":"Hiking","family":"walk"},
+"C469EA70": {"title":"Hip Abduction (Cable)","family":"hip_abduction"},
+"F4B4C6EE": {"title":"Hip Abduction (Machine)","family":"hip_abduction"},
+"22578A94": {"title":"Hip Adduction (Cable)","family":"hip_adduction"},
+"8BEBFED6": {"title":"Hip Adduction (Machine)","family":"hip_adduction"},
+"92B8C7E1": {"title":"Hip Thrust","family":"hip_thrust"},
+"D57C2EC7": {"title":"Hip Thrust (Barbell)","family":"hip_thrust"},
+"DA5430FC": {"title":"Hip Thrust (Dumbbell)","family":"hip_thrust"},
+"68CE0B9B": {"title":"Hip Thrust (Machine)","family":"hip_thrust"},
+"291ABA92": {"title":"Hip Thrust (Smith Machine)","family":"hip_thrust"},
+"970ADF87": {"title":"Hollow Rock","family":"sit_up"},
+"50DFDFAB": {"title":"Incline Bench Press (Barbell)","family":"bench"},
+"07B38369": {"title":"Incline Bench Press (Dumbbell)","family":"bench","implements":2},
+"3A6FA3D1": {"title":"Incline Bench Press (Smith Machine)","family":"bench"},
+"D3E2AB55": {"title":"Incline Chest Fly (Dumbbell)","family":"light","implements":2},
+"FBF92739": {"title":"Incline Chest Press (Machine)","family":"bench"},
+"39C99849": {"title":"Incline Push Ups","family":"push_up"},
+"425805F4": {"title":"Inverted Row","family":"row_supported"},
+"24706DCD": {"title":"Iso-Lateral Chest Press (Machine)","family":"bench"},
+"BC3492DA": {"title":"Iso-Lateral High Row (Machine)","family":"row_supported"},
+"91FAFBA3": {"title":"Iso-Lateral Low Row","family":"row_supported"},
+"AA1EB7D8": {"title":"Iso-Lateral Row (Machine)","family":"row_supported"},
+"D410F649": {"title":"Jack Knife (Suspension)","family":"sit_up"},
+"32B0B590": {"title":"Jackknife Sit Up","family":"sit_up"},
+"74103F24": {"title":"JM Press (Barbell)","family":"bench"},
+"040BA2E3": {"title":"Jump Rope","family":"hop"},
+"BA3DE542": {"title":"Jump Shrug","family":"olympic"},
+"70D4EBBF": {"title":"Jump Squat","family":"jump"},
+"991833C2": {"title":"Jumping Jack","family":"jump"},
+"5CC07A1F": {"title":"Jumping Lunge","family":"jump","oneLeg":true},
+"55BA475A": {"title":"Kettlebell Around the World","family":"light"},
+"F99C211D": {"title":"Kettlebell Clean","family":"olympic"},
+"4E239ED8": {"title":"Kettlebell Curl","family":"light"},
+"A127DA73": {"title":"Kettlebell Goblet Squat","family":"front_squat"},
+"4288G454": {"title":"Kettlebell Halo","family":"light"},
+"9B13BA4B": {"title":"Kettlebell High Pull","family":"olympic"},
+"6433CD93": {"title":"Kettlebell Shoulder Press","family":"press_standing"},
+"89304423": {"title":"Kettlebell Snatch","family":"olympic"},
+"F8A0FCCA": {"title":"Kettlebell Swing","family":"swing"},
+"5F8903BF": {"title":"Kettlebell Turkish Get Up","family":"carry"},
+"A91838C0": {"title":"Kipping Pull Up","family":"pull_up"},
+"98237BA2": {"title":"Knee Raise Parallel Bars","family":"pull_up"},
+"D82EA543": {"title":"Kneeling Pulldown (band)","family":"pull_up"},
+"B74A95BB": {"title":"Kneeling Push Up","family":"push_up"},
+"6D54A050": {"title":"L-Sit Hold","family":"pull_up"},
+"923874CA": {"title":"Landmine 180","family":"light"},
+"D7D7FCCE": {"title":"Landmine Row","family":"row"},
+"983274DD": {"title":"Landmine Squat and Press","family":"thruster"},
+"4E5257DE": {"title":"Lat Pulldown - Close Grip (Cable)","family":"pull_up"},
+"D2FE7B2E": {"title":"Lat Pulldown (Band)","family":"pull_up"},
+"6A6C31A5": {"title":"Lat Pulldown (Cable)","family":"pull_up"},
+"473CF5B8": {"title":"Lat Pulldown (Machine)","family":"pull_up"},
+"EC02979E": {"title":"Lateral Band Walks","family":"hip_abduction"},
+"07EBC4DC": {"title":"Lateral Box Jump","family":"jump"},
+"DC59D143": {"title":"Lateral Leg Raises","family":"hip_abduction"},
+"F2A37357": {"title":"Lateral Lunge","family":"lunge","oneLeg":true},
+"DF200976": {"title":"Lateral Raise (Band)","family":"light"},
+"BE289E45": {"title":"Lateral Raise (Cable)","family":"light"},
+"422B08F1": {"title":"Lateral Raise (Dumbbell)","family":"light","implements":2},
+"D5D0354D": {"title":"Lateral Raise (Machine)","family":"light"},
+"D731CCA8": {"title":"Lateral Squat","family":"squat"},
+"75A4F6C4": {"title":"Leg Extension (Machine)","family":"leg_extension"},
+"C7973E0E": {"title":"Leg Press (Machine)","family":"leg_press"},
+"0EB695C9": {"title":"Leg Press Horizontal (Machine)","family":"leg_press"},
+"0482DA98": {"title":"Leg Raise Parallel Bars","family":"pull_up"},
+"293483AD": {"title":"Low Cable Fly Crossovers","family":"light"},
+"8A2E6481": {"title":"Low Row (Suspension)","family":"row_supported"},
+"5E1A7777": {"title":"Lunge","family":"lunge","oneLeg":true},
+"6E6EE645": {"title":"Lunge (Barbell)","family":"lunge","oneLeg":true},
+"B537D09F": {"title":"Lunge (Dumbbell)","family":"lunge","implements":2,"oneLeg":true},
+"BD5935CF": {"title":"Lying Knee Raise","family":"sit_up"},
+"B8127AD1": {"title":"Lying Leg Curl (Machine)","family":"leg_curl"},
+"09C9F635": {"title":"Lying Leg Raise","family":"sit_up"},
+"22FEDCA4": {"title":"Lying Neck Curls","family":"light"},
+"31B8DA0F": {"title":"Lying Neck Curls (Weighted)","family":"light"},
+"0910BD28": {"title":"Lying Neck Extension","family":"light"},
+"D6A73CF2": {"title":"Lying Neck Extension (Weighted)","family":"light"},
+"C732C341": {"title":"Meadows Rows (Barbell)","family":"row"},
+"F49E31D6": {"title":"Mountain Climber","family":"push_up"},
+"9F9C164B": {"title":"Muscle Up","family":"pull_up"},
+"F60BDDF8": {"title":"Negative Pull Up","family":"pull_up"},
+"108D7A14": {"title":"Nordic Hamstrings Curls","family":"leg_curl"},
+"DBE341AA": {"title":"Oblique Crunch","family":"sit_up"},
+"B140095E": {"title":"One Arm Push Up","family":"push_up"},
+"582ADA23": {"title":"Overhead Curl (Cable)","family":"light"},
+"4C6721B9": {"title":"Overhead Dumbbell Lunge","family":"lunge","implements":2,"oneLeg":true},
+"54E60954": {"title":"Overhead Plate Raise","family":"light"},
+"7B8D84E8": {"title":"Overhead Press (Barbell)","family":"press_standing"},
+"6AC96645": {"title":"Overhead Press (Dumbbell)","family":"press_standing","implements":2},
+"B09A1304": {"title":"Overhead Press (Smith Machine)","family":"press_seated"},
+"2CFED196": {"title":"Overhead Squat","family":"front_squat"},
+"B5EFBF9C": {"title":"Overhead Triceps Extension (Cable)","family":"light"},
+"FBEE8279": {"title":"Partial Glute Bridge (Barbell)","family":"hip_thrust"},
+"CE1054CE": {"title":"Pause Squat (Barbell)","family":"squat"},
+"018ADC12": {"title":"Pendlay Row (Barbell)","family":"row"},
+"30E293E3": {"title":"Pendulum Squat (Machine)","family":"hack_squat"},
+"0EFE8162": {"title":"Pike Pushup","family":"push_up"},
+"EC2510CD": {"title":"Pilates","family":"none"},
+"942BAD12": {"title":"Pinwheel Curl (Dumbbell)","family":"light","implements":2},
+"3FF6A22E": {"title":"Pistol Squat","family":"lunge","oneLeg":true},
+"C6C9B8A0": {"title":"Plank","family":"push_up"},
+"31436F5D": {"title":"Plank Pushup","family":"push_up"},
+"9283ABD5": {"title":"Plate Curl","family":"light"},
+"DBF9273A": {"title":"Plate Front Raise","family":"light"},
+"982734D4": {"title":"Plate Press","family":"light"},
+"9373FSD1": {"title":"Plate Squeeze (Svend Press)","family":"light"},
+"C628D768": {"title":"Power Clean","family":"olympic"},
+"E22F9358": {"title":"Power Snatch","family":"olympic"},
+"4F942934": {"title":"Preacher Curl (Barbell)","family":"light"},
+"FAB6EB2F": {"title":"Preacher Curl (Dumbbell)","family":"light","implements":2},
+"1E9A6B8E": {"title":"Preacher Curl (Machine)","family":"light"},
+"84A77566": {"title":"Press Under","family":"olympic"},
+"1B2B1E7C": {"title":"Pull Up","family":"pull_up"},
+"2C37EC5E": {"title":"Pull Up (Assisted)","family":"pull_up","assisted":true},
+"56808FD2": {"title":"Pull Up (Band)","family":"pull_up"},
+"729237D1": {"title":"Pull Up (Weighted)","family":"pull_up"},
+"67280085": {"title":"Pullover (Dumbbell)","family":"light"},
+"B123DD01": {"title":"Pullover (Machine)","family":"light"},
+"542F3CD5": {"title":"Push Press","family":"press_standing"},
+"392887AA": {"title":"Push Up","family":"push_up"},
+"947DAC23": {"title":"Push Up - Close Grip","family":"push_up"},
+"19372ABC": {"title":"Push Up (Weighted)","family":"push_up"},
+"FE389074": {"title":"Rack Pull","family":"deadlift"},
+"C315DC2A": {"title":"Rear Delt Reverse Fly (Cable)","family":"light"},
+"E5988A0A": {"title":"Rear Delt Reverse Fly (Dumbbell)","family":"light","implements":2},
+"D8281C62": {"title":"Rear Delt Reverse Fly (Machine)","family":"light"},
+"1ADF8723": {"title":"Rear Kick (Machine)","family":"hip_extension"},
+"7FD2EC3E": {"title":"Recumbent Bike","family":"none"},
+"1B89CA1B": {"title":"Renegade Row (Dumbbell)","family":"row","implements":2},
+"7952B5CD": {"title":"Reverse Crunch","family":"sit_up"},
+"112FC6B7": {"title":"Reverse Curl (Barbell)","family":"light"},
+"9F48F858": {"title":"Reverse Curl (Cable)","family":"light"},
+"B567DD46": {"title":"Reverse Curl (Dumbbell)","family":"light","implements":2},
+"9264ADA1": {"title":"Reverse Fly Single Arm (Cable)","family":"light"},
+"1FF4097B": {"title":"Reverse Grip Concentration Curl","family":"light","implements":2},
+"046E25A2": {"title":"Reverse Grip Lat Pulldown (Cable)","family":"pull_up"},
+"8B5BED30": {"title":"Reverse Grip Triceps Pushdown","family":"light"},
+"7C0028C3": {"title":"Reverse Hyperextension","family":"back_extension"},
+"C284D923": {"title":"Reverse Lunge","family":"lunge","oneLeg":true},
+"818BA121": {"title":"Reverse Lunge (Barbell)","family":"lunge","oneLeg":true},
+"FFDA283B": {"title":"Reverse Lunge (Dumbbell)","family":"lunge","implements":2,"oneLeg":true},
+"99B49684": {"title":"Reverse Plank","family":"push_up"},
+"D8460FA6": {"title":"Reverse Wrist Curl (Dumbbell)","family":"light","implements":2},
+"51A0EDAA": {"title":"Ring Dips","family":"dip"},
+"5F09F0FC": {"title":"Ring Pull Up","family":"pull_up"},
+"AEA56BDC": {"title":"Ring Push Up","family":"push_up"},
+"2B4B7310": {"title":"Romanian Deadlift (Barbell)","family":"good_morning"},
+"72CFFAD5": {"title":"Romanian Deadlift (Dumbbell)","family":"good_morning","implements":2},
+"0B9B92BA": {"title":"Romanian Deadlift (Smith Machine)","family":"good_morning"},
+"234897AB": {"title":"Rope Cable Curl","family":"light"},
+"9273BA17": {"title":"Rope Straight Arm Pulldown","family":"pull_up"},
+"0222DB42": {"title":"Rowing Machine","family":"rowing"},
+"AC1BB830": {"title":"Running","family":"run"},
+"BB83BDDE": {"title":"Russian Twist (Bodyweight)","family":"sit_up"},
+"2982AA23": {"title":"Russian Twist (Weighted)","family":"sit_up"},
+"C7AE420A": {"title":"Scapular Pull Ups","family":"pull_up"},
+"DF3BDB9C": {"title":"Seal Row (Barbell)","family":"row_supported"},
+"7E93E23F": {"title":"Seal Row (Dumbbell)","family":"row_supported","implements":2},
+"F1D60854": {"title":"Seated Cable Row - Bar Grip","family":"row_supported"},
+"C3BCABB3": {"title":"Seated Cable Row - Bar Wide Grip","family":"row_supported"},
+"0393F233": {"title":"Seated Cable Row - V Grip (Cable)","family":"row_supported"},
+"062AB91A": {"title":"Seated Calf Raise","family":"calf_seated"},
+"6B4C797E": {"title":"Seated Chest Flys (Cable)","family":"light"},
+"5122E7D9": {"title":"Seated Dip Machine","family":"dip"},
+"8BAB2735": {"title":"Seated Incline Curl (Dumbbell)","family":"light","implements":2},
+"C01F58D1": {"title":"Seated Incline Hammer Curl (Dumbbell)","family":"light","implements":2},
+"9372FFAA": {"title":"Seated Lateral Raise (Dumbbell)","family":"light","implements":2},
+"11A123F3": {"title":"Seated Leg Curl (Machine)","family":"leg_curl"},
+"91AF29E0": {"title":"Seated Overhead Press (Barbell)","family":"press_seated"},
+"9930DF71": {"title":"Seated Overhead Press (Dumbbell)","family":"press_seated","implements":2},
+"1006DF48": {"title":"Seated Palms Up Wrist Curl","family":"light","implements":2},
+"1DF4A847": {"title":"Seated Row (Machine)","family":"row_supported"},
+"9237BAD1": {"title":"Seated Shoulder Press (Machine)","family":"press_seated"},
+"234BC743": {"title":"Seated Triceps Press","family":"light"},
+"95F2E076": {"title":"Seated Wrist Curl (Barbell)","family":"light"},
+"9202CC23": {"title":"Seated Wrist Extension (Barbell)","family":"light"},
+"878CD1D0": {"title":"Shoulder Press (Dumbbell)","family":"press_seated","implements":2},
+"059E835D": {"title":"Shoulder Press (Machine Plates)","family":"press_seated"},
+"502FCE31": {"title":"Shoulder Taps","family":"push_up"},
+"0B841777": {"title":"Shrug (Barbell)","family":"shrug"},
+"FFABC123": {"title":"Shrug (Cable)","family":"shrug"},
+"ABEC557F": {"title":"Shrug (Dumbbell)","family":"shrug","implements":2},
+"19A38071": {"title":"Shrug (Machine)","family":"shrug"},
+"742E5BD5": {"title":"Shrug (Smith Machine)","family":"shrug"},
+"37F9EDA7": {"title":"Side Bend","family":"light"},
+"026FD047": {"title":"Side Bend (Dumbbell)","family":"light"},
+"E3EDA509": {"title":"Side Plank","family":"push_up"},
+"8372BBCC": {"title":"Single Arm Cable Crossover","family":"light"},
+"D0C4A899": {"title":"Single Arm Cable Row","family":"row_supported"},
+"B33B526E": {"title":"Single Arm Curl (Cable)","family":"light"},
+"1837BA23": {"title":"Single Arm Landmine Press (Barbell)","family":"press_standing"},
+"2EE45F81": {"title":"Single Arm Lat Pulldown","family":"pull_up"},
+"DE68C825": {"title":"Single Arm Lateral Raise (Cable)","family":"light"},
+"8347DFD1": {"title":"Single Arm Tricep Extension (Dumbbell)","family":"light"},
+"552AB030": {"title":"Single Arm Triceps Pushdown (Cable)","family":"light"},
+"629AE73D": {"title":"Single Leg Extensions","family":"leg_extension","oneLeg":true},
+"CBC0D834": {"title":"Single Leg Glute Bridge","family":"hip_thrust","oneLeg":true},
+"487B3755": {"title":"Single Leg Hip Thrust","family":"hip_thrust","oneLeg":true},
+"D1CD146F": {"title":"Single Leg Hip Thrust (Dumbbell)","family":"hip_thrust","oneLeg":true},
+"3FD83744": {"title":"Single Leg Press (Machine)","family":"leg_press","oneLeg":true},
+"93472AC1": {"title":"Single Leg Romanian Deadlift (Barbell)","family":"good_morning","oneLeg":true},
+"937292AB": {"title":"Single Leg Romanian Deadlift (Dumbbell)","family":"good_morning","implements":2,"oneLeg":true},
+"238BA231": {"title":"Single Leg Standing Calf Raise","family":"calf_raise","oneLeg":true},
+"E51CCBE5": {"title":"Single Leg Standing Calf Raise (Barbell)","family":"calf_raise","oneLeg":true},
+"5DA40761": {"title":"Single Leg Standing Calf Raise (Dumbbell)","family":"calf_raise","implements":2,"oneLeg":true},
+"B05C2C29": {"title":"Single Leg Standing Calf Raise (Machine)","family":"calf_raise","oneLeg":true},
+"F5DEF1EB": {"title":"Sissy Squat (Weighted)","family":"light"},
+"022DF610": {"title":"Sit Up","family":"sit_up"},
+"9237BA12": {"title":"Sit Up (Weighted)","family":"sit_up"},
+"24A809EF": {"title":"Skating","family":"none"},
+"5D99A2FA": {"title":"Ski Erg","family":"none"},
+"84325755": {"title":"Skiing","family":"none"},
+"875F585F": {"title":"Skullcrusher (Barbell)","family":"light"},
+"68F8A292": {"title":"Skullcrusher (Dumbbell)","family":"light","implements":2},
+"7D1BD41D": {"title":"Sled Pull","family":"walk"},
+"7757171F": {"title":"Sled Push","family":"walk"},
+"AC0A1BF3": {"title":"Sled Push","family":"walk"},
+"FB09C938": {"title":"Snatch","family":"olympic"},
+"911A58D3": {"title":"Snowboarding","family":"none"},
+"2348AB72": {"title":"Spider Curl (Barbell)","family":"light"},
+"90427D4A": {"title":"Spider Curl (Dumbbell)","family":"light","implements":2},
+"C10A5AC9": {"title":"Spiderman","family":"push_up"},
+"213AB238": {"title":"Spinning","family":"none"},
+"E764B907": {"title":"Split Jerk","family":"olympic"},
+"20C1A3CB": {"title":"Split Squat (Dumbbell)","family":"lunge","implements":2,"oneLeg":true},
+"9283BABA": {"title":"Sprints","family":"run"},
+"F1258206": {"title":"Squat (Band)","family":"squat"},
+"D04AC939": {"title":"Squat (Barbell)","family":"squat"},
+"9694DA61": {"title":"Squat (Bodyweight)","family":"squat"},
+"DCFF3E9F": {"title":"Squat (Dumbbell)","family":"front_squat","implements":2},
+"CC35A01F": {"title":"Squat (Machine)","family":"hack_squat"},
+"DDCC3821": {"title":"Squat (Smith Machine)","family":"squat"},
+"B82D6418": {"title":"Squat (Suspension)","family":"light"},
+"A8814C06": {"title":"Squat Row","family":"light"},
+"4377A52B": {"title":"Stair Machine (Floors)","family":"stairs"},
+"4377A52C": {"title":"Stair Machine (Steps)","family":"stairs"},
+"ACB2751D": {"title":"Standing Cable Glute Kickbacks","family":"hip_extension"},
+"06745E58": {"title":"Standing Calf Raise","family":"calf_raise"},
+"E53CCBE5": {"title":"Standing Calf Raise (Barbell)","family":"calf_raise"},
+"6DA40660": {"title":"Standing Calf Raise (Dumbbell)","family":"calf_raise","implements":2},
+"E05C2C38": {"title":"Standing Calf Raise (Machine)","family":"calf_raise"},
+"AA52E8D2": {"title":"Standing Calf Raise (Smith)","family":"calf_raise"},
+"6120CAAB": {"title":"Standing Leg Curls","family":"leg_curl"},
+"073032BB": {"title":"Standing Military Press (Barbell)","family":"press_standing"},
+"28927A36": {"title":"Standing Y Raise (Cable)","family":"light"},
+"128A2381": {"title":"Step Up","family":"step_up","oneLeg":true},
+"EE2938D1": {"title":"Sternum Pull up (Gironda)","family":"pull_up"},
+"D2387AB1": {"title":"Straight Arm Lat Pulldown (Cable)","family":"pull_up"},
+"2A48E443": {"title":"Straight Leg Deadlift","family":"good_morning"},
+"527DA061": {"title":"Stretching","family":"none"},
+"7593855D": {"title":"Suitcase Carry (Dumbbell)","family":"carry"},
+"D20D7BBE": {"title":"Sumo Deadlift","family":"deadlift"},
+"3F5F8D40": {"title":"Sumo Squat","family":"squat"},
+"6622E5A0": {"title":"Sumo Squat (Barbell)","family":"squat"},
+"05293BCA": {"title":"Sumo Squat (Dumbbell)","family":"front_squat"},
+"5E10D0E6": {"title":"Sumo Squat (Kettlebell)","family":"front_squat"},
+"218DA87C": {"title":"Superman","family":"back_extension"},
+"B60A678F": {"title":"Swimming","family":"none"},
+"08A2974E": {"title":"T Bar Row","family":"row"},
+"90E506D5": {"title":"Thruster (Barbell)","family":"thruster"},
+"10313AFD": {"title":"Thruster (Kettlebell)","family":"thruster"},
+"75BAC5C3": {"title":"Toe Touch","family":"sit_up"},
+"B94E35E1": {"title":"Toes to Bar","family":"pull_up"},
+"FBB62888": {"title":"Torso Rotation","family":"light"},
+"243710DE": {"title":"Treadmill","family":"run"},
+"28BB4A95": {"title":"Triceps Dip","family":"dip"},
+"4B4BF8C2": {"title":"Triceps Dip (Assisted)","family":"dip","assisted":true},
+"10347BAC": {"title":"Triceps Dip (Weighted)","family":"dip"},
+"2F8D3067": {"title":"Triceps Extension (Barbell)","family":"light"},
+"21310F5F": {"title":"Triceps Extension (Cable)","family":"light"},
+"3765684D": {"title":"Triceps Extension (Dumbbell)","family":"light"},
+"3092FADD": {"title":"Triceps Extension (Machine)","family":"light"},
+"6182EE83": {"title":"Triceps Extension (Suspension)","family":"light"},
+"EC3B69A3": {"title":"Triceps Kickback (Cable)","family":"light"},
+"6127A3AD": {"title":"Triceps Kickback (Dumbbell)","family":"light"},
+"CDC472B1": {"title":"Triceps Pressdown","family":"light"},
+"93A552C6": {"title":"Triceps Pushdown","family":"light"},
+"94B7239B": {"title":"Triceps Rope Pushdown","family":"light"},
+"7AB9A362": {"title":"Upright Row (Barbell)","family":"light"},
+"286C1D0B": {"title":"Upright Row (Cable)","family":"light"},
+"797F0782": {"title":"Upright Row (Dumbbell)","family":"light","implements":2},
+"6BE68B62": {"title":"V Up","family":"sit_up"},
+"72880C57": {"title":"Vertical Traction (Machine)","family":"pull_up"},
+"72297E8C": {"title":"Waiter Curl (Dumbbell)","family":"light","implements":2},
+"33EDD7DB": {"title":"Walking","family":"walk"},
+"32HKJ34K": {"title":"Walking Lunge","family":"lunge","oneLeg":true},
+"A733CC5B": {"title":"Walking Lunge (Dumbbell)","family":"lunge","implements":2,"oneLeg":true},
+"F30A4F01": {"title":"Walking Lunge (Sandbag)","family":"lunge","oneLeg":true},
+"A1F47ACC": {"title":"Wall Ball","family":"thruster"},
+"C8706C80": {"title":"Wall Sit","family":"light"},
+"79EF4E4F": {"title":"Warm Up","family":"none"},
+"7C50F118": {"title":"Wide Pull Up","family":"pull_up"},
+"B31EB524": {"title":"Wide-Elbow Triceps Press (Dumbbell)","family":"light"},
+"0E4523F4": {"title":"Wrist Roller","family":"light"},
+"8C9D2928": {"title":"Yoga","family":"none"},
+"40C6A9FC": {"title":"Zercher Squat","family":"front_squat"},
+"123EE239": {"title":"Zottman Curl (Dumbbell)","family":"light","implements":2}
 }

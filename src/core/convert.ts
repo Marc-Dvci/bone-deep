@@ -1,0 +1,76 @@
+import type { Exercise } from "./families";
+import type { LoadedSet, Session } from "./types";
+
+/** The parts of a Hevy workout that matter here. */
+export interface HevySet {
+  type?: string;
+  weight_kg?: number | null;
+  reps?: number | null;
+  distance_meters?: number | null;
+  duration_seconds?: number | null;
+  custom_metric?: number | null;
+}
+export interface HevyWorkout {
+  id: string;
+  title?: string;
+  start_time: string;
+  exercises: { title: string; exercise_template_id: string; sets: HevySet[] }[];
+}
+
+/** Steps taken by one leg in a minute. */
+const STEPS = { walk: 55, run: 80, hop: 60 } as const;
+/** Metres covered by two steps, one of each leg. */
+const STRIDE = { walk: 1.4, run: 2.1, carry: 1.3 } as const;
+
+/** Loading cycles of a set on one limb. Exercises held or done for time count by the steps they take, or as one long effort. */
+export function cycles(family: string, set: HevySet): number {
+  const minutes = (set.duration_seconds ?? 0) / 60;
+  const metres = set.distance_meters ?? 0;
+  if (set.reps) return set.reps;
+  if (family === "stairs") return (set.custom_metric ?? minutes * 60) / 2;
+  if (family === "walk" || family === "run") return metres > 0 ? metres / STRIDE[family] : minutes * STEPS[family];
+  if (family === "hop") return minutes * STEPS.hop;
+  if (family === "carry") return metres > 0 ? metres / STRIDE.carry : minutes * STEPS.walk;
+  return minutes > 0 ? 1 : 0;
+}
+
+/** Weight on the body in kilograms: both dumbbells, and nothing for a weight that helps. */
+export function carried(exercise: Exercise, set: HevySet): number {
+  if (exercise.assisted) return 0;
+  return Math.max(0, set.weight_kg ?? 0) * (exercise.implements ?? 1);
+}
+
+export interface NamedSet extends LoadedSet {
+  /** Name of the exercise as the lifter sees it. */
+  title: string;
+  /** Hevy's exercise ID. */
+  template: string;
+  /** Weight as it was logged, in kilograms. */
+  loggedKg: number;
+  warmup: boolean;
+}
+export interface NamedSession extends Session {
+  title: string;
+  sets: NamedSet[];
+}
+
+export function toSession(workout: HevyWorkout, find: (template: string, title: string) => Exercise): NamedSession {
+  const sets = workout.exercises.flatMap((e) => {
+    const exercise = find(e.exercise_template_id, e.title);
+    return e.sets.map((s) => ({
+      title: e.title,
+      template: e.exercise_template_id,
+      family: exercise.family,
+      weightKg: carried(exercise, s),
+      loggedKg: Math.max(0, s.weight_kg ?? 0),
+      reps: cycles(exercise.family, s),
+      warmup: s.type === "warmup",
+    }));
+  });
+  return {
+    id: workout.id,
+    title: workout.title ?? "",
+    start: Date.parse(workout.start_time),
+    sets: sets.filter((s) => s.reps > 0),
+  };
+}
