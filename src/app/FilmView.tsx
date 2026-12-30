@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { levels, type Reading } from "../core/reading";
 import { SITES, type Site } from "../core/types";
 import { Film, loadSkeleton, WHOLE, type Skeleton, type View } from "../film/film";
-import { NAMES, percent } from "./words";
+import { inSteps, NAMES } from "./words";
 
 /** Where the film goes when a bone is chosen. */
 const CLOSE: Record<Site, View> = {
@@ -107,7 +107,7 @@ export function FilmView({ skeleton, reading, chosen, onChoose, label }: Props) 
         <div className="marks">
           {SITES.map((site) => {
             const p = place(site);
-            const level = reading.sites[site].level;
+            const best = reading.sites[site].best;
             const style = p.edge === "right" ? { left: p.left, right: 0 } : { left: 0, width: p.left };
             return (
               <button
@@ -118,7 +118,7 @@ export function FilmView({ skeleton, reading, chosen, onChoose, label }: Props) 
               >
                 <i />
                 <span>
-                  {NAMES[site]} <b>{percent(level)}</b>
+                  {NAMES[site]} <b>{best ? inSteps(best.steps) : "nothing"}</b>
                 </span>
               </button>
             );
@@ -134,5 +134,7 @@ export function FilmView({ skeleton, reading, chosen, onChoose, label }: Props) 
   );
 }
 
-const describe = (r: Reading): string =>
-  `X-ray of a skeleton lit by training: ${SITES.map((s) => `${NAMES[s].toLowerCase()} ${percent(r.sites[s].level)}`).join(", ")} of the trial's signal.`;
+const describe = (r: Reading): string => {
+  const one = (s: Site) => `${NAMES[s].toLowerCase()} ${inSteps(r.sites[s].best?.steps ?? 0)}`;
+  return `X-ray of a skeleton lit by training. Hardest set in 28 days: ${SITES.map(one).join(", ")}.`;
+};

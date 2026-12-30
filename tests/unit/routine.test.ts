@@ -2,7 +2,14 @@ import { describe, expect, it } from "vitest";
 import type { Lift } from "../../src/core/advice";
 import { copyWithLift, matching, type HevyRoutine } from "../../src/core/routine";
 
-const lift: Lift = { template: "D04AC939", title: "Squat (Barbell)", family: "squat", loggedKg: 60, weightKg: 60 };
+const lift: Lift = {
+  template: "D04AC939",
+  title: "Squat (Barbell)",
+  family: "squat",
+  reps: 5,
+  loggedKg: 60,
+  weightKg: 60,
+};
 const routine: HevyRoutine = {
   id: "r",
   title: "Push ",

@@ -1,12 +1,13 @@
 import { useState } from "react";
-import { REPS, SETS, type Advice } from "../core/advice";
+import { SETS, type Advice } from "../core/advice";
 import { copyWithLift, matching, type HevyRoutine } from "../core/routine";
 import { addRoutine, HevyError, routines as loadRoutines } from "../hevy/client";
-import { NAMES, percent, weight, type Unit } from "./words";
+import { NAMES, times, weight, type Unit } from "./words";
 
 interface Props {
   advice: Advice;
-  trialSignal: number;
+  /** The hardest set of the last 28 days for this bone, in steps. */
+  now: number;
   unit: Unit;
   connected: boolean;
 }
@@ -18,10 +19,10 @@ type Step =
   | { at: "saved"; title: string }
   | { at: "failed"; why: string };
 
-export function Change({ advice, trialSignal, unit, connected }: Props) {
+export function Change({ advice, now, unit, connected }: Props) {
   const [step, setStep] = useState<Step>({ at: "idle" });
   const { lift, site } = advice;
-  const kilos = weight(lift.loggedKg, unit);
+  const at = lift.loggedKg > 0 ? ` at ${weight(lift.loggedKg, unit)}` : "";
   const each = lift.weightKg > lift.loggedKg * 1.5 ? " in each hand" : "";
 
   const start = async () => {
@@ -59,12 +60,13 @@ export function Change({ advice, trialSignal, unit, connected }: Props) {
   return (
     <section className="change" aria-labelledby="change-title">
       <h2 id="change-title">
-        Add {SETS} sets of {REPS} {lift.title.replace(/ \((.*)\)$/, "")} at {kilos}
+        Add {SETS} sets of {lift.reps} {lift.title.replace(/ \((.*)\)$/, "")}
+        {at}
         {each} to {advice.workout || "your next workout"}
       </h2>
       <p>
-        Once a week, it would take your {NAMES[site].toLowerCase()} from {percent(advice.before / trialSignal)} to{" "}
-        <b>{percent(advice.after / trialSignal)}</b> of the trial's signal.
+        Each repetition would load your {NAMES[site].toLowerCase()} with <b>{times(advice.steps)}</b> the force of
+        walking. The hardest set of the last 28 days gave {times(now)}.
       </p>
       {step.at === "idle" &&
         (connected ? (
@@ -95,7 +97,8 @@ export function Change({ advice, trialSignal, unit, connected }: Props) {
           </label>
           <ol>
             <li className="new">
-              {lift.title}, {SETS} × {REPS} at {kilos}
+              {lift.title}, {SETS} × {lift.reps}
+              {at}
             </li>
             {chosen.exercises.map((e, i) => (
               <li key={i}>

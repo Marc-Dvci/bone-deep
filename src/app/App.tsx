@@ -1,7 +1,7 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { oneChange, type Lift } from "../core/advice";
-import { model, trial as programme } from "../core/model";
-import { allSignals, headline, monthEnds, read, reference } from "../core/reading";
+import { model } from "../core/model";
+import { headline, monthEnds, read } from "../core/reading";
 import type { Site } from "../core/types";
 import { Bones } from "./Bones";
 import { Change } from "./Change";
@@ -10,11 +10,19 @@ import { Strip } from "./Strip";
 import { useLog, type Log } from "./useLog";
 import { day, KG_PER_LB, sentence, weight } from "./words";
 
-const trial = reference(model, programme);
-/** For a log without a lift that reaches the bone: one that needs a single dumbbell and no rack. */
-const starters = (bodyKg: number): Lift[] => {
-  const kg = Math.max(4, Math.round((bodyKg * 0.2) / 2) * 2);
-  return [{ template: "3D0C7C75", title: "Goblet Squat", family: "front_squat", loggedKg: kg, weightKg: kg }];
+/** For a log without a lift that loads the bone enough: jumps for the hips and shins, a light hinge for the spine. */
+const starter = (site: Site, bodyKg: number): Lift => {
+  if (site !== "spine")
+    return { template: "56092DD1", title: "Box Jump", family: "jump", reps: 10, loggedKg: 0, weightKg: 0 };
+  const kg = Math.max(4, Math.round((bodyKg * 0.15) / 2) * 2);
+  return {
+    template: "72CFFAD5",
+    title: "Romanian Deadlift (Dumbbell)",
+    family: "good_morning",
+    reps: 8,
+    loggedKg: kg,
+    weightKg: 2 * kg,
+  };
 };
 
 export function App() {
@@ -26,22 +34,18 @@ export function App() {
 
   const bodyKg = log.bodyKg ?? 0;
   const { sessions } = log;
-  const signals = useMemo(() => allSignals(model, sessions, bodyKg), [sessions, bodyKg]);
   const readings = useMemo(
-    () => monthEnds(sessions, now).map((end) => read(model, trial, sessions, signals, bodyKg, end)),
-    [sessions, signals, bodyKg, now],
+    () => monthEnds(sessions, now).map((end) => read(model, sessions, bodyKg, end)),
+    [sessions, bodyKg, now],
   );
   const chosen = Math.min(past ?? readings.length - 1, readings.length - 1);
   const reading = readings[chosen];
   const says = reading && headline(reading, sessions);
-  const target: Site = reading && reading.sites.spine.level < reading.sites.hip.level ? "spine" : "hip";
   const isToday = chosen === readings.length - 1;
+  const quiet = says && "site" in says ? says.site : undefined;
   const advice = useMemo(
-    () =>
-      isToday && says && says.kind !== "both"
-        ? oneChange(model, sessions, target, bodyKg, now, starters(bodyKg))
-        : undefined,
-    [isToday, says, sessions, target, bodyKg, now],
+    () => (isToday && quiet ? oneChange(model, sessions, quiet, bodyKg, now, starter(quiet, bodyKg)) : undefined),
+    [isToday, quiet, sessions, bodyKg, now],
   );
   if (!reading || !says) return null;
 
@@ -64,9 +68,9 @@ export function App() {
           />
           <div className="wedge" aria-hidden="true">
             <i />
-            <span>0</span>
-            <span>Signal, compared with the trial that built bone</span>
-            <span>100%</span>
+            <span>1× walking</span>
+            <span>Hardest set in 28 days</span>
+            <span>4×</span>
           </div>
         </div>
         <div className="right">
@@ -92,17 +96,17 @@ export function App() {
                 <Change
                   key={`${advice.lift.template}${advice.workout}`}
                   advice={advice}
-                  trialSignal={trial[target]}
+                  now={reading.sites[advice.site].best?.steps ?? 0}
                   unit={log.unit}
                   connected={log.mine}
                 />
               )}
-              <Bones reading={reading} sessions={sessions} unit={log.unit} open={site} onOpen={setSite} />
+              <Bones reading={reading} unit={log.unit} open={site} onOpen={setSite} />
               <Strip skeleton={skeleton} readings={readings} chosen={chosen} onChoose={setPast} />
-              <p className="trial">
-                100% is the weekly signal of a <a href="https://pubmed.ncbi.nlm.nih.gov/28975661/">trial</a> in which
-                two half-hours of heavy lifting a week raised bone density in the spine by about 3% in eight months. The
-                film shows signal sent to bone, which only a scan can turn into density.
+              <p className="about">
+                Walking is the yardstick: 1× is the force this bone takes at each step. Bone answers to loads beyond
+                what it meets every day, so a set counts as strong from 2×. The film shows the force of your sets, and
+                only a scan shows density.
               </p>
             </>
           )}

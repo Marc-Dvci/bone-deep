@@ -4,6 +4,7 @@ dist/
 .dev.vars
 .env
 .env.*
+!.dev.vars.example
 !.env.example
 coverage/
 test-results/

@@ -332,7 +332,7 @@ main {
 .bones-head,
 .bone-row {
   display: grid;
-  grid-template-columns: 7rem 9.5rem minmax(0, 1fr) 1rem;
+  grid-template-columns: 7rem 10.5rem minmax(0, 1fr) 1rem;
   gap: var(--space-3);
   align-items: center;
   width: 100%;
@@ -375,69 +375,72 @@ main {
 .bone-row[aria-expanded="true"] svg {
   rotate: 180deg;
 }
-.level {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-.level i {
-  position: relative;
-  flex: 0 0 5rem;
-  height: 0.5rem;
-  overflow: hidden;
-  border-radius: var(--radius-round);
-  background: var(--line);
-}
-.level i::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: calc(var(--level) * 100%);
-  border-radius: inherit;
-  background: var(--ink);
-}
 .detail {
   display: grid;
   gap: var(--space-2);
   padding: var(--space-1) 0 var(--space-4);
 }
-.sets {
-  display: flex;
-  align-items: end;
-  gap: 3px;
-  height: 4.5rem;
+.lifts {
+  display: grid;
+  gap: var(--space-2);
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.sets li {
-  display: flex;
-  align-items: end;
-  flex: 1 1 0;
-  max-width: 2.5rem;
-  height: 100%;
+.lifts li {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr) 6.5rem;
+  gap: var(--space-3);
+  align-items: center;
 }
-.sets i {
-  width: 100%;
-  border-radius: 3px 3px 0 0;
-  background: var(--ink);
-}
-.set-caption,
-.source {
+.lift-name small {
+  display: block;
   font-size: var(--text-small);
   color: var(--muted);
 }
-.detail dl {
-  display: grid;
-  margin: 0;
+.lifts b {
+  font-weight: 500;
 }
-.detail dl div {
-  display: flex;
-  justify-content: space-between;
-  max-width: 28rem;
+.lift-bar {
+  position: relative;
+  height: 0.75rem;
 }
-.detail dd {
-  margin: 0;
+.lift-bar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(100% * var(--steps) / var(--top));
+  border-radius: 0 var(--radius-round) var(--radius-round) 0;
+  background: #8fa5b3;
+}
+.lift-bar .strong {
+  background: var(--ink);
+}
+.lift-bar em {
+  position: absolute;
+  top: 0;
+  left: calc(100% * var(--steps) / var(--top));
+  padding-top: var(--space-1);
+  translate: -50% 0;
+  font-size: var(--text-small);
+  font-style: normal;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.lift-bar em::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  height: 100vh;
+  max-height: calc(var(--rows, 6) * 3.1rem);
+  border-left: 1px dashed var(--muted);
+}
+.lifts .scale {
+  height: 1.75rem;
+}
+.source {
+  font-size: var(--text-small);
+  color: var(--muted);
 }
 
 /* One small film for each month */
@@ -473,7 +476,7 @@ main {
   outline: 3px solid var(--press);
   outline-offset: 1px;
 }
-.trial {
+.about {
   max-width: 44rem;
   font-size: var(--text-small);
   color: var(--muted);

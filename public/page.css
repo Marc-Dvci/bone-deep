@@ -1,0 +1,55 @@
+:root {
+  font-family: Barlow, system-ui, sans-serif;
+  line-height: 1.55;
+  color: #0b1822;
+  background: #f4f8fa;
+}
+body {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
+}
+header {
+  padding: 1rem 0 2rem;
+}
+header a {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: none;
+}
+h1 {
+  font-size: clamp(1.75rem, 1.1rem + 1.7vw, 2.5rem);
+  line-height: 1.12;
+  margin: 0 0 1.5rem;
+  text-wrap: balance;
+}
+h2 {
+  font-size: 1.25rem;
+  margin: 2rem 0 0.5rem;
+}
+a {
+  color: #1557c0;
+}
+.wide {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  padding: 0.375rem 1rem 0.375rem 0;
+  border-bottom: 1px solid #cbd8e1;
+  text-align: left;
+  font-weight: 400;
+  white-space: nowrap;
+}
+thead th {
+  color: #4c5f6d;
+}
+td a {
+  margin-left: 0.25rem;
+  font-size: 0.875rem;
+}

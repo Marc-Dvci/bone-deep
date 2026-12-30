@@ -1,33 +1,24 @@
-import { lastStrong } from "./advice";
 import type { NamedSession, NamedSet } from "./convert";
-import { DAY, programmeSignal, sessionSignals, weeklySignal, type SessionSignal } from "./score";
-import { SITES, type LoadedSet, type ScoreModel, type Site } from "./types";
+import { DAY, steps, STRONG } from "./score";
+import { SITES, type ScoreModel, type Site } from "./types";
 
-/** The sites the scoring was tested on, against trials that measured bone density. */
-export const TESTED: readonly Site[] = ["spine", "hip"];
+export const WINDOW_DAYS = 28;
 
-export interface Programme {
-  bodyWeightKg: number;
-  sessionsPerWeek: number;
-  sets: LoadedSet[];
-}
-
-/** Weekly signal of the trial programme that stands for 100%. */
-export function reference(model: ScoreModel, programme: Programme): Record<Site, number> {
-  const at = (site: Site) =>
-    programmeSignal(model, programme.sets, programme.sessionsPerWeek, site, programme.bodyWeightKg);
-  return { spine: at("spine"), hip: at("hip"), shin: at("shin") };
+export interface Hit {
+  start: number;
+  set: NamedSet;
+  /** Force on the bone, in walking steps. */
+  steps: number;
 }
 
 export interface SiteReading {
   site: Site;
-  /** Weekly signal over 28 days as a share of the trial's: 1 is the same. */
-  level: number;
-  last?: { start: number; set: NamedSet };
-  /** Exercises that sent the signal in those 28 days, with their share, largest first. */
-  from: { title: string; share: number }[];
-  /** The latest session that reached the site. */
-  session?: SessionSignal;
+  /** The hardest set of the last 28 days. */
+  best?: Hit;
+  /** The latest set of at least two steps, however long ago. */
+  strong?: Hit;
+  /** The hardest set of each exercise in the last 28 days, hardest first. */
+  lifts: Hit[];
 }
 
 export interface Reading {
@@ -35,39 +26,33 @@ export interface Reading {
   sites: Record<Site, SiteReading>;
 }
 
-export type SignalsBySite = Record<Site, SessionSignal[]>;
+const harder = (a: Hit, b: Hit) => b.steps - a.steps;
 
-export function allSignals(model: ScoreModel, sessions: NamedSession[], bodyWeightKg: number): SignalsBySite {
-  const at = (site: Site) => sessionSignals(model, sessions, site, bodyWeightKg);
-  return { spine: at("spine"), hip: at("hip"), shin: at("shin") };
+function hits(model: ScoreModel, session: NamedSession, site: Site, bodyWeightKg: number): Hit[] {
+  return session.sets
+    .map((set) => ({ start: session.start, set, steps: steps(model, set, site, bodyWeightKg) }))
+    .filter((h) => h.steps > 0);
 }
 
-export function read(
-  model: ScoreModel,
-  trial: Record<Site, number>,
-  sessions: NamedSession[],
-  signals: SignalsBySite,
-  bodyWeightKg: number,
-  end: number,
-): Reading {
-  const byId = new Map(sessions.map((s) => [s.id, s]));
+export function read(model: ScoreModel, sessions: NamedSession[], bodyWeightKg: number, end: number): Reading {
   const one = (site: Site): SiteReading => {
-    const until = signals[site].filter((s) => s.start <= end);
-    const month = until.filter((s) => s.start > end - 28 * DAY);
-    const from = new Map<string, number>();
-    for (const s of month)
-      for (const x of s.sets) {
-        const title = byId.get(s.id)?.sets[x.index]?.title ?? "";
-        from.set(title, (from.get(title) ?? 0) + x.signal * s.recovery);
+    const byLift = new Map<string, Hit>();
+    let strong: Hit | undefined;
+    for (const s of sessions) {
+      if (s.start > end) continue;
+      const recent = s.start > end - WINDOW_DAYS * DAY;
+      if (!recent && strong && s.start <= strong.start) continue;
+      for (const h of hits(model, s, site, bodyWeightKg)) {
+        if (
+          h.steps >= STRONG &&
+          (!strong || h.start > strong.start || (h.start === strong.start && h.steps > strong.steps))
+        )
+          strong = h;
+        if (recent && h.steps > (byLift.get(h.set.template)?.steps ?? 0)) byLift.set(h.set.template, h);
       }
-    const total = [...from.values()].reduce((a, b) => a + b, 0);
-    return {
-      site,
-      level: trial[site] > 0 ? weeklySignal(month, end) / trial[site] : 0,
-      last: lastStrong(model, sessions, site, bodyWeightKg, end),
-      from: [...from].map(([title, x]) => ({ title, share: x / total })).sort((a, b) => b.share - a.share),
-      session: until.at(-1),
-    };
+    }
+    const lifts = [...byLift.values()].sort(harder);
+    return { site, lifts, best: lifts[0], strong };
   };
   return { end, sites: { spine: one("spine"), hip: one("hip"), shin: one("shin") } };
 }
@@ -86,25 +71,26 @@ export function monthEnds(sessions: NamedSession[], now: number, limit = 24): nu
 }
 
 export type Headline =
-  | { kind: "empty" }
-  | { kind: "both" }
-  | { kind: "never"; site: Site }
-  | { kind: "since"; site: Site; start: number }
-  | { kind: "level"; site: Site; level: number };
+  { kind: "empty" } | { kind: "all" } | { kind: "never"; site: Site } | { kind: "since"; site: Site; start: number };
 
-/** The one thing to say first. It speaks about the sites that were tested, and about the weaker of the two. */
+/** The order in which a quiet bone is worth saying first: a broken hip costs the most, then the spine. */
+const FIRST: readonly Site[] = ["hip", "spine", "shin"];
+const QUIET_DAYS = 14;
+
+/** The one thing to say first: the first bone, in that order, that has gone two weeks without a strong set. */
 export function headline(reading: Reading, sessions: NamedSession[]): Headline {
   if (!sessions.some((s) => s.start <= reading.end)) return { kind: "empty" };
-  const { spine, hip } = reading.sites;
-  const weakest = hip.level <= spine.level ? hip : spine;
-  if (weakest.level >= 0.9) return { kind: "both" };
-  if (!weakest.last) return { kind: "never", site: weakest.site };
-  if (reading.end - weakest.last.start >= 14 * DAY)
-    return { kind: "since", site: weakest.site, start: weakest.last.start };
-  return { kind: "level", site: weakest.site, level: weakest.level };
+  for (const site of FIRST) {
+    const { strong } = reading.sites[site];
+    if (!strong) return { kind: "never", site };
+    if (reading.end - strong.start >= QUIET_DAYS * DAY) return { kind: "since", site, start: strong.start };
+  }
+  return { kind: "all" };
 }
 
-/** Brightness on the film: the square root keeps a small signal visible, and the trial's dose is full white. */
-export const brightness = (level: number): number => Math.sqrt(Math.min(1, Math.max(0, level)));
+/** Force that leaves a bone fully white on the film, in walking steps. */
+export const WHITE = 4;
+/** Brightness on the film: a bone stays grey up to one walking step and is fully white at four. */
+export const brightness = (n: number): number => Math.sqrt(Math.min(1, Math.max(0, (n - 1) / (WHITE - 1))));
 
-export const levels = (reading: Reading): number[] => SITES.map((s) => brightness(reading.sites[s].level));
+export const levels = (reading: Reading): number[] => SITES.map((s) => brightness(reading.sites[s].best?.steps ?? 0));

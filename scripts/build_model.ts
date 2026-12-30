@@ -168,48 +168,5 @@ const loads: Record<string, Partial<Record<"spine" | "hip" | "shin", Line>>> = {
   },
 };
 
-/** The programme that stands for 100%: LIFTMOR, twice a week, five sets of five, weights from the strength table. */
-const trial = {
-  bodyWeightKg: 63.1,
-  sessionsPerWeek: 2,
-  sets: [
-    { family: "deadlift", weightKg: 0, reps: 25 },
-    { family: "squat", weightKg: 0, reps: 25 },
-    { family: "press_standing", weightKg: 0, reps: 25 },
-    { family: "jump", weightKg: 0, reps: 25 },
-  ],
-};
-
-/** Typical one-repetition maximum halfway through a programme, as a share of body weight, for women over 50; then the other groups. */
-const strength = {
-  oneRepMax: {
-    squat: 0.75,
-    front_squat: 0.6,
-    hack_squat: 0.9,
-    deadlift: 0.9,
-    good_morning: 0.7,
-    row: 0.45,
-    row_supported: 0.5,
-    back_extension: 0.3,
-    press_standing: 0.3,
-    press_seated: 0.3,
-    lunge: 0.4,
-    step_up: 0.4,
-    hip_thrust: 1,
-    leg_press: 1.4,
-    leg_extension: 0.5,
-    leg_curl: 0.35,
-    calf_raise: 0.8,
-    calf_seated: 0.6,
-    bench: 0.45,
-    pull_up: 0.5,
-    olympic: 0.5,
-    light: 0.2,
-  },
-  group: { "woman 50+": 1, "woman under 50": 1.35, "man 50+": 1.4, "man under 50": 1.75 },
-};
-for (const s of trial.sets)
-  s.weightKg = round(0.85 * ((strength.oneRepMax as Record<string, number>)[s.family] ?? 0) * trial.bodyWeightKg);
-
-writeFileSync("data/model.json", JSON.stringify({ walking, trial, strength, loads, sources }, null, 1) + "\n");
+writeFileSync("data/model.json", JSON.stringify({ walking, loads, sources }, null, 1) + "\n");
 console.log(Object.keys(loads).length, "families written");

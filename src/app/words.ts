@@ -1,3 +1,4 @@
+import type { NamedSet } from "../core/convert";
 import type { Headline } from "../core/reading";
 import type { Site } from "../core/types";
 
@@ -9,8 +10,9 @@ const YOUR: Record<Site, [string, boolean]> = {
   shin: ["Your shins", true],
 };
 
-export const percent = (level: number): string =>
-  level > 0 && level < 0.01 ? "under 1%" : `${Math.round(level * 100)}%`;
+/** A force next to that of a walking step. */
+export const times = (n: number): string => `${n.toFixed(1)}×`;
+export const inSteps = (n: number): string => `${times(n)} walking`;
 
 export const day = (ms: number, year = false): string =>
   new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "long", ...(year ? { year: "numeric" } : {}) });
@@ -26,11 +28,12 @@ export function ago(ms: number, now: number): string {
 
 export function sentence(h: Headline, end: number): string {
   if (h.kind === "empty") return "No workouts yet. Your skeleton lights up with the first one.";
-  if (h.kind === "both") return "Your spine and your hips both get what built bone in the trial.";
+  if (h.kind === "all") return "Your spine, hips and shins have all had a strong set in the last two weeks.";
   const [who, many] = YOUR[h.site];
-  if (h.kind === "never") return `${who} ${many ? "haven't" : "hasn't"} had one strong set in this log.`;
-  if (h.kind === "since") return `${who} ${many ? "haven't" : "hasn't"} had a strong set for ${weeks(end - h.start)}.`;
-  return `${who} ${many ? "get" : "gets"} ${percent(h.level)} of what built bone in the trial.`;
+  const have = many ? "haven't" : "hasn't";
+  return h.kind === "never"
+    ? `${who} ${have} had one strong set in this log.`
+    : `${who} ${have} had a strong set for ${weeks(end - h.start)}.`;
 }
 
 const COUNT = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
@@ -45,4 +48,10 @@ export type Unit = "kg" | "lbs";
 export function weight(kg: number, unit: Unit): string {
   const n = unit === "kg" ? kg : kg / KG_PER_LB;
   return `${Number(n.toFixed(n % 1 > 0.04 && n % 1 < 0.96 ? 1 : 0))} ${unit === "kg" ? "kg" : "lb"}`;
+}
+
+/** A set as a lifter would say it. */
+export function setText(set: NamedSet, unit: Unit): string {
+  if (set.loggedKg > 0) return `${weight(set.loggedKg, unit)} × ${Math.round(set.reps)}`;
+  return `${Math.round(set.reps)} ${set.reps > 40 ? "steps on each leg" : "reps"}`;
 }

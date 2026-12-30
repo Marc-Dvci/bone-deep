@@ -1,0 +1,128 @@
+/** Writes the method and privacy pages: node scripts/build_pages.ts */
+import { readFileSync, writeFileSync } from "node:fs";
+
+interface Line {
+  body: number;
+  external: number;
+  basis: "measured" | "near" | "lever";
+  source: string;
+}
+const model = JSON.parse(readFileSync("data/model.json", "utf8")) as {
+  walking: Record<string, number>;
+  loads: Record<string, Record<string, Line>>;
+  sources: Record<string, { text: string; url: string }>;
+};
+const SITES = { spine: "Lower spine", hip: "Hips", shin: "Shins" } as const;
+const NAME: Record<string, string> = {
+  hack_squat: "Hack squat, belt squat",
+  good_morning: "Romanian deadlift, good morning",
+  olympic: "Olympic lifts",
+  swing: "Kettlebell swing",
+  row: "Bent-over row",
+  row_supported: "Seated or supported row",
+  press_standing: "Standing press",
+  press_seated: "Seated press",
+  carry: "Loaded carry",
+  run: "Running",
+  hop: "Rope jumping",
+  jump: "Jumps",
+  walk: "Walking",
+  lunge: "Lunge, split squat",
+  front_squat: "Front and goblet squat",
+  calf_raise: "Standing calf raise",
+  calf_seated: "Seated calf raise",
+};
+const title = (f: string) => NAME[f] ?? f.replaceAll("_", " ").replace(/^./, (c) => c.toUpperCase());
+
+const page = (name: string, description: string, body: string) => `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>${name}, Bone Deep</title>
+    <meta name="description" content="${description}" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/page.css" />
+  </head>
+  <body>
+    <header><a href="/">Bone Deep</a></header>
+    <main>
+${body}
+    </main>
+  </body>
+</html>
+`;
+
+/** Force at body weight on the bar, next to walking. */
+const cell = (site: string, line?: Line) =>
+  line
+    ? `<td><b>${((line.body + line.external) / (model.walking[site] ?? 1)).toFixed(1)}×</b> <a href="${model.sources[line.source]?.url ?? "#levers"}">${line.basis === "near" ? "nearest" : line.basis}</a></td>`
+    : "<td>0</td>";
+const rows = Object.entries(model.loads)
+  .sort((a, b) => title(a[0]).localeCompare(title(b[0]), "en"))
+  .map(
+    ([f, l]) =>
+      `        <tr><th scope="row">${title(f)}</th>${Object.keys(SITES)
+        .map((s) => cell(s, l[s]))
+        .join("")}</tr>`,
+  )
+  .join("\n");
+
+writeFileSync(
+  "public/method.html",
+  page(
+    "How it is scored",
+    "How Bone Deep turns a set into the force on a bone, with the source of every number.",
+    `      <h1>How hard did that set load your bones?</h1>
+      <p>Each repetition puts a peak force on the lower spine, the hips and the shins. Bone Deep works out that force from your body weight and the weight on the bar, and
+      sets it next to walking, because walking is what these bones meet all day. At 1×, a repetition does what a step does. A set counts as strong from 2×.</p>
+      <p>Some lifts were measured directly. Seven people with force sensors inside an artificial hip used gym machines, and a leg press at their full body weight loaded the
+      hip <a href="https://pubmed.ncbi.nlm.nih.gov/35402408/">14 to 25% less than walking</a> did.</p>
+      <h2 id="levers">When nobody has measured the lift</h2>
+      <p>Lean forward with a bar and its weight sits well in front of your spine, while the muscles that hold you up pull from about 6 cm behind it. They have to pull many
+      times harder than the bar weighs, and the spine takes the sum. The same reasoning gives the force at the hip. This lever model finds the 3,200 N that
+      <a href="https://pubmed.ncbi.nlm.nih.gov/21997449/">one study</a> measured in a 16 kg kettlebell swing within 10%.</p>
+      <h2>Every number</h2>
+      <p>Force of one repetition with your own body weight on the bar, or without weight for walking, running and rope jumping. "Nearest" means the closest activity that
+      was measured.</p>
+      <div class="wide"><table>
+        <thead><tr><th scope="col">Exercise</th>${Object.values(SITES)
+          .map((s) => `<th scope="col">${s}</th>`)
+          .join("")}</tr></thead>
+        <tbody>
+${rows}
+        </tbody>
+      </table></div>`,
+  ),
+);
+
+writeFileSync(
+  "public/privacy.html",
+  page(
+    "Privacy",
+    "What Bone Deep reads from Hevy, where it goes and how to remove it.",
+    `      <h1>Your log goes from Hevy to your own browser</h1>
+      <p>Bone Deep is an independent companion for Hevy, run by Marc Donovici in France. It is not made or endorsed by Hevy.</p>
+      <h2>What it reads, and why</h2>
+      <ul>
+        <li><b>Workouts</b>, to work out the force of each set.</li>
+        <li><b>Exercises you made yourself</b>, to recognise what they load.</li>
+        <li><b>Routines</b>, only when you press "Put it in a routine". Bone Deep then adds one new routine, after you have seen it and pressed Save. It never changes
+        or deletes anything you already have.</li>
+        <li><b>Your username and weight unit</b>, to show them.</li>
+      </ul>
+      <p>You type your body weight yourself. It stays on your device.</p>
+      <h2>Where it is kept</h2>
+      <p>The calculation runs in your browser, and your workouts are stored there so that the next visit is quick. The server signs you in and passes your requests to Hevy
+      without storing them. Your sign-in is kept in an encrypted cookie that only this server can read, for at most 90 days.</p>
+      <p>There are no ads, no analytics and no artificial intelligence service. Nothing is shared with anyone, and no data from different people is ever combined. The site
+      runs on Cloudflare.</p>
+      <h2>How to remove it</h2>
+      <p>Press Disconnect. That deletes the workouts and body weight from this browser, and the sign-in cookie. You can also end the access from Hevy, under Settings, in
+      Apps and AI plugins.</p>
+      <h2>Your rights</h2>
+      <p>Bone Deep relies on your consent, which you give when you connect and take back when you disconnect. For a question or a request under the GDPR, write through
+      <a href="https://github.com/Marc-Dvci">GitHub</a>. You can also complain to the <a href="https://www.cnil.fr/en">CNIL</a>.</p>`,
+  ),
+);
+console.log("method.html, privacy.html");

@@ -1,4 +1,4 @@
-import { REPS, SETS, type Lift } from "./advice";
+import { SETS, type Lift } from "./advice";
 
 /** A routine as Hevy returns it. */
 export interface HevyRoutine {
@@ -53,7 +53,9 @@ export function copyWithLift(routine: HevyRoutine, lift: Lift, title = `${routin
     exercise_template_id: lift.template,
     superset_id: null,
     rest_seconds: REST_SECONDS,
-    sets: Array.from({ length: SETS }, () => sameSet({ type: "normal", weight_kg: lift.loggedKg, reps: REPS })),
+    sets: Array.from({ length: SETS }, () =>
+      sameSet({ type: "normal", weight_kg: lift.loggedKg || null, reps: lift.reps }),
+    ),
   };
   const kept = routine.exercises.map((e) => ({
     exercise_template_id: e.exercise_template_id,
