@@ -10,6 +10,9 @@ export const REPS = 5;
 /** A set counts as strong when each repetition puts at least this much more force on the site than a walking step. */
 export const STRONG_EXCESS = 1;
 
+/** How much more a change is worth in the workout where the lifter already does that lift. */
+const AT_HOME = 1.5;
+
 export interface Lift {
   template: string;
   title: string;
@@ -90,8 +93,9 @@ const asSet = (lift: Lift): NamedSet => ({
 });
 
 /**
- * The single addition that would do the most for a site: three sets of five of a lift the log already holds, in the workout of the
- * last four weeks where it adds the most. A lift reaches the site strongly or it isn't proposed; `starters` serve a log without one.
+ * The single addition that would do the most for a site: three sets of five of a lift the log already holds, in the workout where the
+ * lifter used to do it, or else in the one of the last four weeks where it adds the most. A lift reaches the site strongly or it isn't
+ * proposed; `starters` serve a log without one.
  */
 export function oneChange(
   model: ScoreModel,
@@ -111,15 +115,18 @@ export function oneChange(
   const latest = new Map<string, NamedSession>();
   for (const s of recent) if (s.start >= (latest.get(s.title)?.start ?? 0)) latest.set(s.title, s);
 
-  let best: Advice | undefined;
+  const home = (lift: Lift, workout: string) =>
+    sessions.some((s) => s.title === workout && s.start <= now && s.sets.some((x) => x.template === lift.template));
+  let best: (Advice & { worth: number }) | undefined;
   for (const lift of lifts)
     for (const s of latest.values()) {
       const added = { ...s, sets: [...s.sets, ...Array.from({ length: SETS }, () => asSet(lift))] };
       const gain = 4 * (signal(sessions.map((x) => (x === s ? added : x))) - before);
-      if (gain > 0 && (!best || gain > best.after - best.before))
-        best = { site, lift, workout: s.title, before, after: before + gain };
+      const worth = gain * (home(lift, s.title) ? AT_HOME : 1);
+      if (gain > 0 && (!best || worth > best.worth))
+        best = { site, lift, workout: s.title, before, after: before + gain, worth };
     }
-  return best;
+  return best && { site, lift: best.lift, workout: best.workout, before: best.before, after: best.after };
 }
 
 /** The last session with a strong set at a site. */

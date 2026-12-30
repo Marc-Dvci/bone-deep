@@ -112,7 +112,7 @@ export function FilmView({ skeleton, reading, chosen, onChoose, label }: Props) 
             return (
               <button
                 key={site}
-                className={`mark ${p.edge}`}
+                className={`mark mark-${p.edge}`}
                 style={{ top: p.top, ...style }}
                 onClick={() => onChoose(site)}
               >

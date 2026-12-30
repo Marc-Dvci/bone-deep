@@ -43,14 +43,22 @@ describe("the weight to use", () => {
 });
 
 describe("the one change", () => {
-  it("proposes a lift the log holds, in the workout where the bone hears it best", () => {
+  it("proposes a lift the log holds, in the workout where the lifter used to do it", () => {
     const log = [
-      day(2, "Legs", set("squat", 80, 5), set("squat", 80, 5)),
+      day(50, "Legs", set("squat", 80, 5)),
+      day(3, "Legs", set("leg_extension", 40, 12)),
       day(4, "Push", set("leg_extension", 40, 12)),
     ];
     const a = oneChange(model, log, "hip", 80, NOW)!;
-    expect(a).toMatchObject({ workout: "Push", lift: { family: "squat", loggedKg: 75, last: NOW - 2 * DAY } });
-    expect(a.after).toBeGreaterThan(a.before * 1.5);
+    expect(a).toMatchObject({ workout: "Legs", before: 0, lift: { loggedKg: 75, last: NOW - 50 * DAY } });
+    expect(Object.keys(a).sort()).toEqual(["after", "before", "lift", "site", "workout"]);
+  });
+  it("moves to another workout when the bone is already busy there", () => {
+    const full = Array.from({ length: 8 }, () => set("squat", 80, 5));
+    const log = [day(2, "Legs", ...full), day(4, "Push", set("leg_extension", 40, 12))];
+    const a = oneChange(model, log, "hip", 80, NOW)!;
+    expect(a.workout).toBe("Push");
+    expect(a.after).toBeGreaterThan(a.before);
   });
   it("puts both dumbbells on the body and one in the log", () => {
     const log = [day(2, "Legs", set("squat", 60, 5, { loggedKg: 30 }))];
