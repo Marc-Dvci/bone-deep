@@ -1,15 +1,15 @@
 # How Bone Deep scores a workout
 
-Bone Deep estimates the mechanical signal that each training session sends to four places in the skeleton: the lumbar spine, the hips, the shins and the
-wrists. The score follows the osteogenic index of Turner and Robling[^1], which came from loading experiments on living bone.
+Bone Deep estimates the mechanical signal that each training session sends to three places in the skeleton: the lumbar spine, the hips and the shins. The score follows the osteogenic index of Turner and Robling[^1], which came from loading experiments on living bone.
 
 ## The score
 
 For one site and one session:
 
 1. **Load.** Each repetition puts a peak force on the site. The force grows with body weight and with the weight on the bar:
-   `F = a × body weight + b × external weight`. The coefficients `a` and `b` for each exercise come from published measurements and models
-   ([`data/loads.json`](../data/loads.json)).
+   `F = a × body weight + b × external weight`. The coefficients `a` and `b` of each exercise are in
+   [`data/model.json`](../data/model.json), built by [`scripts/build_model.ts`](../scripts/build_model.ts): measured where a study measured the lift, and otherwise
+   from a lever model of the body that is checked against the measured lifts.
 2. **Only what is new to the bone counts.** Bone adapts to what it meets every day, so a repetition counts for what it adds to a walking step:
    `E = max(0, F / F_walking − 1)`.
 3. **Bone stops listening.** Its response grows with the logarithm of the number of repetitions, `ln(N + 1)`. Repetitions at one site are pooled over the session,

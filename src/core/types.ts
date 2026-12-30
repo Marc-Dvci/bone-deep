@@ -1,5 +1,5 @@
-/** The four places in the skeleton that Bone Deep scores. */
-export const SITES = ["spine", "hip", "shin", "wrist"] as const;
+/** The places in the skeleton that Bone Deep scores: those where the force of walking and of lifting has been measured. */
+export const SITES = ["spine", "hip", "shin"] as const;
 export type Site = (typeof SITES)[number];
 
 /** One logged set, reduced to what a bone can feel. */

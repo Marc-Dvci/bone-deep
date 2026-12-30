@@ -116,7 +116,7 @@ describe("the relay to Hevy", () => {
     ["GET", "workouts/../user/info/x"],
     ["GET", "https://example.com/"],
     ["POST", "workouts"],
-    ["PUT", "workouts/b459cba5-cd6d-463c-abd6-54f8eafcadcb"],
+    ["PUT", "routines/b459cba5-cd6d-463c-abd6-54f8eafcadcb"],
     ["DELETE", "pinned_notes/1"],
   ])("refuses %s %s", async (method, path) => {
     const r = await call(`/api/hevy/${path}`, { method, headers: { ...own, Cookie: await session() } });
@@ -124,9 +124,9 @@ describe("the relay to Hevy", () => {
     expect(hevy).not.toHaveBeenCalled();
   });
 
-  it("changes a routine only when the request comes from its own page", async () => {
-    const path = "/api/hevy/routines/b459cba5-cd6d-463c-abd6-54f8eafcadcb";
-    const init = { method: "PUT", body: '{"routine":{}}' };
+  it("adds a routine only when the request comes from its own page", async () => {
+    const path = "/api/hevy/routines";
+    const init = { method: "POST", body: '{"routine":{}}' };
     const Cookie = await session();
     expect((await call(path, { ...init, headers: { Cookie } })).status).toBe(403);
     expect((await call(path, { ...init, headers: { ...own, Origin: "https://elsewhere.test", Cookie } })).status).toBe(

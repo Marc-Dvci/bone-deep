@@ -16,7 +16,7 @@ import fast_simplification
 import numpy as np
 import trimesh
 
-SITES = ["spine", "hip", "shin", "wrist"]
+SITES = ["spine", "hip", "shin"]
 KEEP = 0.16  # share of the triangles kept in a bone
 FLOOR, CEILING = 180, 2600  # triangles in one bone, whatever its size
 SKIN_TRIANGLES = 9000
@@ -64,7 +64,7 @@ def main(zip_path, parts_path, out):
         if extra != "intervertebral disk":
             bones |= parts.get(extra, set())
     kind = {}
-    for name in ("lumbar vertebra", "thoracic vertebra", "sacrum", "femur", "hip bone", "tibia", "fibula", "radius", "ulna", "carpal bone"):
+    for name in ("lumbar vertebra", "thoracic vertebra", "sacrum", "femur", "hip bone", "tibia", "fibula"):
         for e in parts[name]:
             kind[e] = name
     low_back = parts.get("tenth thoracic vertebra", set()) | parts.get("eleventh thoracic vertebra", set()) | parts.get("twelfth thoracic vertebra", set())
@@ -96,10 +96,6 @@ def main(zip_path, parts_path, out):
             w[:, 1] = 0.55 * ramp(along, 0.85, 0.35)
         elif k in ("tibia", "fibula"):
             w[:, 2] = 1 if k == "tibia" else 0.6
-        elif k in ("radius", "ulna"):
-            w[:, 3] = ramp(along, 0.95, 0.35)
-        elif k == "carpal bone":
-            w[:, 3] = 0.7
         vs.append(v)
         fs.append(f + base)
         ws.append(w)

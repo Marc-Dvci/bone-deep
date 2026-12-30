@@ -27,7 +27,7 @@ const MONTHS_3 = 90 * 24 * 3600;
 /** The only Hevy calls the page may make, by method. */
 const ALLOWED: Record<string, RegExp> = {
   GET: /^(workouts|workouts\/events|workouts\/count|exercise_templates|routines|user\/info)$/,
-  PUT: /^routines\/[0-9a-f-]{36}$/,
+  POST: /^routines$/,
 };
 const PARAMS = new Set(["page", "pageSize", "since"]);
 
@@ -127,11 +127,11 @@ async function relay(request: Request, path: string, t: Tokens): Promise<Respons
   const to = new URL(path, API);
   for (const [k, v] of new URL(request.url).searchParams) if (PARAMS.has(k)) to.searchParams.set(k, v);
   const headers: Record<string, string> = { Authorization: `Bearer ${t.access}`, Accept: "application/json" };
-  if (request.method === "PUT") headers["Content-Type"] = "application/json";
+  if (request.method === "POST") headers["Content-Type"] = "application/json";
   const answer = await fetch(to, {
     method: request.method,
     headers,
-    body: request.method === "PUT" ? await request.text() : undefined,
+    body: request.method === "POST" ? await request.text() : undefined,
   });
   return new Response(answer.body, {
     status: answer.status,

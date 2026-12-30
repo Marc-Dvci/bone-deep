@@ -25,6 +25,8 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@cloudflare/workers-types": "^5.20261227.1",
+    "@fontsource/barlow": "^6.0.2",
+    "@fontsource/barlow-semi-condensed": "^6.0.2",
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",

@@ -1,0 +1,529 @@
+:root {
+  /* The lightbox, the film on it, and one blue for what can be pressed. */
+  --box: #eaf0f4;
+  --lit: #fbfdfe;
+  --field: #dfe8ee;
+  --ink: #0b1822;
+  --muted: #4c5f6d;
+  --line: #cbd8e1;
+  --film: #05090d;
+  --bone: #eaf6ff;
+  --press: #1557c0;
+  --press-dark: #0f4599;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --radius-small: 0.5rem;
+  --radius-large: 0.875rem;
+  --radius-round: 999px;
+  --text-small: 0.875rem;
+  --text-body: 1rem;
+  --text-heading: 1.25rem;
+  --text-title: clamp(1.75rem, 1.1rem + 1.7vw, 2.5rem);
+
+  font-family: Barlow, system-ui, sans-serif;
+  font-size: 100%;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--box);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 35% 40%, var(--lit) 0%, var(--box) 70%);
+}
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+h1,
+h2,
+.name {
+  font-family: "Barlow Semi Condensed", Barlow, system-ui, sans-serif;
+  font-weight: 600;
+  text-wrap: balance;
+}
+h1 {
+  font-size: var(--text-title);
+  line-height: 1.1;
+  margin: 0;
+}
+h2 {
+  font-size: var(--text-heading);
+  line-height: 1.25;
+  margin: 0;
+}
+p {
+  margin: 0;
+}
+a {
+  color: var(--press);
+  text-underline-offset: 0.15em;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--press);
+  outline-offset: 2px;
+}
+.main,
+.soft {
+  display: inline-block;
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  border-radius: var(--radius-round);
+  font-weight: 600;
+  text-decoration: none;
+}
+.main {
+  background: var(--press);
+  color: #fff;
+}
+.main:hover {
+  background: var(--press-dark);
+}
+.main:disabled {
+  background: var(--field);
+  color: var(--muted);
+  cursor: default;
+}
+.soft {
+  background: var(--field);
+}
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--press);
+  text-decoration: underline;
+}
+.quiet {
+  color: var(--muted);
+}
+
+header,
+footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+header {
+  justify-content: space-between;
+  min-height: 3.5rem;
+}
+.name {
+  font-size: var(--text-heading);
+  color: inherit;
+  text-decoration: none;
+}
+.account {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--muted);
+}
+footer {
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding: var(--space-6) 0;
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(18rem, 25rem) minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+.left {
+  position: sticky;
+  top: var(--space-3);
+}
+.right {
+  display: grid;
+  gap: var(--space-6);
+  align-content: start;
+  padding-top: var(--space-2);
+}
+
+/* The film */
+.film {
+  position: relative;
+  height: min(calc(100vh - 7.25rem), 48rem);
+  min-height: 26rem;
+  overflow: hidden;
+  border-radius: var(--radius-large);
+  background: var(--film);
+  color: var(--bone);
+  box-shadow:
+    0 0 3rem 0.5rem #ffffff,
+    0 0.5rem 1.5rem -0.75rem #0b182266;
+}
+.film canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.film .lead {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-4);
+  font:
+    600 1.375rem "Barlow Semi Condensed",
+    sans-serif;
+}
+.film .stamp {
+  position: absolute;
+  right: var(--space-4);
+  top: var(--space-4);
+  font-size: var(--text-small);
+  color: #a9c0cf;
+}
+.film-failed {
+  position: absolute;
+  inset: auto var(--space-6) 40%;
+}
+.mark {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  height: 2.75rem;
+  margin-top: -1.375rem;
+  padding: 0 var(--space-3);
+  border: 0;
+  background: none;
+  color: var(--bone);
+  font-size: var(--text-small);
+  line-height: 1.15;
+}
+.mark.right {
+  padding-left: 0;
+}
+.mark.left {
+  padding-right: 0;
+  flex-direction: row-reverse;
+}
+.mark i {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, #eaf6ffcc, #eaf6ff44);
+}
+.mark.left i {
+  background: linear-gradient(-90deg, #eaf6ffcc, #eaf6ff44);
+}
+.mark span {
+  padding: 0 var(--space-2);
+  text-shadow: 0 0 0.5rem var(--film);
+}
+.mark.right span {
+  padding-right: 0;
+}
+.mark.left span {
+  padding-left: 0;
+}
+.mark b {
+  display: block;
+  font:
+    600 1.25rem "Barlow Semi Condensed",
+    sans-serif;
+}
+.mark:hover b {
+  text-decoration: underline;
+}
+.whole {
+  position: absolute;
+  bottom: var(--space-4);
+  left: 50%;
+  translate: -50% 0;
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  border-radius: var(--radius-round);
+  background: #1b2a35;
+  color: var(--bone);
+}
+.film :focus-visible {
+  outline-color: var(--bone);
+}
+/* A step wedge: the strip radiographers put on a film to read its greys. */
+.wedge {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-2);
+  padding: var(--space-2) var(--space-1) 0;
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+.wedge i {
+  flex: 0 0 100%;
+  height: 0.5rem;
+  border-radius: var(--radius-round);
+  background: linear-gradient(
+    90deg,
+    #22313c 0 10%,
+    #3d505d 0 20%,
+    #546a78 0 30%,
+    #6c8391 0 40%,
+    #849ba9 0 50%,
+    #9bb1be 0 60%,
+    #b1c5d0 0 70%,
+    #c7d8e1 0 80%,
+    #dce9f0 0 90%,
+    #f4fbff 0
+  );
+}
+
+/* The one change */
+.change {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+}
+.preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  width: 100%;
+}
+.preview label,
+.preview ol {
+  flex: 0 0 100%;
+}
+.preview select,
+.body input {
+  margin-left: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-small);
+  background: var(--field);
+}
+.preview ol {
+  margin: 0;
+  padding-left: 1.5rem;
+}
+.preview .new {
+  font-weight: 600;
+}
+.preview .new::after {
+  content: " (new)";
+  color: var(--press);
+}
+
+/* The four bones */
+.bones-head,
+.bone-row {
+  display: grid;
+  grid-template-columns: 7rem 9.5rem minmax(0, 1fr) 1rem;
+  gap: var(--space-3);
+  align-items: center;
+  width: 100%;
+  text-align: left;
+}
+.bones-head {
+  padding-bottom: var(--space-1);
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+.bone {
+  border-top: 1px solid var(--line);
+}
+.bone:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.bone-row {
+  padding: var(--space-2) 0;
+  border: 0;
+  background: none;
+}
+.bone-row:hover {
+  background: #ffffffb0;
+}
+.bone-row > span:first-child {
+  font-weight: 600;
+}
+.bone-row > span:nth-child(3) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bone-row svg {
+  width: 0.75rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  transition: rotate 0.15s;
+}
+.bone-row[aria-expanded="true"] svg {
+  rotate: 180deg;
+}
+.level {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.level i {
+  position: relative;
+  flex: 0 0 5rem;
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: var(--radius-round);
+  background: var(--line);
+}
+.level i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: calc(var(--level) * 100%);
+  border-radius: inherit;
+  background: var(--ink);
+}
+.detail {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-1) 0 var(--space-4);
+}
+.sets {
+  display: flex;
+  align-items: end;
+  gap: 3px;
+  height: 4.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sets li {
+  display: flex;
+  align-items: end;
+  flex: 1 1 0;
+  max-width: 2.5rem;
+  height: 100%;
+}
+.sets i {
+  width: 100%;
+  border-radius: 3px 3px 0 0;
+  background: var(--ink);
+}
+.set-caption,
+.source {
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+.detail dl {
+  display: grid;
+  margin: 0;
+}
+.detail dl div {
+  display: flex;
+  justify-content: space-between;
+  max-width: 28rem;
+}
+.detail dd {
+  margin: 0;
+}
+
+/* One small film for each month */
+.strip {
+  position: relative;
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding: var(--space-1);
+  scrollbar-width: thin;
+}
+.strip button {
+  flex: none;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+.strip canvas {
+  display: block;
+  border-radius: 6px;
+  background: var(--film);
+}
+.strip button[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+.strip button[aria-pressed="true"] canvas {
+  outline: 3px solid var(--press);
+  outline-offset: 1px;
+}
+.trial {
+  max-width: 44rem;
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+.body {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+}
+.body input {
+  width: 7rem;
+  margin: 0 var(--space-2) 0 0;
+  font-size: var(--text-heading);
+}
+
+@media (max-width: 52rem) {
+  #root {
+    padding: 0 var(--space-4);
+  }
+  main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+  .left {
+    position: static;
+  }
+  .film {
+    height: 66vh;
+    min-height: 24rem;
+  }
+  .bones-head {
+    display: none;
+  }
+  .bone-row {
+    grid-template-columns: 6rem minmax(0, 1fr) 1rem;
+  }
+  .bone-row > span:nth-child(3) {
+    grid-column: 1 / 3;
+    grid-row: 2;
+    font-size: var(--text-small);
+    color: var(--muted);
+  }
+  .bone-row svg {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

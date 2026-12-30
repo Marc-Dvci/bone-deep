@@ -14,7 +14,7 @@ import {
 import type { LoadedSet, ScoreModel, Session } from "../../src/core/types";
 
 const model: ScoreModel = {
-  walking: { spine: 1, hip: 2, shin: 3, wrist: 0.1 },
+  walking: { spine: 1, hip: 2, shin: 3 },
   loads: {
     squat: { spine: { body: 1, external: 5 }, hip: { body: 4, external: 4 } },
     curl: { spine: { body: 0.5, external: 1 } },

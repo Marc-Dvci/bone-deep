@@ -1,0 +1,130 @@
+import type { HevyWorkout } from "../core/convert";
+import type { HevyRoutine } from "../core/routine";
+
+export interface Account {
+  connected: boolean;
+  /** Whether this server can sign people in. */
+  signIn: boolean;
+  username?: string;
+  /** When the access ends, in milliseconds. */
+  until?: number;
+}
+
+export interface Template {
+  id: string;
+  title: string;
+  equipment?: string;
+  is_custom?: boolean;
+}
+
+export class HevyError extends Error {
+  constructor(readonly status: number) {
+    super(`Hevy answered ${status}`);
+  }
+}
+
+const OWN = { "X-Bone-Deep": "1" };
+const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
+
+export async function account(): Promise<Account> {
+  try {
+    const r = await fetch("/api/session");
+    if (r.ok && r.headers.get("Content-Type")?.includes("json")) return (await r.json()) as Account;
+  } catch {
+    // Without a server the example log still works.
+  }
+  return { connected: false, signIn: false };
+}
+
+export const disconnect = () => fetch("/auth/logout", { method: "POST", headers: OWN });
+
+/** Hevy accepts a refresh token once, so one tab renews while the others wait, then look again. */
+async function renew(): Promise<boolean> {
+  return navigator.locks.request("bone-deep-renew", async () => {
+    const now = await account();
+    if (!now.connected) return false;
+    if ((now.until ?? 0) > Date.now() + 60_000) return true;
+    return (await fetch("/auth/renew", { method: "POST", headers: OWN })).ok;
+  });
+}
+
+async function ask<T>(path: string, init?: RequestInit): Promise<T> {
+  for (let attempt = 0; ; attempt++) {
+    const r = await fetch(`/api/hevy/${path}`, init);
+    if (r.ok) return (await r.json()) as T;
+    if (r.status === 401 && attempt === 0 && (await renew())) continue;
+    // Hevy's limit counts over five minutes and says nothing about how long to wait.
+    if ((r.status === 429 || r.status >= 500) && attempt < 4 && !init) await wait(1500 * 2 ** attempt);
+    else throw new HevyError(r.status);
+  }
+}
+
+interface Page {
+  page_count: number;
+}
+
+/** Every page of a list, newest first, a few at a time. `onPage` receives each page as soon as it is there. */
+async function pages<T extends Page>(
+  path: string,
+  size: number,
+  onPage: (page: T, done: number, of: number) => void,
+): Promise<void> {
+  const url = (n: number) => `${path}${path.includes("?") ? "&" : "?"}page=${n}&pageSize=${size}`;
+  const first = await ask<T>(url(1));
+  let done = 1;
+  onPage(first, done, first.page_count);
+  const rest = Array.from({ length: Math.max(0, first.page_count - 1) }, (_, i) => i + 2);
+  const worker = async () => {
+    for (let n = rest.shift(); n !== undefined; n = rest.shift())
+      onPage(await ask<T>(url(n)), ++done, first.page_count);
+  };
+  await Promise.all(Array.from({ length: 4 }, worker));
+}
+
+export async function workouts(onPage: (list: HevyWorkout[], done: number, of: number) => void): Promise<void> {
+  await pages<Page & { workouts?: HevyWorkout[] }>("workouts", 10, (p, done, of) => onPage(p.workouts ?? [], done, of));
+}
+
+export interface Changes {
+  updated: HevyWorkout[];
+  deleted: string[];
+}
+
+export async function changes(since: number): Promise<Changes> {
+  type Event = { type: "updated"; workout: HevyWorkout } | { type: "deleted"; id: string };
+  const all: Changes = { updated: [], deleted: [] };
+  await pages<Page & { events?: Event[] }>(`workouts/events?since=${new Date(since).toISOString()}`, 10, (p) => {
+    for (const e of p.events ?? []) {
+      if (e.type === "updated") all.updated.push(e.workout);
+      else all.deleted.push(e.id);
+    }
+  });
+  return all;
+}
+
+/** Exercises the person made themselves. The built-in ones are known already. */
+export async function customExercises(): Promise<Template[]> {
+  const all: Template[] = [];
+  await pages<Page & { exercise_templates?: Template[] }>("exercise_templates", 100, (p) =>
+    all.push(...(p.exercise_templates ?? []).filter((t) => t.is_custom)),
+  );
+  return all;
+}
+
+export async function routines(): Promise<HevyRoutine[]> {
+  const all: HevyRoutine[] = [];
+  await pages<Page & { routines?: HevyRoutine[] }>("routines", 10, (p) => all.push(...(p.routines ?? [])));
+  return all;
+}
+
+export const weightUnit = async (): Promise<"kg" | "lbs"> =>
+  (await ask<{ data?: { weight_unit?: "kg" | "lbs" }; weight_unit?: "kg" | "lbs" }>("user/info").then(
+    (u) => u.data?.weight_unit ?? u.weight_unit,
+  )) ?? "kg";
+
+export const addRoutine = (body: object) =>
+  ask<object>("routines", {
+    method: "POST",
+    headers: { ...OWN, "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });

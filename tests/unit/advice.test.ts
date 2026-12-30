@@ -5,7 +5,7 @@ import { DAY } from "../../src/core/score";
 import type { ScoreModel } from "../../src/core/types";
 
 const model: ScoreModel = {
-  walking: { spine: 1, hip: 2, shin: 3, wrist: 0.1 },
+  walking: { spine: 1, hip: 2, shin: 3 },
   loads: {
     squat: { hip: { body: 4, external: 4 }, spine: { body: 1, external: 5 } },
     leg_extension: { hip: { body: 0.5, external: 1 } },
