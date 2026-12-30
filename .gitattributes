@@ -1,0 +1,6 @@
+# Sizes and line endings
+* text=auto eol=lf
+*.glb binary
+*.png binary
+public/skeleton/** linguist-generated
+data/** linguist-generated
