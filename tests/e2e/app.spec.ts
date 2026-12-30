@@ -1,0 +1,242 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+
+const SIZES = [
+  { name: "small laptop", width: 1366, height: 650 },
+  { name: "720p", width: 1280, height: 720 },
+  { name: "laptop", width: 1440, height: 900 },
+  { name: "full HD", width: 1920, height: 1080 },
+  { name: "phone", width: 390, height: 844 },
+];
+const film = (page: Page) => page.locator(".film canvas");
+/** Share of the film's pixels brighter than the unlit skeleton. */
+const lit = (page: Page) =>
+  film(page).evaluate((c: HTMLCanvasElement) => {
+    const copy = document.createElement("canvas");
+    copy.width = c.width;
+    copy.height = c.height;
+    const g = copy.getContext("2d")!;
+    g.drawImage(c, 0, 0);
+    const { data } = g.getImageData(0, 0, c.width, c.height);
+    let n = 0;
+    for (let i = 0; i < data.length; i += 4) if (data[i]! > 110) n++;
+    return n / (data.length / 4);
+  });
+
+test.describe("the example log", () => {
+  test.beforeEach(({ page }) => page.clock.setFixedTime(new Date("2026-12-30T12:00:00Z")));
+  for (const size of SIZES)
+    test(`fits a ${size.name}`, async ({ page }) => {
+      await page.setViewportSize(size);
+      await page.goto("/");
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+        "Your hips haven't had a strong set for six weeks.",
+      );
+      await expect(page.locator(".mark")).toHaveCount(3);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(size.width);
+      const boxes = await page.locator(".film .mark span, .film .stamp, .film .lead").evaluateAll((all) =>
+        all.map((e) => {
+          const { left, right, top, bottom } = e.getBoundingClientRect();
+          return { left, right, top, bottom };
+        }),
+      );
+      for (const [i, a] of boxes.entries())
+        for (const b of boxes.slice(i + 1))
+          expect(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top, "labels apart").toBe(
+            true,
+          );
+      if (size.width > 1000) {
+        const heading = await page.getByRole("heading", { level: 2 }).boundingBox();
+        expect(heading!.y + heading!.height).toBeLessThan(size.height);
+      }
+    });
+
+  test("draws a skeleton whose spine is lit", async ({ page }) => {
+    await page.goto("/");
+    await expect.poll(() => lit(page)).toBeGreaterThan(0);
+    await page.waitForTimeout(900);
+    const today = await lit(page);
+    await page.getByRole("button", { name: "Nov 2025" }).click();
+    await page.waitForTimeout(900);
+    expect(today).toBeGreaterThan(1.5 * (await lit(page)));
+    await page.getByRole("button", { name: "Dec 2026" }).click();
+    await expect(film(page)).toHaveAttribute("aria-label", /lower spine 3\.9× walking, hips 1\.6× walking/);
+  });
+
+  test("opens a bone in place, ranks the lifts, and brings the film closer", async ({ page }) => {
+    await page.goto("/");
+    const row = page.locator(".bone-row", { hasText: "Hips" });
+    await row.click();
+    await expect(row).toHaveAttribute("aria-expanded", "true");
+    await expect(page.locator(".lift-name").first()).toContainText("Bent Over Row");
+    await expect(page.locator(".lifts li", { hasText: "Leg Press" })).toContainText("1.2× walking");
+    await page.getByRole("button", { name: "Whole skeleton" }).click();
+    await expect(row).toHaveAttribute("aria-expanded", "false");
+  });
+
+  test("goes back to any month", async ({ page }) => {
+    await page.goto("/");
+    const months = page.getByRole("group", { name: "Months" }).getByRole("button");
+    await months.nth(1).click();
+    await expect(months.nth(1)).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "Your hips haven't had one strong set in this log.",
+    );
+    await expect(page.locator(".change")).toHaveCount(0);
+  });
+
+  test("passes the accessibility rules, closed and open", async ({ page }) => {
+    await page.goto("/");
+    await page.waitForSelector(".mark");
+    for (const open of [false, true]) {
+      if (open) await page.locator(".bone-row").first().click();
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      expect(violations.map((v) => [v.id, v.nodes.map((n) => n.html.slice(0, 90))])).toEqual([]);
+    }
+    for (const path of ["/method.html", "/privacy.html"]) {
+      await page.goto(path);
+      expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id)).toEqual([]);
+    }
+  });
+});
+
+test.describe("a connected account", () => {
+  const today = Date.now();
+  const workout = (ago: number, title: string, id: string, name: string, kg: number) => ({
+    id: `w${ago}`,
+    title,
+    start_time: new Date(today - ago * 86_400_000).toISOString(),
+    exercises: [
+      {
+        title: name,
+        exercise_template_id: id,
+        sets: Array.from({ length: 3 }, () => ({ type: "normal", weight_kg: kg, reps: 5 })),
+      },
+    ],
+  });
+  const log = [
+    workout(2, "Upper", "79D0BB3A", "Bench Press (Barbell)", 60),
+    ...Array.from({ length: 11 }, (_, i) => workout(30 + i, "Lower", "D04AC939", "Squat (Barbell)", 120)),
+  ];
+
+  async function connect(page: Page, over: Partial<{ failAfter: number; saveStatus: number }> = {}) {
+    const saved: unknown[] = [];
+    let connected = true;
+    await page.route("**/api/session", (r) =>
+      r.fulfill({
+        json: connected
+          ? { connected, signIn: true, username: "ana", until: today + 3.6e6 }
+          : { connected, signIn: true },
+      }),
+    );
+    await page.route("**/auth/logout", (r) => ((connected = false), r.fulfill({ json: { connected } })));
+    await page.route("**/api/hevy/**", async (r) => {
+      const url = new URL(r.request().url());
+      const n = Number(url.searchParams.get("page"));
+      if (r.request().method() === "POST") {
+        saved.push(r.request().postDataJSON());
+        return r.fulfill({ status: over.saveStatus ?? 201, json: {} });
+      }
+      if (url.pathname.endsWith("/workouts")) {
+        if (over.failAfter && n > over.failAfter) return r.fulfill({ status: 404, json: {} });
+        return r.fulfill({ json: { page: n, page_count: 2, workouts: log.slice((n - 1) * 10, n * 10) } });
+      }
+      if (url.pathname.endsWith("/events"))
+        return r.fulfill({ json: { page: 1, page_count: 1, events: [{ type: "deleted", id: "w2" }] } });
+      if (url.pathname.endsWith("/user/info")) return r.fulfill({ json: { data: { weight_unit: "kg" } } });
+      if (url.pathname.endsWith("/routines"))
+        return r.fulfill({
+          json: {
+            page: 1,
+            page_count: 1,
+            routines: [
+              {
+                id: "u",
+                title: "Upper",
+                folder_id: null,
+                exercises: [
+                  {
+                    title: "Bench Press (Barbell)",
+                    exercise_template_id: "79D0BB3A",
+                    sets: [{ type: "normal", weight_kg: 60, reps: 5 }],
+                  },
+                ],
+              },
+            ],
+          },
+        });
+      return r.fulfill({ json: { page: 1, page_count: 1, exercise_templates: [] } });
+    });
+    await page.goto("/");
+    return saved;
+  }
+
+  test("asks for a body weight once, reads the history and says what is quiet", async ({ page }) => {
+    await connect(page);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("What do you weigh?");
+    const show = page.getByRole("button", { name: "Show my X-ray" });
+    await page.getByLabel("Body weight in kilograms").fill("8");
+    await expect(show).toBeDisabled();
+    await page.getByLabel("Body weight in kilograms").fill("80");
+    await show.click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "Your hips haven't had a strong set for four weeks.",
+    );
+    await expect(page.getByText("ana, 80 kg")).toBeVisible();
+    await page.reload();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      "Your hips haven't had a strong set for four weeks.",
+    );
+  });
+
+  test("shows a copy of the routine, then saves it only when asked", async ({ page }) => {
+    const saved = await connect(page);
+    await page.getByLabel("Body weight in kilograms").fill("80");
+    await page.getByRole("button", { name: "Show my X-ray" }).click();
+    await page.getByRole("button", { name: "Put it in a routine" }).click();
+    await expect(page.locator(".preview li")).toHaveText([
+      /Squat \(Barbell\), 3 × 5 at/,
+      "Bench Press (Barbell), 1 set",
+    ]);
+    expect(saved).toHaveLength(0);
+    await page.getByRole("button", { name: "Save this copy to Hevy" }).click();
+    await expect(page.getByRole("status")).toHaveText(
+      "Saved to Hevy as Upper · Bone Deep. Your own routine is unchanged.",
+    );
+    expect(saved).toMatchObject([
+      {
+        routine: {
+          title: "Upper · Bone Deep",
+          exercises: [{ exercise_template_id: "D04AC939" }, { exercise_template_id: "79D0BB3A" }],
+        },
+      },
+    ]);
+  });
+
+  test("explains a full routine list", async ({ page }) => {
+    await connect(page, { saveStatus: 403 });
+    await page.getByLabel("Body weight in kilograms").fill("80");
+    await page.getByRole("button", { name: "Show my X-ray" }).click();
+    await page.getByRole("button", { name: "Put it in a routine" }).click();
+    await page.getByRole("button", { name: "Save this copy to Hevy" }).click();
+    await expect(page.getByRole("alert")).toContainText("Hevy's free plan holds four routines");
+  });
+
+  test("keeps what it has read when Hevy stops answering, and offers to try again", async ({ page }) => {
+    await connect(page, { failAfter: 1 });
+    await page.getByLabel("Body weight in kilograms").fill("80");
+    await page.getByRole("button", { name: "Show my X-ray" }).click();
+    await expect(page.getByRole("alert")).toContainText("Hevy stopped answering");
+    await expect(page.getByRole("button", { name: "Try again" })).toBeVisible();
+  });
+
+  test("forgets everything on Disconnect", async ({ page }) => {
+    await connect(page);
+    await page.getByLabel("Body weight in kilograms").fill("80");
+    await page.getByRole("button", { name: "Show my X-ray" }).click();
+    await expect(page.locator(".mark")).toHaveCount(3);
+    await page.getByRole("button", { name: "Disconnect" }).click();
+    await expect(page.getByText("This is an example log.")).toBeVisible();
+    expect(await page.evaluate(() => Object.keys(localStorage))).toEqual([]);
+  });
+});

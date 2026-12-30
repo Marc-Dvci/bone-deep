@@ -45,17 +45,16 @@ export function Strip({ skeleton, readings, chosen, onChoose }: Props) {
       {readings.map((r, i) => {
         const d = new Date(r.end);
         const month = d.toLocaleDateString("en-GB", { month: "short", timeZone: "UTC" });
+        const showsYear = d.getUTCMonth() === 0 || i === 0;
         return (
-          <button
-            key={r.end}
-            aria-pressed={i === chosen}
-            onClick={() => onChoose(i)}
-            aria-label={d.toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" })}
-          >
+          <button key={r.end} aria-pressed={i === chosen} onClick={() => onChoose(i)}>
             <canvas width={W} height={H} style={{ width: W, height: H }} />
             <span>
               {month}
-              {d.getUTCMonth() === 0 || i === 0 ? ` ${String(d.getUTCFullYear()).slice(2)}` : ""}
+              <span className={showsYear ? undefined : "unseen"}>
+                {" "}
+                {showsYear ? String(d.getUTCFullYear()).slice(2) : d.getUTCFullYear()}
+              </span>
             </span>
           </button>
         );
