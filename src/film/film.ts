@@ -183,11 +183,9 @@ export class Film {
     gl.uniform4f(u("view"), view.turn, view.x, view.y, view.half);
     gl.uniform1f(u("aspect"), width / height);
     gl.uniform4f(u("signal"), signal[0] ?? 0, signal[1] ?? 0, signal[2] ?? 0, signal[3] ?? 0);
-    const [type, bytes] = header.wide ? [gl.UNSIGNED_INT, 4] : [gl.UNSIGNED_SHORT, 2];
+    const type = header.wide ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT;
     gl.uniform1f(u("skin"), 0);
     gl.drawElements(gl.TRIANGLES, header.boneIndices, type, 0);
-    gl.uniform1f(u("skin"), 1);
-    gl.drawElements(gl.TRIANGLES, header.indices - header.boneIndices, type, header.boneIndices * bytes);
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, width, height);
