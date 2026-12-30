@@ -50,7 +50,7 @@ With sign-in, create an app at [developers.hevy.com/apps](https://developers.hev
 
 ```sh
 npm run build
-npx wrangler dev       # http://localhost:8787
+npm start              # http://localhost:8787
 ```
 
 Tests: `npm test` runs the unit and integration tests in a new random order, and `npm run test:e2e` drives the built page in a browser at five screen sizes, with the
