@@ -151,7 +151,14 @@ test.describe("a connected account", () => {
 
   async function connect(
     page: Page,
-    over: Partial<{ failAfter: number; saveStatus: number; empty: boolean; noRoutine: boolean; years: number }> = {},
+    over: Partial<{
+      failAfter: number;
+      cut: boolean;
+      saveStatus: number;
+      empty: boolean;
+      noRoutine: boolean;
+      years: number;
+    }> = {},
   ) {
     const saved: unknown[] = [];
     let connected = true;
@@ -163,6 +170,7 @@ test.describe("a connected account", () => {
       }),
     );
     await page.route("**/auth/logout", (r) => ((connected = false), r.fulfill({ json: { connected } })));
+    let cut = false;
     await page.route("**/api/hevy/**", async (r) => {
       const url = new URL(r.request().url());
       const n = Number(url.searchParams.get("page"));
@@ -172,6 +180,10 @@ test.describe("a connected account", () => {
       }
       if (url.pathname.endsWith("/workouts")) {
         if (over.empty) return r.fulfill({ json: { page: 1, page_count: 0, workouts: [] } });
+        if (over.cut && n === 2 && !cut) {
+          cut = true;
+          return r.fulfill({ status: 200, contentType: "application/json", body: '{"page":2,"wor' });
+        }
         if (over.failAfter && n > over.failAfter) return r.fulfill({ status: 404, json: {} });
         if (over.years) {
           const pages = Math.round((over.years * 156) / 10);
@@ -294,6 +306,12 @@ test.describe("a connected account", () => {
     await page.getByRole("button", { name: "Put it in a routine" }).click();
     await page.getByRole("button", { name: "Save this copy to Hevy" }).click();
     await expect(page.getByRole("alert")).toContainText("Hevy's free plan holds four routines");
+  });
+
+  test("asks again when an answer is cut off on the way", async ({ page }) => {
+    await connect(page, { cut: true });
+    await expect.poll(() => page.evaluate(() => Object.values(localStorage).join())).toContain("ana");
+    await expect(page.getByRole("alert")).toHaveCount(0);
   });
 
   test("keeps what it has read when Hevy stops answering, and offers to try again", async ({ page }) => {
