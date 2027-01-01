@@ -4,7 +4,7 @@ import type { NamedSession, NamedSet } from "../../src/core/convert";
 import { model } from "../../src/core/model";
 import { read } from "../../src/core/reading";
 import { DAY } from "../../src/core/score";
-import { hardest, surprise } from "../../src/core/surprise";
+import { hardest, mixed, surprise } from "../../src/core/surprise";
 
 const NOW = Date.UTC(2026, 11, 30, 12);
 const set = (title: string, family: string, kg: number, more: Partial<NamedSet> = {}): NamedSet => ({
@@ -33,6 +33,22 @@ describe("what the bar doesn't tell", () => {
       "Your 60 kg Bent Over Row loads your hips more than your 140 kg Leg Press.",
     );
     expect(surpriseText(surprise(at(ROW, PRESS))!, "kg", true)).toContain("loaded your hips");
+  });
+  it("names a machine squat for what it is", () => {
+    const machine = set("Squat (Machine)", "hack_squat", 290);
+    const hinge = set("Romanian Deadlift (Dumbbell)", "good_morning", 60, { loggedKg: 30 });
+    expect(surpriseText(surprise(at(machine, hinge))!, "kg")).toBe(
+      "Your 30 kg Romanian Deadlift (Dumbbell) loads your lower spine more than your 290 kg Squat (Machine).",
+    );
+  });
+  it("sets a calculated force against a measured one only on the safe side", () => {
+    expect(mixed(surprise(at(ROW, PRESS))!)).toBe(true);
+    // Measured and larger, next to a calculated one that is known to be low: no such pair.
+    const curl = set("Seated Leg Curl (Machine)", "leg_curl", 100);
+    const front = set("Hack Squat (Machine)", "hack_squat", 130);
+    const found = surprise(at(curl, front));
+    expect(curl.weightKg * 1.25).toBeLessThanOrEqual(front.weightKg);
+    expect(found?.site).not.toBe("hip");
   });
   it("is nothing when the heavier lift also loads the bone more", () => {
     expect(surprise(at(set("Deadlift (Barbell)", "deadlift", 240), SQUAT))).toBeUndefined();

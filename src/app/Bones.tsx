@@ -20,7 +20,7 @@ export function Bones({ reading, past, unit, open, quiet, onOpen }: Props) {
     <div className="bones">
       <div className="bones-head" aria-hidden="true">
         <span>Bone</span>
-        <span>Highest force in 28 days</span>
+        <span>{past ? "Highest force that month" : "Highest force in 28 days"}</span>
         <span>Last strong set, 2× walking or more</span>
       </div>
       {SITES.map((site) => {
@@ -30,13 +30,25 @@ export function Bones({ reading, past, unit, open, quiet, onOpen }: Props) {
           <div key={site} className={site === quiet ? "bone is-quiet" : "bone"}>
             <button className="bone-row" aria-expanded={isOpen} onClick={() => onOpen(isOpen ? undefined : site)}>
               <span>{NAMES[site]}</span>
-              <span>{r.best ? inSteps(r.best.steps) : "None"}</span>
               <span>
-                {r.strong
-                  ? `${r.strong.set.title}, ${past ? day(r.strong.start) : ago(r.strong.start, reading.end)}`
-                  : past
-                    ? "None by then"
-                    : "None in this log"}
+                {r.best ? inSteps(r.best.steps) : "None"}
+                {r.best && <small>{r.best.set.title}</small>}
+              </span>
+              <span>
+                {r.strong ? (
+                  <>
+                    {past
+                      ? day(r.strong.start)
+                      : ago(r.strong.start, reading.end).replace(/^./, (c) => c.toUpperCase())}
+                    <small>
+                      {r.strong.set.title}, {times(r.strong.steps)}
+                    </small>
+                  </>
+                ) : past ? (
+                  "None by then"
+                ) : (
+                  "None in this log"
+                )}
               </span>
               <svg viewBox="0 0 12 12" aria-hidden="true">
                 <path d="M2.5 4.5 6 8l3.5-3.5" />
@@ -61,7 +73,7 @@ const HOW: Record<Basis, string> = {
 };
 
 function Lifts({ r, past, unit }: { r: SiteReading; past: boolean; unit: Unit }) {
-  const days = past ? "those 28 days" : "the last 28 days";
+  const days = past ? "that month" : "the last 28 days";
   if (r.lifts.length === 0) return <p className="detail">No set of {days} reached this bone.</p>;
   const top = Math.max(STRONG + 0.5, r.lifts[0]?.steps ?? 0);
   return (

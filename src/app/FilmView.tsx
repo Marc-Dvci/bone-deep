@@ -103,13 +103,7 @@ export function FilmView({ skeleton, reading, chosen, onChoose, label, blank, qu
       <span className="lead" aria-hidden="true">
         R
       </span>
-      {!blank && (
-        <span className="stamp">
-          28 days to
-          <br />
-          {label}
-        </span>
-      )}
+      {!blank && <span className="stamp">{label}</span>}
       {(failed || skeleton === "failed") && (
         <p className="film-failed">This browser can't draw the film. The readings beside it are complete.</p>
       )}
@@ -146,5 +140,5 @@ export function FilmView({ skeleton, reading, chosen, onChoose, label, blank, qu
 
 const describe = (r: Reading): string => {
   const one = (s: Site) => `${NAMES[s].toLowerCase()} ${inSteps(r.sites[s].best?.steps ?? 0)}`;
-  return `X-ray of a skeleton lit by training. Highest force in 28 days: ${SITES.map(one).join(", ")}.`;
+  return `X-ray of a skeleton lit by training. Highest force: ${SITES.map(one).join(", ")}.`;
 };

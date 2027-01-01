@@ -1,8 +1,9 @@
 # How Bone Deep measures a set
 
 Bone Deep answers one question about each set in a Hevy log: how hard did it load the lower spine, the hips and the shins? The answer is given next to walking,
-because walking is the load these bones meet all day. At 1×, a repetition does what a step does. Bone answers to loads beyond its daily ones[^5], so Bone Deep draws its line for a strong
-set at 2×, well clear of a step.
+because walking is the load these bones meet all day. At 1×, a repetition does what a step does. Bone answers to loads beyond its daily ones[^5], and the study gives no number for it. So 2× is a line that Bone Deep draws, well clear of a step, and a set from there on is called strong.
+
+Today's picture covers the last 28 days. The bars of the months cover the months of the calendar, from the first day to the last, on one scale for the three bones.
 
 ## From a set to a force
 
@@ -30,9 +31,9 @@ Each repetition is read at its peak, so a set of five and a set of fifteen at on
 
 When several bones have gone two weeks without a strong set, the hips come first, then the spine, because a broken hip costs the most. Lifting seldom takes the shins to 2×, so they only come up for someone who used to run or jump. The
 lift proposed is the one, among the lifter's own of the last four months, that loads that bone hardest. Its weight is 95% of what the best recent set says for five repetitions, and never above the heaviest weight already
-lifted. Then come the lifts of the past year at 80% of their weight, a lift that needs at most a quarter more weight, a run, and last a jump.
+lifted. Then come the lifts of the past year at 80% of their weight, a lift that needs at most a quarter more weight, a run, a big lift to build up over months, and last a jump. After six weeks without training, every weight starts again at 80%.
 
-When no bone is quiet, the page opens on two lifts of the last 28 days where the lighter one loads a bone more than the heavier one. They have to differ by a quarter in weight and by 15% in force, and a guessed exercise never counts.
+When no bone is quiet, the page opens on two lifts of the last 28 days where the lighter one loads a bone more than the heavier one. They have to differ by a quarter in weight and by 15% in force, and a guessed exercise never counts. At the hip, a force from the lever model may be the larger of the two next to a measured one, and never the smaller, because the lever model comes out low there.
 
 ## The levers
 
@@ -46,8 +47,11 @@ The model is checked against lifts that were studied, in [`tests/unit/model.test
 - A swing with a 16 kg kettlebell puts about 3,200 N on the lower back[^4], and the lever model finds it within 10%.
 - A leg press at full body weight loads the hip 14 to 25% less than walking[^1].
 
+At the hip, the lever model comes out low: a detailed model of 29 elite powerlifters found 15.5 body weights in squats at 90% of their best[^6], and the lever model would need a bar of nearly five times body weight to get that far.
+
 [^1]: Haffer H. et al., 2022, [PubMed](https://pubmed.ncbi.nlm.nih.gov/35402408/).
 [^2]: Kutzner I. et al., 2010, [PubMed](https://pubmed.ncbi.nlm.nih.gov/20537336/).
 [^3]: Cappozzo A. et al., 1985, [PubMed](https://pubmed.ncbi.nlm.nih.gov/4068969/).
 [^4]: McGill S. M., Marshall L. W., 2012, [PubMed](https://pubmed.ncbi.nlm.nih.gov/21997449/).
+[^6]: Pürzel A. et al., 2025, [PubMed](https://pubmed.ncbi.nlm.nih.gov/40705768/).
 [^5]: Turner C. H., 1998, the third of his rules for bone adaptation, [PubMed](https://pubmed.ncbi.nlm.nih.gov/9823445/).

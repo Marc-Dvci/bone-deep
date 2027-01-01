@@ -36,9 +36,9 @@ older ones follow. The page also opens on an example log, without an account.
 1. The server signs you in with Hevy and passes your requests on. It stores nothing: the sign-in lives in an encrypted cookie in your browser.
 2. Your browser reads the workouts, newest first, and keeps them on your device. The next visit only asks Hevy for what changed.
 3. Each set becomes a force on the lower spine, the hips and the shins, next to the force of walking ([`src/core`](src/core)).
-4. The picture lights each bone by the highest force of the last 28 days. Below it, each of the last 24 months has a small film and a bar for each bone, dark when the month held a strong set.
+4. The picture lights each bone by the highest force of the last 28 days. Below it, each of the last 24 months of the calendar has a small film and a bar for each bone, dark when the month held a strong set, with a line across at 2×.
 5. For the first bone without a strong set in two weeks, Bone Deep looks through your own lifts and picks the one that loads it hardest, at a weight your log
-   supports. Then come the lifts of the past year, at 80% of their weight, a lift that is nearly heavy enough, with the weight to work up to, a run for a runner, and a jump for a log where nothing comes near. It places the exercise in the
+   supports. Then come the lifts of the past year, at 80% of their weight, a lift that is nearly heavy enough, with the weight to work up to, a run for a runner, a squat or a deadlift to build up over months, and a jump for a log where nothing comes near. After six weeks away, every weight starts again at 80%. It places the exercise in the
    workout where you used to do it, in the latest one that already works that bone, or in a routine of its own. One press shows the new routine, and a second one saves it to Hevy. It starts from your
    routine of that name or, if you log without routines, from your last workout. What you had stays as it was.
 
@@ -71,9 +71,9 @@ npm start              # http://localhost:8787
 
 | Kind | Tests | What they cover |
 |---|---|---|
-| Unit | 103 | Forces against published studies, the reading, the advice, the routine, the words |
+| Unit | 115 | Forces against published studies, the reading, the advice, the routine, the words |
 | Integration | 19 | Sign-in, the encrypted session, the short list of Hevy calls the server passes on |
-| Browser | 24 | The built page at five sizes and in distant time zones, a ten-year history, the months, the routine, axe-core accessibility rules |
+| Browser | 26 | The built page at five sizes and in distant time zones, a ten-year history, the months, the routine, axe-core accessibility rules |
 
 `npm test` runs the first two in a new random order, with 99% of the lines and 95% of the branches of `src/core` covered. `npm run test:e2e` runs the third.
 

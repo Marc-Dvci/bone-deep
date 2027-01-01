@@ -13,13 +13,17 @@ const YOUR: Record<Site, [string, boolean]> = {
 
 /** A force next to that of a walking step. */
 export const times = (n: number): string => `${n.toFixed(1)}×`;
+/** From this date on, without another strong set, the headline will be about that bone. */
+export const nextText = ({ site, on }: { site: Site; on: number }): string =>
+  `Next to go quiet: your ${lower(site)}, on ${day(on)}, unless ${YOUR[site][1] ? "they get" : "it gets"} another strong set before.`;
 export const inSteps = (n: number): string => `${times(n)} walking`;
 
 export const day = (ms: number, year = false): string =>
   new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "long", ...(year ? { year: "numeric" } : {}) });
 
 export function ago(ms: number, now: number): string {
-  const days = Math.floor((now - ms) / 86_400_000);
+  // By the calendar: last night was yesterday, even this morning.
+  const days = Math.round((new Date(now).setHours(0, 0, 0, 0) - new Date(ms).setHours(0, 0, 0, 0)) / 86_400_000);
   if (days <= 0) return "today";
   if (days === 1) return "yesterday";
   if (days < 14) return `${days} days ago`;
@@ -28,7 +32,7 @@ export function ago(ms: number, now: number): string {
 }
 
 /** The headline, for today or for the end of a past month. */
-export function sentence(h: Headline, end: number, past = false): string {
+export function sentence(h: Headline, end: number, past = false, most = 0): string {
   if (h.kind === "empty") return "No workouts yet. Your skeleton lights up with the first one.";
   if (h.kind === "all") {
     const who = h.shins ? "Your spine, hips and shins" : "Your spine and hips";
@@ -36,12 +40,20 @@ export function sentence(h: Headline, end: number, past = false): string {
   }
   const [who, many] = YOUR[h.site];
   const have = past ? "hadn't" : many ? "haven't" : "hasn't";
-  return h.kind === "never"
-    ? `${who} ${have} had one strong set ${past ? "by then" : "in this log"}.`
-    : `${who} ${have} had a strong set for ${weeks(end - h.start)}.`;
+  if (h.kind === "never")
+    return most > 0
+      ? `${who} ${past ? "had" : many ? "have" : "has"} never got past ${times(most)} the force of walking${past ? " by then" : ""}.`
+      : `${past ? "By then, n" : "N"}othing in this log ${past ? "had" : "has"} loaded your ${lower(h.site)}.`;
+  return `${who} ${have} had a strong set for ${weeks(end - h.start)}.`;
 }
 
-const plain = (title: string): string => title.replace(/ \((.*)\)$/, "");
+/** Lifts that only exist on a machine, so that their name says enough. */
+const MACHINE = /leg press|hack squat|leg (extension|curl)|pulldown|calf (press|extension)|hip (ab|ad)duction/i;
+/** The short name of an exercise. What it is done with stays, unless it is a barbell: a machine squat is no squat, and a trap bar no straight one. */
+export const plain = (title: string): string =>
+  title.replace(/ \(([^)]*)\)$/, (all, what: string) =>
+    what === "Barbell" || (what === "Machine" && MACHINE.test(title)) ? "" : all,
+  );
 const lower = (site: Site): string => NAMES[site].toLowerCase();
 
 /** What the bar doesn't tell: "Your 80 kg Bent Over Row loads your hips more than your 200 kg Leg Press." */

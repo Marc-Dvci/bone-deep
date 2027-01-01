@@ -31,6 +31,11 @@ describe("the load table against the studies", () => {
     expect(force("squat", "hip", 0, 80)).toBeLessThan(model.walking.hip);
     expect(force("lunge", "hip", 0, 80)).toBeGreaterThan(model.walking.hip);
   });
+  it("comes out low at the hip in a heavy squat, next to a detailed model of powerlifters", () => {
+    const bar = (15.5 - force("squat", "hip", 0, 1)) / (force("squat", "hip", 1, 1) - force("squat", "hip", 0, 1));
+    expect(bar).toBeGreaterThan(4.5);
+    expect(bar).toBeLessThan(5);
+  });
   it("names a source for every line", () => {
     for (const [family, sites] of Object.entries(data.loads))
       for (const site of Object.keys(sites) as ("spine" | "hip" | "shin")[])

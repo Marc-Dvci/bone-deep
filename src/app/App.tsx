@@ -1,15 +1,15 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { oneChange, type Lift } from "../core/advice";
 import { model } from "../core/model";
-import { headline, monthEnds, read, WHITE } from "../core/reading";
-import { hardest, surprise } from "../core/surprise";
+import { headline, months, nextQuiet, read, WHITE } from "../core/reading";
+import { hardest, mixed, surprise } from "../core/surprise";
 import type { Site } from "../core/types";
 import { Bones } from "./Bones";
 import { Change } from "./Change";
 import { FilmView, useSkeleton } from "./FilmView";
 import { Strip } from "./Strip";
 import { useLog, type Log } from "./useLog";
-import { day, hardestText, KG_PER_LB, sentence, surpriseText, times, weight } from "./words";
+import { day, hardestText, KG_PER_LB, nextText, sentence, surpriseText, times, weight } from "./words";
 
 /** For a log without a lift that loads the bone enough: jumps for the hips and shins, a light hinge for the spine. */
 const starter = (site: Site, bodyKg: number): Lift => {
@@ -49,13 +49,14 @@ export function App() {
   const bodyKg = log.bodyKg ?? 0;
   const { sessions } = log;
   const readings = useMemo(
-    () => monthEnds(sessions, now).map((end) => read(model, sessions, bodyKg, end)),
+    () => months(sessions, now).map(({ from, end }) => read(model, sessions, bodyKg, end, from)),
     [sessions, bodyKg, now],
   );
+  const today = useMemo(() => read(model, sessions, bodyKg, now), [sessions, bodyKg, now]);
   const chosen = Math.min(past ?? readings.length - 1, readings.length - 1);
-  const reading = readings[chosen];
-  const says = reading && headline(reading, sessions);
   const isToday = chosen === readings.length - 1;
+  const reading = isToday ? today : readings[chosen];
+  const says = reading && headline(reading, sessions);
   const quiet = says && "site" in says ? says.site : undefined;
   const pair = reading && surprise(reading);
   const top = reading && hardest(reading);
@@ -66,6 +67,15 @@ export function App() {
   );
   if (!reading || !says) return null;
   const reads = log.progress !== undefined;
+  const most = quiet ? reading.sites[quiet].most : 0;
+  const next = isToday && says.kind === "all" ? nextQuiet(reading) : undefined;
+  const levers = pair && mixed(pair) && (
+    <>
+      {" "}
+      The first force is <a href="/method.html#levers">calculated from levers</a>, which tend to come out low. The
+      second was measured.
+    </>
+  );
   const blank = log.mine && (log.waiting || !log.bodyKg || says.kind === "empty");
 
   return (
@@ -83,7 +93,11 @@ export function App() {
             reading={reading}
             chosen={site}
             onChoose={setSite}
-            label={day(reading.end, !isToday)}
+            label={
+              isToday
+                ? `28 days to ${day(reading.end)}`
+                : new Date(reading.end).toLocaleDateString("en-GB", { month: "long", year: "numeric" })
+            }
             blank={blank}
             quiet={quiet}
           />
@@ -113,7 +127,7 @@ export function App() {
                     ? pair
                       ? surpriseText(pair, log.unit, !isToday)
                       : top && hardestText(top, log.unit, !isToday)
-                    : sentence(says, reading.end, !isToday)}
+                    : sentence(says, reading.end, !isToday, most)}
               </h1>
               {says.kind === "all" && !reads && (pair || top) && (
                 <p>
@@ -123,9 +137,17 @@ export function App() {
                   {!says.shins &&
                     shins > 0 &&
                     ` Your shins got ${times(shins)} at most. Lifting seldom takes them to 2×, while a run or a jump does.`}
+                  {levers}
                 </p>
               )}
+              {next && !reads && (pair || top) && <p className="also">{nextText(next)}</p>}
               {notice && !log.mine && <p role="alert">{notice}</p>}
+              {log.slow && (
+                <p role="status">
+                  Hevy lets a site read only so much at a time. The rest of your history follows by itself, within about
+                  five minutes.
+                </p>
+              )}
               {blank && !reads && (
                 <>
                   <p>Log a workout in Hevy and come back, or see what a year of training looks like.</p>
@@ -152,7 +174,10 @@ export function App() {
                 />
               )}
               {says.kind !== "all" && !blank && !reads && pair && (
-                <p className="also">{surpriseText(pair, log.unit, !isToday)}</p>
+                <p className="also">
+                  {surpriseText(pair, log.unit, !isToday)}
+                  {levers}
+                </p>
               )}
               {!blank && (
                 <>
@@ -160,9 +185,10 @@ export function App() {
                   <Strip skeleton={skeleton} readings={readings} chosen={chosen} onChoose={setPast} reads={reads} />
                   <p className="about">
                     1× is the force of one walking step on this bone, at {weight(bodyKg, log.unit)} of body weight. Bone
-                    answers to loads beyond what it meets every day, so a set counts as strong from 2×. The film scores
-                    the three places where studies have measured the force of lifts, so a bench press or a curl leaves
-                    it dark. It shows the estimated force of your sets, and only a scan shows bone density.
+                    answers to loads beyond what it meets every day. I found no study that says how far beyond, so 2× is
+                    my own line for a strong set. The film scores the three places where studies have measured the force
+                    of lifts, so a bench press or a curl leaves it dark. It shows the estimated force of your sets, and
+                    only a scan shows bone density.
                   </p>
                 </>
               )}

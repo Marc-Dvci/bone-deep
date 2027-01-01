@@ -61,7 +61,7 @@ test.describe("the example log", () => {
     await page.getByRole("button", { name: "Nov 2025" }).click();
     await page.waitForTimeout(900);
     expect(today).toBeGreaterThan(1.5 * (await lit(page)));
-    await page.getByRole("button", { name: "Dec 2026" }).click();
+    await page.getByRole("button", { name: "Now" }).click();
     await expect(film(page)).toHaveAttribute("aria-label", /lower spine 3\.9× walking, hips 1\.6× walking/);
     const bars = page.getByRole("button", { name: "Nov 2026" }).locator(".month-bar");
     await expect(bars).toHaveText(["5.2×", "2.1×", "1.6×"]);
@@ -92,7 +92,9 @@ test.describe("the example log", () => {
     const months = page.getByRole("group", { name: "Months" }).getByRole("button");
     await months.nth(1).click();
     await expect(months.nth(1)).toHaveAttribute("aria-pressed", "true");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your hips hadn't had one strong set by then.");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      /^Your hips had never got past \d\.\d× the force of walking by then\.$/,
+    );
     await expect(page.locator(".bone-row").first()).toContainText("None by then");
     await expect(page.locator(".change")).toHaveCount(0);
   });
@@ -100,10 +102,10 @@ test.describe("the example log", () => {
   for (const timezoneId of ["Pacific/Honolulu", "Asia/Tokyo"])
     test.describe(`in ${timezoneId}`, () => {
       test.use({ timezoneId });
-      test("a month ends on its last day", async ({ page }) => {
+      test("a month is the one of the calendar", async ({ page }) => {
         await page.goto("/");
         await page.getByRole("button", { name: "Dec 2025" }).click();
-        await expect(page.locator(".stamp")).toContainText("31 December 2025");
+        await expect(page.locator(".stamp")).toHaveText("December 2025");
       });
     });
 
@@ -157,6 +159,7 @@ test.describe("a connected account", () => {
     over: Partial<{
       failAfter: number;
       cut: boolean;
+      limited: number;
       refusal: string;
       empty: boolean;
       noRoutine: boolean;
@@ -175,6 +178,7 @@ test.describe("a connected account", () => {
     );
     await page.route("**/auth/logout", (r) => ((connected = false), r.fulfill({ json: { connected } })));
     let cut = false;
+    let refused = 0;
     await page.route("**/api/hevy/**", async (r) => {
       const url = new URL(r.request().url());
       const n = Number(url.searchParams.get("page"));
@@ -184,6 +188,10 @@ test.describe("a connected account", () => {
       }
       if (url.pathname.endsWith("/workouts")) {
         if (over.empty) return r.fulfill({ json: { page: 1, page_count: 0, workouts: [] } });
+        if (n === 2 && refused < (over.limited ?? 0)) {
+          refused++;
+          return r.fulfill({ status: 429, json: {} });
+        }
         if (over.cut && n === 2 && !cut) {
           cut = true;
           return r.fulfill({ status: 200, contentType: "application/json", body: '{"page":2,"wor' });
@@ -313,6 +321,46 @@ test.describe("a connected account", () => {
       "Your spine and hips have both had a strong set in the last two weeks.",
     );
     await expect(page.locator(".change")).toHaveCount(0);
+    await expect(page.locator(".right")).toContainText(
+      "calculated from levers, which tend to come out low. The second was measured.",
+    );
+    await expect(page.locator(".right")).toContainText(/Next to go quiet: your hips, on \d+ \w+, unless they get/);
+  });
+
+  test("names the lift of each figure, and keeps a deadlift of the 2nd of December in December", async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2027-01-01T12:00:00Z"));
+    const at = (date: string, name: string, id: string, kg: number) => ({
+      ...workout(1, "Pull", id, name, kg),
+      id: date,
+      start_time: `${date}T17:00:00Z`,
+    });
+    await connect(page, {
+      only: [
+        at("2026-12-31", "T Bar Row", "08A2974E", 40),
+        at("2026-12-30", "Bench Press (Barbell)", "79D0BB3A", 60),
+        at("2026-12-02", "Deadlift (Barbell)", "C6272009", 160),
+        at("2026-11-10", "Bench Press (Barbell)", "79D0BB3A", 60),
+      ],
+    });
+    await page.getByLabel("Body weight in kilograms").fill("80");
+    await page.getByRole("button", { name: "Show my X-ray" }).click();
+    const spine = page.locator(".bone-row", { hasText: "Lower spine" });
+    await expect(spine.locator("> span").nth(1)).toContainText("T Bar Row");
+    await expect(spine.locator("> span").nth(2)).toContainText(/^Yesterday\s*T Bar Row, \d\.\d×/);
+    const bar = (name: RegExp) => page.getByRole("button", { name }).locator(".month-bar").first();
+    await expect(bar(/^Dec/)).toHaveText("8.9×");
+    await expect(bar(/^Nov/)).toHaveText("–");
+    await page.getByRole("button", { name: "Dec 2026", exact: true }).click();
+    await expect(spine.locator("> span").nth(1)).toContainText("Deadlift (Barbell)");
+  });
+
+  test("waits for Hevy's limit on requests, and says so", async ({ page }) => {
+    await connect(page, { limited: 2 });
+    await page.getByLabel("Body weight in kilograms").fill("80");
+    await page.getByRole("button", { name: "Show my X-ray" }).click();
+    await expect(page.getByRole("status")).toContainText("The rest of your history follows by itself");
+    await expect(page.getByRole("status")).toHaveCount(0, { timeout: 10_000 });
+    await expect(page.getByRole("alert")).toHaveCount(0);
   });
 
   test("reads ten years of training, shows the latest at once, and keeps it for the next visit", async ({ page }) => {
@@ -321,15 +369,17 @@ test.describe("a connected account", () => {
     await page.addInitScript(() => localStorage.setItem("bone-deep.body", "80"));
     await connect(page, { years: 10 });
     await expect(page.locator(".mark")).toHaveCount(3);
-    // The example says "strong set" too, so it is the kept log that tells when the reading is over.
+    // The kept log tells when the reading is over.
     await expect
       .poll(() => page.evaluate(() => localStorage.getItem("bone-deep.who")), { timeout: 45_000 })
       .toBe("ana");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("strong set");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Nothing in this log has loaded your hips.");
     let asked = 0;
     page.on("request", (r) => (asked += /\/hevy\/workouts\?/.test(r.url()) ? 1 : 0));
     await page.reload();
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("strong set", { timeout: 2000 });
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Nothing in this log has loaded your hips.", {
+      timeout: 2000,
+    });
     expect(asked).toBe(0);
   });
 

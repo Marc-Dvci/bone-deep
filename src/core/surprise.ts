@@ -1,3 +1,4 @@
+import { sourceOf } from "./model";
 import { isStrong } from "./score";
 import type { Hit, Reading } from "./reading";
 import { SITES, type Site } from "./types";
@@ -15,6 +16,18 @@ const WEAKER = 1.15;
 /** And the lighter one has to do more than a walk does. */
 const LEAST = 1.2;
 
+/**
+ * Whether two forces can be set side by side. At the hip, the lever model finds less than detailed models of a squat do. So it may be the larger of the
+ * two next to a measured force, and never the smaller.
+ */
+function comparable(light: Hit, heavy: Hit, site: Site): boolean {
+  const [a, b] = [light, heavy].map((h) => sourceOf(h.set.family, site)?.basis === "lever");
+  return site !== "hip" || a === b || !!a;
+}
+/** The lighter lift was worked out from levers, and the heavier one measured. */
+export const mixed = ({ site, light, heavy }: Surprise): boolean =>
+  sourceOf(light.set.family, site)?.basis === "lever" && sourceOf(heavy.set.family, site)?.basis === "studied";
+
 /** The pair that a weight on the bar would never let you guess: far apart on the scale, and the other way round for the bone. */
 export function surprise({ sites }: Reading): Surprise | undefined {
   let found: Surprise | undefined;
@@ -27,6 +40,7 @@ export function surprise({ sites }: Reading): Surprise | undefined {
       for (const heavy of lifts) {
         const [weight, force] = [heavy.set.weightKg / light.set.weightKg, light.steps / heavy.steps];
         // Two dumbbells are written as one, so the logged numbers have to tell the same story.
+        if (!comparable(light, heavy, site)) continue;
         if (light.steps < LEAST || weight < HEAVIER || force < WEAKER || heavy.set.loggedKg <= light.set.loggedKg)
           continue;
         const score = Math.log(weight) * Math.log(force);

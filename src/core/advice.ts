@@ -7,6 +7,8 @@ import type { ScoreModel, Site } from "./types";
 const RECENT_DAYS = 120;
 /** Days in which a lift is still one of theirs, at a lighter weight. */
 const YEAR_DAYS = 365;
+/** After this long without any training, every weight starts again lighter. */
+const BREAK_DAYS = 42;
 /** Share of the old weight to start again with. */
 export const AGAIN = 0.8;
 /** Longest run to propose, in seconds: for a runner, and for someone who starts again. */
@@ -41,8 +43,11 @@ export interface Advice {
   session?: string;
   /** Force of the new sets on the bone, in walking steps. */
   steps: number;
-  /** recent: a lift they do. old: one they haven't done for months, last done at `last`. more: one they do, a little heavier. new: nothing of theirs is enough. */
-  from: "recent" | "old" | "more" | "new";
+  /**
+   * recent: a lift they do. old: one they haven't done for weeks or months, last done at `last`. more: one they do, a little heavier. build: one they do, and a
+   * weight for months from now. new: nothing of theirs is enough.
+   */
+  from: "recent" | "old" | "more" | "build" | "new";
   last?: number;
   /** The weight to work up to, as the lifter logs it. `steps` is the force at that weight. */
   goal?: number;
@@ -117,8 +122,18 @@ function knownLifts(sessions: NamedSession[], from: number, to: number, old = fa
   });
 }
 
-/** A lift is within reach when it takes this much more weight than the log supports today. */
+/** A lift is within reach when it takes this much more weight than the log supports today, and worth building up to until this much. */
 const REACH = 1.25;
+const BUILD = 2.5;
+/** The lifts that people add weight to for months, and the most that is asked of them in the end, in body weights. */
+const BUILT: Record<string, number> = {
+  squat: 1.5,
+  front_squat: 1.5,
+  deadlift: 1.5,
+  good_morning: 1.25,
+  hip_thrust: 2,
+  leg_press: 2.5,
+};
 /** The weight that would make a lift strong for a bone, as the lifter logs it. */
 function weightFor(model: ScoreModel, lift: Known, site: Site, bodyWeightKg: number): number | undefined {
   const line = model.loads[lift.family]?.[site];
@@ -132,7 +147,7 @@ function weightFor(model: ScoreModel, lift: Known, site: Site, bodyWeightKg: num
 /**
  * The one change for a quiet bone: three sets of the lift that loads it hardest, among those the log already holds, at a weight the
  * log supports. It goes in the workout where the lifter used to do that lift, or else in the latest one that already loads the bone.
- * Then come the lifts of the past year, lighter than they were, a lift that is nearly heavy enough, and a run. `starter` serves a log without one.
+ * Then come the lifts of the past year, lighter than they were, a lift that is nearly heavy enough, a run, and a lift to build up over months. `starter` serves a log without one.
  */
 export function oneChange(
   model: ScoreModel,
@@ -150,21 +165,27 @@ export function oneChange(
   const hardest = (lifts: Known[]) =>
     lifts.filter((lift) => isStrong(force(lift))).sort((a, b) => force(b) - force(a))[0];
   const isRun = (l: Known) => l.seconds !== undefined || l.meters !== undefined;
-  const recently = knownLifts(past, now - RECENT_DAYS * DAY, now);
-  const year = knownLifts(past, now - YEAR_DAYS * DAY, now - RECENT_DAYS * DAY, true);
+  const away = recent.every((s) => s.start < now - BREAK_DAYS * DAY);
+  const recently = away ? [] : knownLifts(past, now - RECENT_DAYS * DAY, now);
+  const year = knownLifts(past, now - YEAR_DAYS * DAY, away ? now : now - RECENT_DAYS * DAY, true);
   // In the gym, a lift comes before a run.
-  const [near] = recently
+  const goals = (away ? year : recently)
     .flatMap((lift) => {
       const goal = weightFor(model, lift, site, bodyWeightKg);
-      return goal && goal > lift.loggedKg && goal <= REACH * lift.loggedKg ? [{ ...lift, goal }] : [];
+      return goal && goal > lift.loggedKg ? [{ ...lift, goal }] : [];
     })
     .sort((a, b) => a.goal / a.loggedKg - b.goal / b.loggedKg);
+  const near = goals.find((l) => l.goal <= REACH * l.loggedKg);
+  const later = goals.find(
+    (l) => l.goal <= BUILD * l.loggedKg && (l.goal * l.weightKg) / l.loggedKg <= (BUILT[l.family] ?? 0) * bodyWeightKg,
+  );
   const choices: [Advice["from"], (Known & { goal?: number }) | undefined][] = [
     ["recent", hardest(recently.filter((l) => !isRun(l)))],
     ["old", hardest(year.filter((l) => !isRun(l)))],
     ["more", near],
     ["recent", hardest(recently.filter(isRun))],
     ["old", hardest(year.filter(isRun))],
+    ["build", later],
   ];
   const [from, known] = choices.find(([, l]) => l) ?? ["new", undefined];
   const lift: Lift | undefined = known ?? starter;

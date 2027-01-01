@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { levels, type Reading } from "../core/reading";
+import { contrast, type Reading } from "../core/reading";
 import { isStrong, STRONG } from "../core/score";
-import { SITES, type Site } from "../core/types";
+import { SITES } from "../core/types";
 import { Film, WHOLE, type Skeleton } from "../film/film";
 import { NAMES, times } from "./words";
 
@@ -17,7 +17,7 @@ interface Props {
   reads: boolean;
 }
 
-/** One small film for each month of training, and under it the highest force on each bone, as a bar on that bone's own scale. */
+/** One small film for each month of training, and under it the highest force on each bone, as bars on one scale with a line at a strong set. */
 export function Strip({ skeleton, readings, chosen, onChoose, reads }: Props) {
   const list = useRef<HTMLDivElement>(null);
   const film = useRef<Film>(undefined);
@@ -36,7 +36,7 @@ export function Strip({ skeleton, readings, chosen, onChoose, reads }: Props) {
     list.current.querySelectorAll("canvas").forEach((c, i) => {
       const r = readings[i];
       if (!r || !film.current) return;
-      film.current.draw(levels(r), WHOLE, W * scale, H * scale);
+      film.current.draw(contrast(r), WHOLE, W * scale, H * scale);
       c.width = W * scale;
       c.height = H * scale;
       c.getContext("2d")?.drawImage(film.current.canvas, 0, 0);
@@ -48,15 +48,14 @@ export function Strip({ skeleton, readings, chosen, onChoose, reads }: Props) {
     if (at && list.current) list.current.scrollLeft = at.offsetLeft - list.current.clientWidth + at.clientWidth + 8;
   }, [chosen, readings.length]);
 
-  const top = (site: Site) => Math.max(STRONG, ...readings.map((r) => r.sites[site].best?.steps ?? 0));
-  const tops = { spine: top("spine"), hip: top("hip"), shin: top("shin") };
+  const top = Math.max(2 * STRONG, ...readings.flatMap((r) => SITES.map((s) => r.sites[s].best?.steps ?? 0)));
   return (
-    <div className="months">
+    <div className="months" style={{ ["--strong" as string]: STRONG / top }}>
       <div className="months-names" aria-hidden="true">
         {SITES.map((s) => (
           <span key={s}>{NAMES[s]}</span>
         ))}
-        <small>dark from 2×</small>
+        <small>Line: 2×, a strong set</small>
       </div>
       <div
         className={goesOn ? "strip goes-on" : "strip"}
@@ -67,24 +66,27 @@ export function Strip({ skeleton, readings, chosen, onChoose, reads }: Props) {
       >
         {readings.map((r, i) => {
           const d = new Date(r.end);
-          const month = d.toLocaleDateString("en-GB", { month: "short" });
-          const showsYear = d.getMonth() === 0 || i === 0;
+          const isNow = i === readings.length - 1;
+          const month = isNow ? "Now" : d.toLocaleDateString("en-GB", { month: "short" });
+          const showsYear = !isNow && (d.getMonth() === 0 || i === 0);
           return (
             <button key={r.end} aria-pressed={i === chosen} onClick={() => onChoose(i)}>
               <canvas width={W} height={H} style={{ width: W, height: H }} />
               <span>
                 {month}
-                <span className={showsYear ? undefined : "unseen"}>
-                  {" "}
-                  {showsYear ? `’${String(d.getFullYear()).slice(2)}` : d.getFullYear()}
-                </span>
+                {!isNow && (
+                  <span className={showsYear ? undefined : "unseen"}>
+                    {" "}
+                    {showsYear ? `’${String(d.getFullYear()).slice(2)}` : d.getFullYear()}
+                  </span>
+                )}
               </span>
               {SITES.map((s) => {
                 const n = r.sites[s].best?.steps ?? 0;
                 return (
                   <span key={s} className={`month-bar${isStrong(n) ? " strong" : ""}`} aria-hidden="true">
                     {n > 0 ? times(n) : "–"}
-                    <i style={{ height: `calc(var(--bar) * ${n / tops[s]})` }} />
+                    <i style={{ height: `calc(var(--bar) * ${n / top})` }} />
                   </span>
                 );
               })}

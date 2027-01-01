@@ -75,9 +75,27 @@ describe("the one change", () => {
   });
   it("doesn't propose a lift that would stay under two steps, and uses the starter instead", () => {
     const starter: Lift = { template: "jump", title: "Box Jump", family: "squat", reps: 10, loggedKg: 0, weightKg: 0 };
-    const log = [day(3, "Machines", set("leg_extension", 40, 12), set("squat", 20))];
+    const log = [day(3, "Machines", set("leg_extension", 40, 12), set("squat", 12))];
     expect(change(log)).toBeUndefined();
     expect(change(log, starter)).toMatchObject({ lift: starter, workout: "Machines", steps: 1, from: "new" });
+  });
+  it("tells a beginner to build up their squat, and not to jump", () => {
+    const starter: Lift = { template: "jump", title: "Box Jump", family: "squat", reps: 10, loggedKg: 0, weightKg: 0 };
+    const a = change([day(3, "Legs", set("squat", 20, 8)), day(1, "Push", set("bench", 40))], starter);
+    expect(a).toMatchObject({ from: "build", workout: "Legs", goal: 40, lift: { family: "squat", loggedKg: 20 } });
+    expect(a!.steps).toBeGreaterThan(1.95);
+  });
+  it("starts lighter after seven weeks without training, and not when only that lift was left out", () => {
+    const old = day(49, "Legs", set("squat", 120));
+    expect(change([old, day(52, "Push", set("bench", 60))])).toMatchObject({
+      from: "old",
+      last: old.start,
+      lift: { family: "squat", loggedKg: 90 },
+    });
+    expect(change([day(2, "Push", set("bench", 60)), old])).toMatchObject({
+      from: "recent",
+      lift: { loggedKg: 112.5 },
+    });
   });
   it("brings back a lift of the past year at 80% of its weight, and says when it was", () => {
     const log = [

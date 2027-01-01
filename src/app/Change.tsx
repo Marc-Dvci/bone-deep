@@ -2,7 +2,7 @@ import { useState } from "react";
 import { AGAIN, SETS, type Advice } from "../core/advice";
 import { fromWorkout, matching, toBody, withLift, type HevyRoutine } from "../core/routine";
 import { addRoutine, HevyError, latest, routines as loadRoutines } from "../hevy/client";
-import { day, NAMES, runText, times, weight, type Unit } from "./words";
+import { day, NAMES, plain, runText, times, weight, type Unit } from "./words";
 
 interface Props {
   advice: Advice;
@@ -32,7 +32,8 @@ export function Change({ advice, now, unit, connected }: Props) {
   const { lift, site } = advice;
   const at = lift.loggedKg > 0 ? ` at ${weight(lift.loggedKg, unit)}` : "";
   const each = lift.weightKg > lift.loggedKg * 1.5 ? " in each hand" : "";
-  const name = lift.title.replace(/ \((.*)\)$/, "") + (lift.family === "jump" ? "s" : "");
+  const short = each ? lift.title.replace(/ \(Dumbbell\)$/, "") : plain(lift.title);
+  const name = short + (lift.family === "jump" ? "s" : "");
   const run = lift.seconds || lift.meters;
   const sets = run ? runText(lift, unit) : `${SETS} × ${lift.reps}${at}`;
 
@@ -84,9 +85,11 @@ export function Change({ advice, now, unit, connected }: Props) {
   return (
     <section className="change" aria-labelledby="change-title">
       <h2 id="change-title">
-        {advice.goal
-          ? `Work up to ${weight(advice.goal, unit)}${each} on ${name}, for sets of ${lift.reps}`
-          : `Add ${run ? `${runText(lift, unit)} of ${name}` : `${SETS} sets of ${lift.reps} ${name}${at}${each}`} ${advice.workout ? `to your “${advice.workout}” workout` : "on a day of its own"}`}
+        {advice.goal && advice.from === "build"
+          ? `Keep adding weight to your ${name}, for sets of ${lift.reps}`
+          : advice.goal
+            ? `Work up to ${weight(advice.goal, unit)}${each} on ${name}, for sets of ${lift.reps}`
+            : `Add ${run ? `${runText(lift, unit)} of ${name}` : `${SETS} sets of ${lift.reps} ${name}${at}${each}`} ${advice.workout ? `to your “${advice.workout}” workout` : "on a day of its own"}`}
       </h2>
       <p>
         {reason(advice, unit)}{" "}
@@ -173,6 +176,8 @@ function reason({ from, last, lift, site }: Advice, unit: Unit): string {
     const less = lift.loggedKg > 0 ? `, so this starts again at ${AGAIN * 100}% of what you lifted` : "";
     return `You last did it on ${day(last)}${less}.`;
   }
+  if (from === "build")
+    return `Your log supports ${weight(lift.loggedKg, unit)} today, so the routine starts there, and the rest is a plan for months.`;
   if (from === "more") return `Your log supports ${weight(lift.loggedKg, unit)} today, so the routine starts there.`;
   if (from === "new")
     return `No lift in your log loads your ${bone} enough${lift.family === "jump" ? ", and a jump does it without any weight" : ""}.`;

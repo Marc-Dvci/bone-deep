@@ -1,6 +1,6 @@
 {
   "name": "bone-deep",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "description": "Bone Deep shows your Hevy log on your skeleton: which bones your training reaches, which it forgets, and the one change that would reach them.",
