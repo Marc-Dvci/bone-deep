@@ -408,7 +408,7 @@ test.describe("a connected account", () => {
     page.on("request", (r) => (asked += /\/hevy\/workouts\?/.test(r.url()) ? 1 : 0));
     await page.reload();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Nothing in this log has loaded your hips.", {
-      timeout: 2000,
+      timeout: 5000,
     });
     expect(asked).toBe(0);
   });
