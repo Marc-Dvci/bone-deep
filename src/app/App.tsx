@@ -44,6 +44,7 @@ export function App() {
   const skeleton = useSkeleton();
   const [site, setSite] = useState<Site>();
   const [past, setPast] = useState<number>();
+  const [weighs, setWeighs] = useState(false);
   const [now] = useState(() => Date.now());
 
   const bodyKg = log.bodyKg ?? 0;
@@ -84,7 +85,7 @@ export function App() {
         <a className="name" href="/">
           Bone Deep
         </a>
-        <Account log={log} onLeave={() => void leave()} />
+        <Account log={log} onLeave={() => void leave()} onWeigh={() => setWeighs(true)} />
       </header>
       <main>
         <div className="left">
@@ -111,8 +112,15 @@ export function App() {
         <div className="right">
           {log.waiting ? (
             <p className="quiet">Opening your log…</p>
-          ) : log.mine && !log.bodyKg ? (
-            <BodyWeight log={log} onSet={setBody} />
+          ) : log.mine && (weighs || !log.bodyKg) ? (
+            <BodyWeight
+              log={log}
+              onSet={(kg) => {
+                setBody(kg);
+                setWeighs(false);
+              }}
+              onCancel={log.bodyKg ? () => setWeighs(false) : undefined}
+            />
           ) : (
             <>
               {!log.mine && (
@@ -208,13 +216,20 @@ export function App() {
   );
 }
 
-function Account({ log, onLeave }: { log: Log; onLeave: () => void }) {
+function Account({ log, onLeave, onWeigh }: { log: Log; onLeave: () => void; onWeigh: () => void }) {
   if (log.mine)
     return (
       <div className="account">
         <span>
           {log.username}
-          {log.bodyKg ? `, ${weight(log.bodyKg, log.unit)}` : ""}
+          {log.bodyKg && (
+            <>
+              ,{" "}
+              <button className="link" onClick={onWeigh} aria-label="Change your body weight">
+                {weight(log.bodyKg, log.unit)}
+              </button>
+            </>
+          )}
         </span>
         <button className="soft" onClick={onLeave}>
           Disconnect
@@ -233,9 +248,9 @@ function Account({ log, onLeave }: { log: Log; onLeave: () => void }) {
   );
 }
 
-function BodyWeight({ log, onSet }: { log: Log; onSet: (kg: number) => void }) {
-  const [text, setText] = useState("");
+function BodyWeight({ log, onSet, onCancel }: { log: Log; onSet: (kg: number) => void; onCancel?: () => void }) {
   const factor = log.unit === "kg" ? 1 : KG_PER_LB;
+  const [text, setText] = useState(() => (log.bodyKg ? String(Math.round((log.bodyKg / factor) * 10) / 10) : ""));
   const kg = Number(text.replace(",", ".")) * factor;
   const good = kg >= 30 && kg <= 250;
   const submit = (e: FormEvent) => {
@@ -249,6 +264,7 @@ function BodyWeight({ log, onSet }: { log: Log; onSet: (kg: number) => void }) {
       <label>
         <input
           inputMode="decimal"
+          autoFocus
           value={text}
           onChange={(e) => setText(e.target.value)}
           aria-label={`Body weight in ${log.unit === "kg" ? "kilograms" : "pounds"}`}
@@ -258,6 +274,11 @@ function BodyWeight({ log, onSet }: { log: Log; onSet: (kg: number) => void }) {
       <button className="main" disabled={!good}>
         Show my X-ray
       </button>
+      {onCancel && (
+        <button type="button" className="soft" onClick={onCancel}>
+          Cancel
+        </button>
+      )}
       {log.progress !== undefined && <p className="quiet">Reading your history, {Math.round(log.progress * 100)}%</p>}
     </form>
   );

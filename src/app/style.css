@@ -350,6 +350,8 @@ main {
   display: grid;
   justify-items: start;
   gap: var(--space-3);
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
 }
 .preview {
   display: flex;
@@ -360,6 +362,18 @@ main {
 .preview label,
 .preview ol {
   flex: 0 0 100%;
+}
+.preview label {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  white-space: nowrap;
+}
+/* A workout can have a long name, and a list is as wide as its longest line. */
+.preview select {
+  flex: 0 1 auto;
+  min-width: 0;
+  text-overflow: ellipsis;
 }
 .preview select,
 .body input {

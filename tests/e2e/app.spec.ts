@@ -248,6 +248,18 @@ test.describe("a connected account", () => {
       "Your hips haven't had a strong set for four weeks.",
     );
     await expect(page.getByText("ana, 80 kg")).toBeVisible();
+    await page.getByRole("button", { name: "Change your body weight" }).click();
+    await expect(page.getByLabel("Body weight in kilograms")).toHaveValue("80");
+    await expect(page.getByLabel("Body weight in kilograms")).toBeFocused();
+    await page.getByRole("button", { name: "Cancel" }).click();
+    await expect(page.locator(".bone")).toHaveCount(3);
+    await page.getByRole("button", { name: "Change your body weight" }).click();
+    await page.getByLabel("Body weight in kilograms").fill("95");
+    await page.getByRole("button", { name: "Show my X-ray" }).click();
+    await expect(page.getByText("ana, 95 kg")).toBeVisible();
+    await page.getByRole("button", { name: "Change your body weight" }).click();
+    await page.getByLabel("Body weight in kilograms").fill("80");
+    await page.getByLabel("Body weight in kilograms").press("Enter");
     await page.reload();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       "Your hips haven't had a strong set for four weeks.",
@@ -266,7 +278,11 @@ test.describe("a connected account", () => {
     expect(saved).toHaveLength(0);
     await page.getByRole("button", { name: "Save this copy to Hevy" }).click();
     await expect(page.getByRole("status")).toHaveText(
-      "Saved to your Hevy routines as Lower · Bone Deep. Everything you had is unchanged.",
+      "Saved to your Hevy routines as Lower · Bone Deep. Everything you had is unchanged. See it in Hevy",
+    );
+    await expect(page.getByRole("link", { name: "See it in Hevy" })).toHaveAttribute(
+      "href",
+      "https://hevy.com/routines",
     );
     expect(saved).toMatchObject([
       {
@@ -276,6 +292,20 @@ test.describe("a connected account", () => {
         },
       },
     ]);
+  });
+
+  test("keeps a workout with a long name inside a phone", async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    const title = "Lower body and a bit of everything else on a Wednesday evening";
+    await connect(page, {
+      noRoutine: true,
+      only: [30, 33, 36].map((ago) => workout(ago, title, "D04AC939", "Squat (Barbell)", 120)),
+    });
+    await page.getByLabel("Body weight in kilograms").fill("80");
+    await page.getByRole("button", { name: "Show my X-ray" }).click();
+    await page.getByRole("button", { name: "Put it in a new routine" }).click();
+    await expect(page.locator(".preview li").first()).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
   });
 
   test("starts from the last workout when the account has no routine", async ({ page }) => {

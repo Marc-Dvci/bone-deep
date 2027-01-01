@@ -73,7 +73,7 @@ npm start              # http://localhost:8787
 |---|---|---|
 | Unit | 115 | Forces against published studies, the reading, the advice, the routine, the words |
 | Integration | 19 | Sign-in, the encrypted session, the short list of Hevy calls the server passes on |
-| Browser | 26 | The built page at five sizes and in distant time zones, a ten-year history, the months, the routine, axe-core accessibility rules |
+| Browser | 27 | The built page at five sizes and in distant time zones, a ten-year history, the months, the routine, axe-core accessibility rules |
 
 `npm test` runs the first two in a new random order, with 99% of the lines and 95% of the branches of `src/core` covered. `npm run test:e2e` runs the third.
 

@@ -154,7 +154,10 @@ export function Change({ advice, now, unit, connected }: Props) {
       )}
       {step.at === "saved" && (
         <p role="status">
-          Saved to your Hevy routines as <b>{step.title}</b>. Everything you had is unchanged.
+          Saved to your Hevy routines as <b>{step.title}</b>. Everything you had is unchanged.{" "}
+          <a href="https://hevy.com/routines" target="_blank" rel="noreferrer">
+            See it in Hevy
+          </a>
         </p>
       )}
       {step.at === "failed" && (
