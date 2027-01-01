@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { SETS, type Advice } from "../core/advice";
+import { AGAIN, SETS, type Advice } from "../core/advice";
 import { fromWorkout, matching, toBody, withLift, type HevyRoutine } from "../core/routine";
 import { addRoutine, HevyError, latest, routines as loadRoutines } from "../hevy/client";
-import { day, NAMES, times, weight, type Unit } from "./words";
+import { day, NAMES, runText, times, weight, type Unit } from "./words";
 
 interface Props {
   advice: Advice;
@@ -29,6 +29,9 @@ export function Change({ advice, now, unit, connected }: Props) {
   const { lift, site } = advice;
   const at = lift.loggedKg > 0 ? ` at ${weight(lift.loggedKg, unit)}` : "";
   const each = lift.weightKg > lift.loggedKg * 1.5 ? " in each hand" : "";
+  const name = lift.title.replace(/ \((.*)\)$/, "");
+  const run = lift.seconds || lift.meters;
+  const sets = run ? runText(lift, unit) : `${SETS} × ${lift.reps}${at}`;
 
   const start = async () => {
     setStep({ at: "loading" });
@@ -74,13 +77,13 @@ export function Change({ advice, now, unit, connected }: Props) {
   return (
     <section className="change" aria-labelledby="change-title">
       <h2 id="change-title">
-        Add {SETS} sets of {lift.reps} {lift.title.replace(/ \((.*)\)$/, "")}
-        {at}
-        {each} to {advice.workout || "your next workout"}
+        {run ? `Add ${runText(lift, unit)} of ${name}` : `Add ${SETS} sets of ${lift.reps} ${name}${at}${each}`} to your{" "}
+        {advice.workout ? `“${advice.workout}” workout` : "next workout"}
       </h2>
       <p>
-        Each repetition would load your {NAMES[site].toLowerCase()} with <b>{times(advice.steps)}</b> the force of
-        walking. A set counts as strong from 2×, and your highest in the last 28 days is {times(now)}.
+        {reason(advice)} {run ? "Each step" : "Each repetition"} would load your {NAMES[site].toLowerCase()} with{" "}
+        <b>{times(advice.steps)}</b> the force of walking. A set counts as strong from 2×, and{" "}
+        {now > 0 ? `your highest in the last 28 days is ${times(now)}.` : "nothing in your last 28 days reached them."}
       </p>
       {step.at === "idle" &&
         (connected ? (
@@ -88,7 +91,7 @@ export function Change({ advice, now, unit, connected }: Props) {
             Put it in a routine
           </button>
         ) : (
-          <a className="soft" href="/auth/login">
+          <a className="main" href="/auth/login">
             Connect Hevy to see yours
           </a>
         ))}
@@ -113,8 +116,7 @@ export function Change({ advice, now, unit, connected }: Props) {
             {copy.exercises.map((e, i) =>
               i === 0 ? (
                 <li key={i} className={known ? "new known" : "new"}>
-                  {lift.title}, {SETS} × {lift.reps}
-                  {at}
+                  {lift.title}, {sets}
                 </li>
               ) : (
                 <li key={i}>
@@ -146,4 +148,16 @@ export function Change({ advice, now, unit, connected }: Props) {
       )}
     </section>
   );
+}
+
+/** Why this exercise, when it isn't one they do already. */
+function reason({ from, last, lift, site }: Advice): string {
+  const bone = NAMES[site].toLowerCase();
+  if (from === "old" && last) {
+    const less = lift.loggedKg > 0 ? `, so this starts again at ${AGAIN * 100}% of what you lifted` : "";
+    return `You last did it on ${day(last)}${less}.`;
+  }
+  if (from === "new")
+    return `No lift in your log loads your ${bone} enough${lift.family === "jump" ? ", and a jump does it without any weight" : ""}.`;
+  return "";
 }

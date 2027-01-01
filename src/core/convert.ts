@@ -34,10 +34,14 @@ export function cycles(family: string, set: HevySet): number {
   return minutes > 0 ? 1 : 0;
 }
 
+/** Hevy asks for one dumbbell. Above this many kilograms, the lifter has written down the two together. */
+export const ONE_DUMBBELL = 50;
+
 /** Weight on the body in kilograms: both dumbbells, and nothing for a weight that helps. */
-export function carried(exercise: Exercise, set: HevySet): number {
+export function carried(exercise: Exercise, set: HevySet, together = false): number {
   if (exercise.assisted) return 0;
-  return Math.max(0, set.weight_kg ?? 0) * (exercise.implements ?? 1);
+  const kg = Math.max(0, set.weight_kg ?? 0);
+  return together || kg > ONE_DUMBBELL ? kg : kg * (exercise.implements ?? 1);
 }
 
 export interface NamedSet extends LoadedSet {
@@ -48,6 +52,9 @@ export interface NamedSet extends LoadedSet {
   /** Weight as it was logged, in kilograms. */
   loggedKg: number;
   warmup: boolean;
+  /** How long and how far, for a run. */
+  seconds?: number;
+  meters?: number;
 }
 export interface NamedSession extends Session {
   title: string;
@@ -57,14 +64,17 @@ export interface NamedSession extends Session {
 export function toSession(workout: HevyWorkout, find: (template: string, title: string) => Exercise): NamedSession {
   const sets = workout.exercises.flatMap((e) => {
     const exercise = find(e.exercise_template_id, e.title);
+    const together = e.sets.some((s) => (s.weight_kg ?? 0) > ONE_DUMBBELL);
     return e.sets.map((s) => ({
       title: e.title,
       template: e.exercise_template_id,
       family: exercise.family,
-      weightKg: carried(exercise, s),
+      weightKg: carried(exercise, s, together),
       loggedKg: Math.max(0, s.weight_kg ?? 0),
       reps: cycles(exercise.family, s),
       warmup: s.type === "warmup",
+      ...(s.duration_seconds ? { seconds: s.duration_seconds } : {}),
+      ...(s.distance_meters ? { meters: s.distance_meters } : {}),
     }));
   });
   return {

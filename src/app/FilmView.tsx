@@ -36,9 +36,11 @@ interface Props {
   label: string;
   /** Without a body weight or a workout, the film shows a skeleton and no figures. */
   blank?: boolean;
+  /** The bone that the headline is about. */
+  quiet?: Site;
 }
 
-export function FilmView({ skeleton, reading, chosen, onChoose, label, blank }: Props) {
+export function FilmView({ skeleton, reading, chosen, onChoose, label, blank, quiet }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const film = useRef<Film>(undefined);
@@ -120,7 +122,7 @@ export function FilmView({ skeleton, reading, chosen, onChoose, label, blank }: 
             return (
               <button
                 key={site}
-                className={`mark mark-${p.edge}`}
+                className={`mark mark-${p.edge}${site === quiet ? " is-quiet" : ""}`}
                 style={{ top: p.top, ...style }}
                 onClick={() => onChoose(site)}
               >

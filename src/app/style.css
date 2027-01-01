@@ -270,6 +270,31 @@ main {
     600 1.25rem "Barlow Semi Condensed",
     sans-serif;
 }
+/* The line ends on its bone. */
+.mark i::before {
+  content: "";
+  display: block;
+  width: 5px;
+  height: 5px;
+  margin-top: -2px;
+  border-radius: 50%;
+  background: var(--bone);
+}
+.mark-left i::before {
+  margin-left: auto;
+}
+/* The bone that the headline is about. */
+.mark.is-quiet b {
+  padding: 0 var(--space-2);
+  margin-right: calc(-1 * var(--space-2));
+  border-radius: var(--radius-small);
+  background: var(--bone);
+  color: var(--film);
+  text-shadow: none;
+}
+.mark-left.is-quiet b {
+  margin: 0 0 0 calc(-1 * var(--space-2));
+}
 .mark:hover b {
   text-decoration: underline;
 }
@@ -380,6 +405,12 @@ main {
   border: 0;
   background: none;
 }
+.bone.is-quiet .bone-row {
+  background: #ffffff;
+  box-shadow: 0 0 0 var(--space-2) #ffffff;
+  clip-path: inset(0 calc(-1 * var(--space-2)));
+  font-weight: 600;
+}
 .bone-row:hover {
   background: #ffffffb0;
 }
@@ -486,6 +517,15 @@ main {
   padding: var(--space-1);
   scrollbar-width: thin;
   scrollbar-color: #a9bac6 transparent;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline-end: 6px;
+}
+/* Earlier months fade out at the edge, so that the row reads as one that goes on. */
+.strip.goes-on {
+  mask-image: linear-gradient(90deg, transparent, #000 4rem);
+}
+.strip button {
+  scroll-snap-align: end;
 }
 .strip button {
   flex: none;
@@ -553,6 +593,8 @@ main {
     grid-row: 2;
     font-size: var(--text-small);
     color: var(--muted);
+    overflow: visible;
+    white-space: normal;
   }
   .bone-row > span:nth-child(3)::before {
     content: "Last strong set: ";

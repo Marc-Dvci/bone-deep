@@ -66,7 +66,13 @@ export function withLift(routine: HevyRoutine, lift: Lift): HevyRoutine {
     rest_seconds: old?.rest_seconds ?? REST_SECONDS,
     sets: [
       ...(old?.sets.filter((s) => s.type === "warmup") ?? []),
-      ...Array.from({ length: SETS }, () => ({ type: "normal", weight_kg: lift.loggedKg || null, reps: lift.reps })),
+      ...(lift.seconds || lift.meters
+        ? [{ type: "normal", duration_seconds: lift.seconds ?? null, distance_meters: lift.meters ?? null }]
+        : Array.from({ length: SETS }, () => ({
+            type: "normal",
+            weight_kg: lift.loggedKg || null,
+            reps: lift.reps,
+          }))),
     ],
   };
   return {

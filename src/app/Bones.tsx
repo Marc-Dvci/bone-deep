@@ -10,10 +10,12 @@ interface Props {
   past: boolean;
   unit: Unit;
   open?: Site;
+  /** The bone that the headline is about. */
+  quiet?: Site;
   onOpen: (site: Site | undefined) => void;
 }
 
-export function Bones({ reading, past, unit, open, onOpen }: Props) {
+export function Bones({ reading, past, unit, open, quiet, onOpen }: Props) {
   return (
     <div className="bones">
       <div className="bones-head" aria-hidden="true">
@@ -25,10 +27,10 @@ export function Bones({ reading, past, unit, open, onOpen }: Props) {
         const r = reading.sites[site];
         const isOpen = open === site;
         return (
-          <div key={site} className="bone">
+          <div key={site} className={site === quiet ? "bone is-quiet" : "bone"}>
             <button className="bone-row" aria-expanded={isOpen} onClick={() => onOpen(isOpen ? undefined : site)}>
               <span>{NAMES[site]}</span>
-              <span>{r.best ? inSteps(r.best.steps) : "Nothing yet"}</span>
+              <span>{r.best ? inSteps(r.best.steps) : "None"}</span>
               <span>
                 {r.strong
                   ? `${r.strong.set.title}, ${ago(r.strong.start, reading.end)}`

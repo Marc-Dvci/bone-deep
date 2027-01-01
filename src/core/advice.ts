@@ -1,10 +1,17 @@
-import type { NamedSession, NamedSet } from "./convert";
+import { ONE_DUMBBELL, type NamedSession, type NamedSet } from "./convert";
 import { WINDOW_DAYS } from "./reading";
 import { DAY, steps, STRONG } from "./score";
 import type { ScoreModel, Site } from "./types";
 
 /** Days of training that show what a lifter can do today. */
 const RECENT_DAYS = 120;
+/** Days in which a lift is still one of theirs, at a lighter weight. */
+const YEAR_DAYS = 365;
+/** Share of the old weight to start again with. */
+export const AGAIN = 0.8;
+/** Longest run to propose, in seconds: for a runner, and for someone who starts again. */
+const RUN = 1200;
+const FIRST_RUN = 600;
 export const SETS = 3;
 const REPS = 5;
 
@@ -17,6 +24,9 @@ export interface Lift {
   loggedKg: number;
   /** Weight on the body: both dumbbells. */
   weightKg: number;
+  /** A run, as long or as far as the last one. */
+  seconds?: number;
+  meters?: number;
 }
 
 export interface Advice {
@@ -26,6 +36,9 @@ export interface Advice {
   workout: string;
   /** Force of the new sets on the bone, in walking steps. */
   steps: number;
+  /** recent: a lift they do. old: one they haven't done for months, last done at `last`. new: nothing of theirs is enough. */
+  from: "recent" | "old" | "new";
+  last?: number;
 }
 
 /** The one-repetition maximum a set points to (Epley), trusted up to 12 repetitions. */
@@ -37,43 +50,68 @@ export function oneRepMax(kg: number, reps: number): number {
  * A weight for five repetitions that the log supports: 95% of the estimated five-repetition maximum, and never more than the
  * heaviest weight already lifted.
  */
-export function weightForFive(sets: NamedSet[]): number {
+export function weightForFive(sets: NamedSet[], share = 1): number {
   const best = Math.max(...sets.map((s) => oneRepMax(s.loggedKg, s.reps)));
   const heaviest = Math.max(...sets.map((s) => s.loggedKg));
-  const target = Math.min((0.95 * best) / (1 + REPS / 30), heaviest);
+  const target = share * Math.min((0.95 * best) / (1 + REPS / 30), heaviest);
   const step = target >= 20 ? 2.5 : 1;
   return Math.floor(target / step + 1e-9) * step;
 }
 
-function knownLifts(sessions: NamedSession[], now: number): Lift[] {
-  const byTemplate = new Map<string, NamedSet[]>();
+interface Known extends Lift {
+  last: number;
+}
+
+/** The lifts and runs of a stretch of the log, each as a set to do now. */
+function knownLifts(sessions: NamedSession[], from: number, to: number, old = false): Known[] {
+  const byTemplate = new Map<string, { sets: NamedSet[]; last: number }>();
   for (const s of sessions) {
-    if (s.start > now || s.start < now - RECENT_DAYS * DAY) continue;
-    for (const set of s.sets)
-      if (set.reps <= 30) byTemplate.set(set.template, [...(byTemplate.get(set.template) ?? []), set]);
+    if (s.start > to || s.start < from) continue;
+    for (const set of s.sets) {
+      const seen = byTemplate.get(set.template);
+      // The sessions come latest first.
+      if (seen) seen.sets.push(set);
+      else byTemplate.set(set.template, { sets: [set], last: s.start });
+    }
   }
-  return [...byTemplate].flatMap(([template, sets]) => {
-    const [first] = sets;
+  return [...byTemplate].flatMap(([template, { sets: all, last }]): Known[] => {
+    const [first] = all;
     if (!first) return [];
     const { title, family } = first;
+    const sets = all.filter((s) => s.reps <= 30);
+    if (sets.length === 0) {
+      if (!first.seconds && !first.meters) return [];
+      const less = first.seconds ? Math.min(1, (old ? FIRST_RUN : RUN) / first.seconds) : 1;
+      const seconds = first.seconds && Math.round((first.seconds * less) / 60) * 60;
+      const meters = first.meters && Math.round((first.meters * less) / 100) * 100;
+      const run = { ...(seconds ? { seconds } : {}), ...(meters ? { meters } : {}) };
+      return [{ template, title, family, reps: first.reps * less, loggedKg: 0, weightKg: 0, last, ...run }];
+    }
     // Done without weight: the reps the lifter knows, ten at most.
     if (sets.every((s) => s.loggedKg <= 0))
       return [
-        { template, title, family, reps: Math.min(10, Math.max(...sets.map((s) => s.reps))), loggedKg: 0, weightKg: 0 },
+        {
+          template,
+          title,
+          family,
+          reps: Math.min(10, Math.max(...sets.map((s) => s.reps))),
+          loggedKg: 0,
+          weightKg: 0,
+          last,
+        },
       ];
-    const loggedKg = weightForFive(sets);
+    const loggedKg = weightForFive(sets, old ? AGAIN : 1);
     if (loggedKg <= 0) return [];
     const loaded = sets.find((s) => s.loggedKg > 0) ?? first;
-    return [
-      { template, title, family, reps: REPS, loggedKg, weightKg: loggedKg * (loaded.weightKg / loaded.loggedKg) },
-    ];
+    const both = sets.some((s) => s.loggedKg > ONE_DUMBBELL) ? 1 : loaded.weightKg / loaded.loggedKg;
+    return [{ template, title, family, reps: REPS, loggedKg, weightKg: loggedKg * both, last }];
   });
 }
 
 /**
  * The one change for a quiet bone: three sets of the lift that loads it hardest, among those the log already holds, at a weight the
  * log supports. It goes in the workout where the lifter used to do that lift, or else in the latest one. A lift that wouldn't be a
- * strong set isn't proposed; `starter` serves a log without one.
+ * strong set isn't proposed. Then come the lifts of the past year, lighter than they were, and `starter` serves a log without one.
  */
 export function oneChange(
   model: ScoreModel,
@@ -88,12 +126,22 @@ export function oneChange(
   const recent = past.filter((s, i) => i === 0 || s.start > now - WINDOW_DAYS * DAY);
   if (recent.length === 0) return undefined;
   const force = (lift: Lift) => steps(model, lift, site, bodyWeightKg);
-  const [best] = knownLifts(past, now)
-    .filter((lift) => force(lift) >= STRONG)
-    .sort((a, b) => force(b) - force(a));
-  const lift = best ?? starter;
+  const hardest = (lifts: Known[]) =>
+    lifts.filter((lift) => force(lift) >= STRONG).sort((a, b) => force(b) - force(a))[0];
+  const mine = hardest(knownLifts(past, now - RECENT_DAYS * DAY, now));
+  const old = mine ? undefined : hardest(knownLifts(past, now - YEAR_DAYS * DAY, now - RECENT_DAYS * DAY, true));
+  const lift = mine ?? old ?? starter;
   if (!lift) return undefined;
   const homes = new Set(past.filter((s) => s.sets.some((x) => x.template === lift.template)).map((s) => s.title));
-  const workout = (recent.find((s) => homes.has(s.title)) ?? recent[0])?.title ?? "";
-  return { site, lift, workout, steps: force(lift) };
+  // Without a home, it joins the latest workout that already loads this bone a little.
+  const near = recent.find((s) => s.sets.some((x) => steps(model, x, site, bodyWeightKg) > 0));
+  const workout = (recent.find((s) => homes.has(s.title)) ?? near ?? recent[0])?.title ?? "";
+  return {
+    site,
+    lift,
+    workout,
+    steps: force(lift),
+    from: mine ? "recent" : old ? "old" : "new",
+    ...(old ? { last: old.last } : {}),
+  };
 }

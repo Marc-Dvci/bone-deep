@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { levels, type Reading } from "../core/reading";
 import { Film, WHOLE, type Skeleton } from "../film/film";
 
@@ -16,6 +16,7 @@ interface Props {
 export function Strip({ skeleton, readings, chosen, onChoose }: Props) {
   const list = useRef<HTMLDivElement>(null);
   const film = useRef<Film>(undefined);
+  const [goesOn, setGoesOn] = useState(false);
 
   useEffect(() => {
     if (!skeleton || skeleton === "failed" || !list.current) return;
@@ -41,7 +42,13 @@ export function Strip({ skeleton, readings, chosen, onChoose }: Props) {
   }, [chosen, readings.length]);
 
   return (
-    <div className="strip" ref={list} role="group" aria-label="Months">
+    <div
+      className={goesOn ? "strip goes-on" : "strip"}
+      ref={list}
+      role="group"
+      aria-label="Months"
+      onScroll={(e) => setGoesOn(e.currentTarget.scrollLeft > 8)}
+    >
       {readings.map((r, i) => {
         const d = new Date(r.end);
         const month = d.toLocaleDateString("en-GB", { month: "short" });

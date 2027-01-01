@@ -43,6 +43,27 @@ describe("a copy of a routine", () => {
       [60, 5],
     ]);
   });
+  it("starts with one set for a run, by its length", () => {
+    const run: Lift = {
+      template: "RUN",
+      title: "Running",
+      family: "run",
+      reps: 800,
+      loggedKg: 0,
+      weightKg: 0,
+      seconds: 600,
+    };
+    expect(toBody(withLift(routine, run)).routine.exercises[0]!.sets).toEqual([
+      {
+        type: "normal",
+        weight_kg: null,
+        reps: null,
+        distance_meters: null,
+        duration_seconds: 600,
+        custom_metric: null,
+      },
+    ]);
+  });
   it("keeps every exercise, set, superset, rest, range and note, in order", () => {
     expect(exercises.slice(1)).toEqual([
       {

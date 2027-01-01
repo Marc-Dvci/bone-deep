@@ -37,7 +37,8 @@ older ones follow. The page also opens on an example log, without an account.
 3. Each set becomes a force on the lower spine, the hips and the shins, next to the force of walking ([`src/core`](src/core)).
 4. The picture lights each bone by the highest force of the last 28 days, and the strip below holds one small film for each of the last 24 months.
 5. For the first bone without a strong set in two weeks, Bone Deep looks through your own lifts and picks the one that loads it hardest, at a weight your log
-   supports. It places that lift in the workout where you used to do it, or else in your latest one. One press shows the new routine, and a second one saves it to Hevy. It starts from your
+   supports. A runner gets a run. Then come the lifts of the past year, at 80% of their weight, and a jump for a log where nothing is enough. It places the exercise in the workout where you used to do it, or else in the latest
+   one that already works that bone. One press shows the new routine, and a second one saves it to Hevy. It starts from your
    routine of that name or, if you log without routines, from your last workout. What you had stays as it was.
 
 | Hevy API | What it does here |
@@ -69,11 +70,11 @@ npm start              # http://localhost:8787
 
 | Kind | Tests | What they cover |
 |---|---|---|
-| Unit | 62 | Forces against published studies, the reading, the advice, the routine, the words |
+| Unit | 67 | Forces against published studies, the reading, the advice, the routine, the words |
 | Integration | 19 | Sign-in, the encrypted session, the short list of Hevy calls the server passes on |
 | Browser | 21 | The built page at five sizes and in distant time zones, a ten-year history, the routine, axe-core accessibility rules |
 
-`npm test` runs the first two in a new random order, with 100% of the lines and 96% of the branches of `src/core` covered. `npm run test:e2e` runs the third.
+`npm test` runs the first two in a new random order, with 100% of the lines and 92% of the branches of `src/core` covered. `npm run test:e2e` runs the third.
 
 ## Layout
 

@@ -81,6 +81,7 @@ export function App() {
             onChoose={setSite}
             label={day(reading.end, !isToday)}
             blank={blank}
+            quiet={quiet}
           />
           <div className="wedge" aria-hidden="true">
             <i />
@@ -129,7 +130,7 @@ export function App() {
               )}
               {!blank && (
                 <>
-                  <Bones reading={reading} past={!isToday} unit={log.unit} open={site} onOpen={setSite} />
+                  <Bones reading={reading} quiet={quiet} past={!isToday} unit={log.unit} open={site} onOpen={setSite} />
                   <Strip skeleton={skeleton} readings={readings} chosen={chosen} onChoose={setPast} />
                   <p className="about">
                     1× is the force of one walking step on this bone, at {weight(bodyKg, log.unit)} of body weight. Bone

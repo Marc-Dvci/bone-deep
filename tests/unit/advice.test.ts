@@ -54,6 +54,11 @@ describe("the one change", () => {
     expect(a).toMatchObject({ workout: "Legs", lift: { family: "hinge", loggedKg: 75, reps: 5 } });
     expect(a.steps).toBeCloseTo((2 + (5 * 75) / 80) / 2, 12);
   });
+  it("puts a lift without a home where the bone already works a little", () => {
+    const starter: Lift = { template: "jump", title: "Box Jump", family: "squat", reps: 10, loggedKg: 0, weightKg: 0 };
+    const log = [day(1, "Push", set("bench", 60)), day(3, "Legs", set("leg_extension", 40))];
+    expect(change(log, starter)).toMatchObject({ from: "new", workout: "Legs" });
+  });
   it("uses the latest workout when the lift has no home this month", () => {
     const log = [
       day(50, "Old legs", set("squat", 80)),
@@ -72,11 +77,47 @@ describe("the one change", () => {
     const starter: Lift = { template: "jump", title: "Box Jump", family: "squat", reps: 10, loggedKg: 0, weightKg: 0 };
     const log = [day(3, "Machines", set("leg_extension", 40, 12), set("squat", 20))];
     expect(change(log)).toBeUndefined();
-    expect(change(log, starter)).toMatchObject({ lift: starter, workout: "Machines", steps: 1 });
+    expect(change(log, starter)).toMatchObject({ lift: starter, workout: "Machines", steps: 1, from: "new" });
   });
-  it("forgets lifts older than four months, and has nothing to say to an empty log", () => {
-    expect(change([day(130, "Legs", set("squat", 100)), day(3, "Push", set("leg_extension", 40))])).toBeUndefined();
+  it("brings back a lift of the past year at 80% of its weight, and says when it was", () => {
+    const log = [
+      day(200, "Legs", set("squat", 120)),
+      day(150, "Legs", set("squat", 120)),
+      day(3, "Push", set("leg_extension", 40)),
+    ];
+    const a = change(log)!;
+    expect(a).toMatchObject({
+      from: "old",
+      last: NOW - 150 * DAY,
+      workout: "Push",
+      lift: { family: "squat", loggedKg: 90 },
+    });
+    // A lift they still do comes first, even when the old one was harder.
+    expect(change([day(2, "Pull", set("hinge", 60)), ...log])).toMatchObject({
+      from: "recent",
+      lift: { family: "hinge" },
+    });
+  });
+  it("forgets lifts older than a year, and has nothing to say to an empty log", () => {
+    expect(change([day(380, "Legs", set("squat", 100)), day(3, "Push", set("leg_extension", 40))])).toBeUndefined();
     expect(change([])).toBeUndefined();
+  });
+  it("sends a runner out again, for as long as the last time, up to 20 minutes", () => {
+    const runs = { ...model, loads: { ...model.loads, run: { hip: { body: 5.5, external: 0 } } } };
+    const run = (seconds: number) => set("run", 0, (seconds / 60) * 80, { seconds, meters: seconds * 3 });
+    const at = (ago: number, seconds: number) =>
+      oneChange(runs, [day(ago, "Cardio", run(seconds)), day(1, "Push", set("leg_extension", 20))], "hip", 80, NOW);
+    expect(at(40, 900)).toMatchObject({ from: "recent", lift: { family: "run", seconds: 900, meters: 2700 } });
+    expect(at(40, 3600)?.lift).toMatchObject({ seconds: 1200, meters: 3600 });
+    expect(at(200, 3600)).toMatchObject({ from: "old", lift: { seconds: 600, meters: 1800 } });
+    expect(
+      oneChange(runs, [day(5, "Cardio", set("run", 0, 800))], "hip", 80, NOW),
+      "a run without a length",
+    ).toBeUndefined();
+  });
+  it("never asks for more than 50 kg in each hand: such a weight was the two together", () => {
+    const log = [day(2, "Legs", set("squat", 60, 8, { loggedKg: 30 }), set("squat", 80, 8, { loggedKg: 80 }))];
+    expect(change(log)?.lift).toMatchObject({ loggedKg: 80, weightKg: 80 });
   });
   it("starts again from the latest workout after a month away", () => {
     expect(change([day(40, "Legs", set("squat", 100)), day(45, "Push", set("leg_extension", 40))])).toMatchObject({

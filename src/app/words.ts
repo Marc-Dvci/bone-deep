@@ -59,3 +59,10 @@ export function setText(set: NamedSet, unit: Unit): string {
   if (set.loggedKg > 0) return `${weight(set.loggedKg, unit)} × ${Math.round(set.reps)}`;
   return `${Math.round(set.reps)} ${set.reps > 40 ? "steps on each leg" : "reps"}`;
 }
+
+/** A run as its length: 20 minutes, or 3 km. */
+export function runText({ seconds, meters }: { seconds?: number; meters?: number }, unit: Unit): string {
+  if (seconds) return `${Math.round(seconds / 60)} minutes`;
+  const far = (meters ?? 0) / (unit === "kg" ? 1000 : 1609.344);
+  return `${Number(far.toFixed(1))} ${unit === "kg" ? "km" : far === 1 ? "mile" : "miles"}`;
+}
