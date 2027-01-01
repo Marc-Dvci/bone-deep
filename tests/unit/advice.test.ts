@@ -115,6 +115,14 @@ describe("the one change", () => {
       "a run without a length",
     ).toBeUndefined();
   });
+  it("puts a lift before a run, even a lift of some months ago", () => {
+    const runs = { ...model, loads: { ...model.loads, run: { hip: { body: 5.5, external: 0 } } } };
+    const log = [day(20, "Cardio", set("run", 0, 1600, { seconds: 1200 })), day(140, "Legs", set("hinge", 120))];
+    expect(oneChange(runs, log, "hip", 80, NOW)).toMatchObject({
+      from: "old",
+      lift: { family: "hinge", loggedKg: 90 },
+    });
+  });
   it("never asks for more than 50 kg in each hand: such a weight was the two together", () => {
     const log = [day(2, "Legs", set("squat", 60, 8, { loggedKg: 30 }), set("squat", 80, 8, { loggedKg: 80 }))];
     expect(change(log)?.lift).toMatchObject({ loggedKg: 80, weightKg: 80 });

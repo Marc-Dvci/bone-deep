@@ -16,3 +16,5 @@ export function steps(model: ScoreModel, set: LoadedSet, site: Site, bodyWeightK
 
 /** A set is strong for a bone when it takes at least twice the force of a walking step. */
 export const STRONG = 2;
+/** Compared as it is shown, to one decimal: what reads 2.0× is strong. */
+export const isStrong = (n: number): boolean => Math.round(n * 10) / 10 >= STRONG;

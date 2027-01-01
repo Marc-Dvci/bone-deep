@@ -2,11 +2,11 @@
  * Builds data/model.json, the force of each exercise on each bone: node scripts/build_model.ts
  *
  * A line is `studied` when a study gives the force of that lift, `near` when it is taken from the closest activity that was measured,
- * and `lever` when it comes from the model below. Forces are in body weights (BW), and external weight is in body weights too.
+ * `lever` when it comes from the model below, and `estimate` when it is reasoned from the force on the ground or on the foot. Forces are in body weights (BW), and external weight is in body weights too.
  */
 import { writeFileSync } from "node:fs";
 
-type Basis = "studied" | "near" | "lever";
+type Basis = "studied" | "near" | "lever" | "estimate";
 interface Line {
   body: number;
   external: number;
@@ -76,6 +76,18 @@ const sources = {
     text: "Escamilla 1998, twelve-repetition squats and leg presses: about 3,100 N at the knee",
     url: "https://pubmed.ncbi.nlm.nih.gov/9565938/",
   },
+  ground: {
+    text: "Estimate: standing, the spine follows the force from the ground, about twice a walking step when running and three times when landing",
+    url: "/method.html#estimates",
+  },
+  foot: {
+    text: "Estimate: the calf pulls behind the ankle at about half the distance of the ball of the foot, so the shin carries a little over twice the load",
+    url: "/method.html#estimates",
+  },
+  upright: {
+    text: "Estimate: with the back on a pad, the spine carries the upper body and the weight straight down",
+    url: "/method.html#estimates",
+  },
   lever: {
     text: "Lever model of the trunk and the hip, checked against the measured lifts",
     url: "/method.html#levers",
@@ -119,7 +131,7 @@ const loads: Record<string, Partial<Record<"spine" | "hip" | "shin", Line>>> = {
     hip: lever(hip(25, SHOULDERS * sin(25) + 0.08)),
     shin: kneeLike,
   },
-  hack_squat: { spine: line(0.6, 1, "lever", "lever"), hip: lever(hip(15, 0.15)), shin: kneeLike },
+  hack_squat: { spine: line(0.6, 1, "estimate", "upright"), hip: lever(hip(15, 0.15)), shin: kneeLike },
   thruster: {
     spine: lever(spine(20, SHOULDERS * sin(20) + 0.1)),
     hip: lever(hip(25, SHOULDERS * sin(25) + 0.08)),
@@ -148,8 +160,8 @@ const loads: Record<string, Partial<Record<"spine" | "hip" | "shin", Line>>> = {
   leg_press: { hip: haffer(0.67, 1.72), shin: line(0.3, 2, "studied", "squatKnee") },
   leg_extension: { hip: haffer(0.7, 1.4), shin: line(0.2, 3, "near", "squatKnee") },
   leg_curl: { hip: haffer(0.07, 4.3) },
-  calf_raise: { shin: line(2.1, 2.1, "lever", "lever") },
-  calf_seated: { shin: line(0.2, 1.7, "lever", "lever") },
+  calf_raise: { shin: line(2.1, 2.1, "estimate", "foot") },
+  calf_seated: { shin: line(0.2, 1.7, "estimate", "foot") },
   walk: {
     spine: line(walking.spine, 0, "studied", "walkSpine"),
     hip: line(walking.hip, 0, "studied", "walkHip"),
@@ -157,17 +169,17 @@ const loads: Record<string, Partial<Record<"spine" | "hip" | "shin", Line>>> = {
   },
   // On the feet, the spine follows the force from the ground: about twice a walking step in running, and three times in a landing.
   run: {
-    spine: line(2 * walking.spine, 0, "near", "walkSpine"),
+    spine: line(2 * walking.spine, 0, "estimate", "ground"),
     hip: line(5.5, 0, "studied", "jog"),
     shin: line(5.5, 0, "studied", "runKnee"),
   },
   hop: {
-    spine: line(2 * walking.spine, 0, "near", "walkSpine"),
+    spine: line(2 * walking.spine, 0, "estimate", "ground"),
     hip: line(5, 0, "near", "jumps"),
     shin: line(5.5, 0, "near", "runKnee"),
   },
   jump: {
-    spine: line(3 * walking.spine, 5, "near", "walkSpine"),
+    spine: line(3 * walking.spine, 5, "estimate", "ground"),
     hip: line(6, 4, "near", "jumps"),
     shin: line(6.5, 4, "near", "runKnee"),
   },

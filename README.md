@@ -12,7 +12,7 @@
 
 Every gym app colours in your muscles. The bones underneath feel your training too, and they feel it very differently. A leg press at your full body weight loads your hips
 [14 to 25% less than walking](https://pubmed.ncbi.nlm.nih.gov/35402408/) does, as seven people with force sensors in an artificial hip have shown. A bent-over row
-hardly looks like a leg exercise, and yet with 40 kg on the bar it does more for them.
+hardly looks like a leg exercise, and yet with 40 kg on the bar, the [lever model](https://bone-deep.pages.dev/method#levers) puts it above walking.
 
 Connect Hevy and you get an X-ray of a skeleton, lit by your own sets. It says in one sentence which bone has gone quiet, and which of your own lifts would wake it up.
 
@@ -70,11 +70,11 @@ npm start              # http://localhost:8787
 
 | Kind | Tests | What they cover |
 |---|---|---|
-| Unit | 67 | Forces against published studies, the reading, the advice, the routine, the words |
+| Unit | 75 | Forces against published studies, the reading, the advice, the routine, the words |
 | Integration | 19 | Sign-in, the encrypted session, the short list of Hevy calls the server passes on |
-| Browser | 21 | The built page at five sizes and in distant time zones, a ten-year history, the routine, axe-core accessibility rules |
+| Browser | 22 | The built page at five sizes and in distant time zones, a ten-year history, the routine, axe-core accessibility rules |
 
-`npm test` runs the first two in a new random order, with 100% of the lines and 92% of the branches of `src/core` covered. `npm run test:e2e` runs the third.
+`npm test` runs the first two in a new random order, with 100% of the lines and 94% of the branches of `src/core` covered. `npm run test:e2e` runs the third.
 
 ## Layout
 

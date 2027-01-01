@@ -154,7 +154,7 @@ test.describe("a connected account", () => {
     over: Partial<{
       failAfter: number;
       cut: boolean;
-      saveStatus: number;
+      refusal: string;
       empty: boolean;
       noRoutine: boolean;
       years: number;
@@ -176,7 +176,7 @@ test.describe("a connected account", () => {
       const n = Number(url.searchParams.get("page"));
       if (r.request().method() === "POST") {
         saved.push(r.request().postDataJSON());
-        return r.fulfill({ status: over.saveStatus ?? 201, json: {} });
+        return r.fulfill(over.refusal ? { status: 403, json: { error: over.refusal } } : { status: 201, json: {} });
       }
       if (url.pathname.endsWith("/workouts")) {
         if (over.empty) return r.fulfill({ json: { page: 1, page_count: 0, workouts: [] } });
@@ -244,7 +244,7 @@ test.describe("a connected account", () => {
     const saved = await connect(page);
     await page.getByLabel("Body weight in kilograms").fill("80");
     await page.getByRole("button", { name: "Show my X-ray" }).click();
-    await page.getByRole("button", { name: "Put it in a routine" }).click();
+    await page.getByRole("button", { name: "Put it in a new routine" }).click();
     await expect(page.locator(".preview li")).toHaveText([
       /Squat \(Barbell\), 3 × 5 at/,
       "Bench Press (Barbell), 1 set",
@@ -268,7 +268,7 @@ test.describe("a connected account", () => {
     const saved = await connect(page, { noRoutine: true });
     await page.getByLabel("Body weight in kilograms").fill("80");
     await page.getByRole("button", { name: "Show my X-ray" }).click();
-    await page.getByRole("button", { name: "Put it in a routine" }).click();
+    await page.getByRole("button", { name: "Put it in a new routine" }).click();
     await expect(page.getByLabel("Copy of").locator("option")).toHaveText([/^Upper, your workout of \d+ \w+$/]);
     await expect(page.locator(".preview li")).toHaveText([/Squat/, "Bench Press (Barbell), 3 sets"]);
     await page.getByRole("button", { name: "Save this copy to Hevy" }).click();
@@ -299,14 +299,18 @@ test.describe("a connected account", () => {
     await expect(page.locator(".mark")).toHaveCount(3);
   });
 
-  test("explains a full routine list", async ({ page }) => {
-    await connect(page, { saveStatus: 403 });
-    await page.getByLabel("Body weight in kilograms").fill("80");
-    await page.getByRole("button", { name: "Show my X-ray" }).click();
-    await page.getByRole("button", { name: "Put it in a routine" }).click();
-    await page.getByRole("button", { name: "Save this copy to Hevy" }).click();
-    await expect(page.getByRole("alert")).toContainText("Hevy's free plan holds four routines");
-  });
+  for (const [refusal, said] of [
+    ["routine-limit-exceeded", "Hevy's free plan holds four routines"],
+    ["insufficient-scope", "Hevy didn't save it. Your routines are as they were."],
+  ] as const)
+    test(`says why nothing was saved, when Hevy answers ${refusal}`, async ({ page }) => {
+      await connect(page, { refusal });
+      await page.getByLabel("Body weight in kilograms").fill("80");
+      await page.getByRole("button", { name: "Show my X-ray" }).click();
+      await page.getByRole("button", { name: "Put it in a new routine" }).click();
+      await page.getByRole("button", { name: "Save this copy to Hevy" }).click();
+      await expect(page.getByRole("alert")).toContainText(said);
+    });
 
   test("asks again when an answer is cut off on the way", async ({ page }) => {
     await connect(page, { cut: true });

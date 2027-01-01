@@ -60,7 +60,7 @@ export function Change({ advice, now, unit, connected }: Props) {
       await addRoutine(toBody(copy));
       setStep({ at: "saved", title: copy.title });
     } catch (e) {
-      const full = e instanceof HevyError && e.status === 403;
+      const full = e instanceof HevyError && e.code === "routine-limit-exceeded";
       setStep({
         at: "failed",
         why: full
@@ -88,7 +88,7 @@ export function Change({ advice, now, unit, connected }: Props) {
       {step.at === "idle" &&
         (connected ? (
           <button className="main" onClick={() => void start()}>
-            Put it in a routine
+            Put it in a new routine
           </button>
         ) : (
           <a className="main" href="/auth/login">

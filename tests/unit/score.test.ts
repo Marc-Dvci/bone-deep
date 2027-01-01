@@ -1,6 +1,6 @@
 import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import { peakLoad, steps } from "../../src/core/score";
+import { isStrong, peakLoad, steps } from "../../src/core/score";
 import type { LoadedSet, ScoreModel } from "../../src/core/types";
 
 const model: ScoreModel = {
@@ -36,5 +36,11 @@ describe("the force on a bone", () => {
         expect(steps(model, set("squat", kg, reps + 1), "hip", 70)).toBe(here);
       }),
     );
+  });
+});
+
+describe("a strong set", () => {
+  it("is strong from what reads 2.0×, so the page never contradicts itself", () => {
+    expect([1.94, 1.95, 1.99, 2, 3].map(isStrong)).toEqual([false, true, true, true, true]);
   });
 });

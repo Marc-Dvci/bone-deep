@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 interface Line {
   body: number;
   external: number;
-  basis: "studied" | "near" | "lever";
+  basis: "studied" | "near" | "lever" | "estimate";
   source: string;
 }
 const model = JSON.parse(readFileSync("data/model.json", "utf8")) as {
@@ -79,7 +79,8 @@ writeFileSync(
       <p>Each repetition puts a peak force on the lower spine, the hips and the shins. Bone Deep works out that force from your body weight and the weight on the bar, and
       sets it next to walking, because walking is what these bones meet all day. At 1×, a repetition does what a step does. Bone answers to loads
       <a href="https://pubmed.ncbi.nlm.nih.gov/9823445/">beyond its daily ones</a>, so Bone Deep draws its line for a strong set at 2×, well clear of a step.</p>
-      <p id="walking">A walking step puts 1.75 body weights on the lower spine, 2.69 on the hips and 2.61 on the shins. The figure for the hips is the mean of three studies with force sensors
+      <p id="walking">A walking step puts 1.75 body weights on the lower spine, 2.69 on the hips and 2.61 on the shins. For the spine, that is the middle of what
+      <a href="https://pubmed.ncbi.nlm.nih.gov/6481513/">one study</a> found from slow to fast walking, 1.0 to 2.5. The figure for the hips is the mean of three studies with force sensors
       inside an artificial hip: <a href="https://pubmed.ncbi.nlm.nih.gov/11410170/">2.38</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/24204977/">2.66</a> and
       <a href="https://pubmed.ncbi.nlm.nih.gov/35402408/">3.03</a>.</p>
       <p>Warm-up sets count too, because a bone feels the weight whatever the set is called. When several bones are quiet, the hips come first, then the spine, then the shins: a
@@ -91,6 +92,11 @@ writeFileSync(
       <p>Lean forward with a bar and its weight sits well in front of your spine, while the muscles that hold you up pull from about 6 cm behind it. They have to pull many
       times harder than the bar weighs, and the spine takes the sum. The same reasoning gives the force at the hip. This lever model finds the 3,200 N that
       <a href="https://pubmed.ncbi.nlm.nih.gov/21997449/">one study</a> found in a 16 kg kettlebell swing within 10%.</p>
+      <h2 id="estimates">When it is an estimate</h2>
+      <p>Three kinds of exercise have neither a study of that bone nor a lean to calculate. In running and jumping, the spine is taken to follow the force from the ground: about twice a walking step in a run, and three times in a
+      landing. In calf raises, the calf pulls behind the ankle at about half the distance of the ball of the foot, so the shin carries a little over twice the load. With the back on a pad, the spine carries what rests on it. These
+      lines say "estimate".</p>
+      <p>A run counts as one from 7 km an hour, when Hevy has its distance and time. A treadmill without a distance counts as a walk. Sleds, HIIT and aerobics classes are left out, because nothing measured fits them.</p>
       <h2>Every number</h2>
       <p>Force of one repetition with your own body weight on the bar, or without weight for walking, running, stairs and jumps. "Nearest" means the closest
       activity studied, and a dash that there is no figure to go by.</p>
@@ -116,7 +122,7 @@ writeFileSync(
       <ul>
         <li><b>Workouts</b>, to work out the force of each set.</li>
         <li><b>Exercises you made yourself</b>, to recognise what they load.</li>
-        <li><b>Routines</b>, only when you press "Put it in a routine". Bone Deep then adds one new routine, after you have seen it and pressed Save. It never changes
+        <li><b>Routines</b>, only when you press "Put it in a new routine". Bone Deep then adds one new routine, after you have seen it and pressed Save. It never changes
         or deletes anything you already have.</li>
         <li><b>Your username and weight unit</b>, to show them.</li>
       </ul>

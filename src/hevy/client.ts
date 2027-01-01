@@ -18,7 +18,11 @@ export interface Template {
 }
 
 export class HevyError extends Error {
-  constructor(readonly status: number) {
+  constructor(
+    readonly status: number,
+    /** Hevy's own code for the refusal, such as `routine-limit-exceeded`. */
+    readonly code?: string,
+  ) {
     super(`Hevy answered ${status}`);
   }
 }
@@ -56,11 +60,14 @@ async function ask<T>(path: string, init?: RequestInit): Promise<T> {
     // Only a reading may be asked again. A change could be made twice.
     const again = attempt < 4 && !init;
     const r = await fetch(`/api/hevy/${path}`, init).catch(lost);
-    const body: unknown = r?.ok ? await r.json().catch(lost) : undefined;
+    const body: unknown = await r?.json().catch(lost);
     if (r?.ok && (init || body !== undefined)) return body as T;
     if (r?.status === 401 && attempt === 0 && (await renew())) continue;
     // Hevy's limit counts over five minutes and says nothing about how long to wait.
-    if (!again || (r && !r.ok && r.status !== 429 && r.status < 500)) throw new HevyError(r?.status ?? 0);
+    if (!again || (r && !r.ok && r.status !== 429 && r.status < 500)) {
+      const said = body as { error?: unknown } | undefined;
+      throw new HevyError(r?.status ?? 0, typeof said?.error === "string" ? said.error : undefined);
+    }
     await wait((!r || r.ok ? 300 : 1500) * 2 ** attempt);
   }
 }

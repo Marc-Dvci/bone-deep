@@ -49,8 +49,8 @@
    "spine": {
     "body": 0.6,
     "external": 1,
-    "basis": "lever",
-    "source": "lever"
+    "basis": "estimate",
+    "source": "upright"
    },
    "hip": {
     "body": 0.82,
@@ -335,16 +335,16 @@
    "shin": {
     "body": 2.1,
     "external": 2.1,
-    "basis": "lever",
-    "source": "lever"
+    "basis": "estimate",
+    "source": "foot"
    }
   },
   "calf_seated": {
    "shin": {
     "body": 0.2,
     "external": 1.7,
-    "basis": "lever",
-    "source": "lever"
+    "basis": "estimate",
+    "source": "foot"
    }
   },
   "walk": {
@@ -371,8 +371,8 @@
    "spine": {
     "body": 3.5,
     "external": 0,
-    "basis": "near",
-    "source": "walkSpine"
+    "basis": "estimate",
+    "source": "ground"
    },
    "hip": {
     "body": 5.5,
@@ -391,8 +391,8 @@
    "spine": {
     "body": 3.5,
     "external": 0,
-    "basis": "near",
-    "source": "walkSpine"
+    "basis": "estimate",
+    "source": "ground"
    },
    "hip": {
     "body": 5,
@@ -411,8 +411,8 @@
    "spine": {
     "body": 5.25,
     "external": 5,
-    "basis": "near",
-    "source": "walkSpine"
+    "basis": "estimate",
+    "source": "ground"
    },
    "hip": {
     "body": 6,
@@ -480,6 +480,18 @@
   "squatKnee": {
    "text": "Escamilla 1998, twelve-repetition squats and leg presses: about 3,100 N at the knee",
    "url": "https://pubmed.ncbi.nlm.nih.gov/9565938/"
+  },
+  "ground": {
+   "text": "Estimate: standing, the spine follows the force from the ground, about twice a walking step when running and three times when landing",
+   "url": "/method.html#estimates"
+  },
+  "foot": {
+   "text": "Estimate: the calf pulls behind the ankle at about half the distance of the ball of the foot, so the shin carries a little over twice the load",
+   "url": "/method.html#estimates"
+  },
+  "upright": {
+   "text": "Estimate: with the back on a pad, the spine carries the upper body and the weight straight down",
+   "url": "/method.html#estimates"
   },
   "lever": {
    "text": "Lever model of the trunk and the hip, checked against the measured lifts",

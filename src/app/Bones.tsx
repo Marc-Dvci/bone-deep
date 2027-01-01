@@ -1,8 +1,8 @@
 import { sourceOf, type Basis } from "../core/model";
 import type { Reading, SiteReading } from "../core/reading";
-import { STRONG } from "../core/score";
+import { isStrong, STRONG } from "../core/score";
 import { SITES, type Site } from "../core/types";
-import { ago, inSteps, NAMES, setText, times, type Unit } from "./words";
+import { ago, day, inSteps, NAMES, setText, times, type Unit } from "./words";
 
 interface Props {
   reading: Reading;
@@ -33,7 +33,7 @@ export function Bones({ reading, past, unit, open, quiet, onOpen }: Props) {
               <span>{r.best ? inSteps(r.best.steps) : "None"}</span>
               <span>
                 {r.strong
-                  ? `${r.strong.set.title}, ${ago(r.strong.start, reading.end)}`
+                  ? `${r.strong.set.title}, ${past ? day(r.strong.start) : ago(r.strong.start, reading.end)}`
                   : past
                     ? "None by then"
                     : "None in this log"}
@@ -53,7 +53,12 @@ export function Bones({ reading, past, unit, open, quiet, onOpen }: Props) {
 const SHOWN = 7;
 
 /** Where a force comes from, in a word that links to its source. */
-const HOW: Record<Basis, string> = { studied: "studied", near: "nearest study", lever: "lever model" };
+const HOW: Record<Basis, string> = {
+  studied: "studied",
+  near: "nearest study",
+  lever: "lever model",
+  estimate: "estimate",
+};
 
 function Lifts({ r, past, unit }: { r: SiteReading; past: boolean; unit: Unit }) {
   const days = past ? "those 28 days" : "the last 28 days";
@@ -84,7 +89,7 @@ function Lifts({ r, past, unit }: { r: SiteReading; past: boolean; unit: Unit })
                 </small>
               </span>
               <span className="lift-bar" style={{ ["--steps" as string]: h.steps }}>
-                <i className={h.steps >= STRONG ? "strong" : ""} />
+                <i className={isStrong(h.steps) ? "strong" : ""} />
                 <b>{times(h.steps)}</b>
               </span>
             </li>

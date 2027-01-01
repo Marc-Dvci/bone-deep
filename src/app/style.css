@@ -186,6 +186,11 @@ main {
   padding-top: var(--space-2);
 }
 
+/* Said before the headline, which speaks to the lifter. */
+.example {
+  margin-bottom: calc(-1 * var(--space-4));
+}
+
 /* The film */
 .film {
   position: relative;
@@ -579,7 +584,7 @@ main {
     position: static;
   }
   .film {
-    height: 66vh;
+    height: 56vh;
     min-height: 24rem;
   }
   .bones-head {

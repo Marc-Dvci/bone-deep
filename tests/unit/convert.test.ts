@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import exercises from "../../data/exercises.json";
-import { carried, cycles, toSession } from "../../src/core/convert";
+import { carried, cycles, gait, toSession } from "../../src/core/convert";
 import { classify, type Exercise } from "../../src/core/families";
 
 describe("naming the load of an exercise", () => {
@@ -18,7 +18,11 @@ describe("naming the load of an exercise", () => {
     ["Overhead Press (Barbell)", "press_standing"],
     ["Bench Dip", "dip"],
     ["Jump Rope", "hop"],
-    ["Burpee Over the Bar", "jump"],
+    ["Burpee Over the Bar", "hop"],
+    ["Jumping Jack", "hop"],
+    ["Sled Push", "none"],
+    ["HIIT", "none"],
+    ["Treadmill", "run"],
     ["Cycling", "none"],
     ["Bicep Curl (Cable)", "light"],
     ["my garage deadlift", "deadlift"],
@@ -53,6 +57,17 @@ describe("reading a set", () => {
     expect(cycles("stairs", { duration_seconds: 60 })).toBe(30);
     expect(cycles("push_up", { duration_seconds: 45 })).toBe(1);
     expect(cycles("squat", {})).toBe(0);
+  });
+  it("calls a run a run from 7 km an hour, and a treadmill without a distance a walk", () => {
+    const pace = (title: string, kmh?: number) =>
+      gait(classify(title), { duration_seconds: 1800, ...(kmh ? { distance_meters: kmh * 500 } : {}) });
+    expect([pace("Running", 10), pace("Treadmill", 9), pace("Running")]).toEqual(["run", "run", "run"]);
+    expect([pace("Treadmill", 5), pace("Running", 6), pace("Treadmill")]).toEqual(["walk", "walk", "walk"]);
+    expect(gait(classify("Squat (Barbell)"), { reps: 5 })).toBe("squat");
+  });
+  it("takes one dumbbell weight above 50 kg for the two together", () => {
+    expect(carried(classify("Lunge (Dumbbell)"), { weight_kg: 50 })).toBe(100);
+    expect(carried(classify("Lunge (Dumbbell)"), { weight_kg: 60 })).toBe(60);
   });
   it("adds both dumbbells and ignores a weight that helps", () => {
     expect(carried(classify("Lunge (Dumbbell)"), { weight_kg: 20 })).toBe(40);

@@ -1,6 +1,6 @@
 import { ONE_DUMBBELL, type NamedSession, type NamedSet } from "./convert";
 import { WINDOW_DAYS } from "./reading";
-import { DAY, steps, STRONG } from "./score";
+import { DAY, isStrong, steps } from "./score";
 import type { ScoreModel, Site } from "./types";
 
 /** Days of training that show what a lifter can do today. */
@@ -127,10 +127,19 @@ export function oneChange(
   if (recent.length === 0) return undefined;
   const force = (lift: Lift) => steps(model, lift, site, bodyWeightKg);
   const hardest = (lifts: Known[]) =>
-    lifts.filter((lift) => force(lift) >= STRONG).sort((a, b) => force(b) - force(a))[0];
-  const mine = hardest(knownLifts(past, now - RECENT_DAYS * DAY, now));
-  const old = mine ? undefined : hardest(knownLifts(past, now - YEAR_DAYS * DAY, now - RECENT_DAYS * DAY, true));
-  const lift = mine ?? old ?? starter;
+    lifts.filter((lift) => isStrong(force(lift))).sort((a, b) => force(b) - force(a))[0];
+  const isRun = (l: Known) => l.seconds !== undefined || l.meters !== undefined;
+  const recently = knownLifts(past, now - RECENT_DAYS * DAY, now);
+  const year = knownLifts(past, now - YEAR_DAYS * DAY, now - RECENT_DAYS * DAY, true);
+  // In the gym, a lift comes before a run.
+  const choices: [Advice["from"], Known | undefined][] = [
+    ["recent", hardest(recently.filter((l) => !isRun(l)))],
+    ["old", hardest(year.filter((l) => !isRun(l)))],
+    ["recent", hardest(recently.filter(isRun))],
+    ["old", hardest(year.filter(isRun))],
+  ];
+  const [from, known] = choices.find(([, l]) => l) ?? ["new", undefined];
+  const lift: Lift | undefined = known ?? starter;
   if (!lift) return undefined;
   const homes = new Set(past.filter((s) => s.sets.some((x) => x.template === lift.template)).map((s) => s.title));
   // Without a home, it joins the latest workout that already loads this bone a little.
@@ -141,7 +150,7 @@ export function oneChange(
     lift,
     workout,
     steps: force(lift),
-    from: mine ? "recent" : old ? "old" : "new",
-    ...(old ? { last: old.last } : {}),
+    from,
+    ...(from === "old" && known ? { last: known.last } : {}),
   };
 }

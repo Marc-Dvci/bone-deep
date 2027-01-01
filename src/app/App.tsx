@@ -97,6 +97,7 @@ export function App() {
             <BodyWeight log={log} onSet={setBody} />
           ) : (
             <>
+              {!log.mine && <p className="quiet example">The log of an example lifter</p>}
               <h1 aria-live="polite">
                 {reads
                   ? `Reading your history, ${Math.round((log.progress ?? 0) * 100)}%`

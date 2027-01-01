@@ -1,5 +1,5 @@
 import type { NamedSession, NamedSet } from "./convert";
-import { DAY, steps, STRONG } from "./score";
+import { DAY, isStrong, steps } from "./score";
 import { SITES, type ScoreModel, type Site } from "./types";
 
 export const WINDOW_DAYS = 28;
@@ -44,7 +44,7 @@ export function read(model: ScoreModel, sessions: NamedSession[], bodyWeightKg: 
       if (!recent && strong && s.start <= strong.start) continue;
       for (const h of hits(model, s, site, bodyWeightKg)) {
         if (
-          h.steps >= STRONG &&
+          isStrong(h.steps) &&
           (!strong || h.start > strong.start || (h.start === strong.start && h.steps > strong.steps))
         )
           strong = h;

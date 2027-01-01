@@ -13,17 +13,14 @@ export interface Exercise {
 
 /** Load family by exercise name. The first rule that matches wins; anything else is "light". */
 const RULES: readonly (readonly [string, RegExp])[] = [
-  [
-    "jump",
-    /box jump|frog jumps|jump squat|jumping lunge|burpee|broad jump|jumping jack|depth jump|drop jump|pogo|\bhops?\b/,
-  ],
-  ["hop", /jump rope|skipping/],
-  ["run", /^running|sprint|treadmill|hiit|aerobics|jogging/],
-  ["walk", /^walking$|hiking|sled/],
+  ["jump", /box jump|frog jumps|jump squat|jumping lunge|broad jump|depth jump|drop jump|pogo|\bhops?\b/],
+  ["hop", /jump rope|skipping|burpee|jumping jack/],
+  ["run", /^running|sprint|treadmill|jogging/],
+  ["walk", /^walking$|hiking/],
   ["stairs", /stair/],
   [
     "none",
-    /^(cycling|spinning|recumbent bike|air bike|elliptical|swimming|ski erg|skiing|snowboarding|skating|climbing|boxing|battle ropes|stretching|warm up|yoga|pilates|downward dog)/,
+    /sled|hiit|aerobics|^(cycling|spinning|recumbent bike|air bike|elliptical|swimming|ski erg|skiing|snowboarding|skating|climbing|boxing|battle ropes|stretching|warm up|yoga|pilates|downward dog)/,
   ],
   ["rowing", /rowing machine/],
   ["olympic", /clean|snatch|high pull|split jerk|press under|jump shrug/],

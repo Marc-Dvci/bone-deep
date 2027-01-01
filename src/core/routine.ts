@@ -63,7 +63,7 @@ export function withLift(routine: HevyRoutine, lift: Lift): HevyRoutine {
     title: lift.title,
     exercise_template_id: lift.template,
     superset_id: null,
-    rest_seconds: old?.rest_seconds ?? REST_SECONDS,
+    rest_seconds: old?.rest_seconds ?? (lift.seconds || lift.meters ? null : REST_SECONDS),
     sets: [
       ...(old?.sets.filter((s) => s.type === "warmup") ?? []),
       ...(lift.seconds || lift.meters

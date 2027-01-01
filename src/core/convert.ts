@@ -37,6 +37,17 @@ export function cycles(family: string, set: HevySet): number {
 /** Hevy asks for one dumbbell. Above this many kilograms, the lifter has written down the two together. */
 export const ONE_DUMBBELL = 50;
 
+/** Slower than this, in metres a second, feet leave the ground one at a time: 7 km an hour. */
+const RUNNING = 7 / 3.6;
+
+/** What a run or a treadmill really was. A treadmill without a distance may well have been a walk, so it counts as one. */
+export function gait(exercise: Exercise, set: HevySet): string {
+  if (exercise.family !== "run") return exercise.family;
+  const { distance_meters: metres, duration_seconds: seconds } = set;
+  if (metres && seconds) return metres / seconds < RUNNING ? "walk" : "run";
+  return /treadmill/i.test(exercise.title) ? "walk" : "run";
+}
+
 /** Weight on the body in kilograms: both dumbbells, and nothing for a weight that helps. */
 export function carried(exercise: Exercise, set: HevySet, together = false): number {
   if (exercise.assisted) return 0;
@@ -68,10 +79,10 @@ export function toSession(workout: HevyWorkout, find: (template: string, title: 
     return e.sets.map((s) => ({
       title: e.title,
       template: e.exercise_template_id,
-      family: exercise.family,
+      family: gait(exercise, s),
       weightKg: carried(exercise, s, together),
       loggedKg: Math.max(0, s.weight_kg ?? 0),
-      reps: cycles(exercise.family, s),
+      reps: cycles(gait(exercise, s), s),
       warmup: s.type === "warmup",
       ...(s.duration_seconds ? { seconds: s.duration_seconds } : {}),
       ...(s.distance_meters ? { meters: s.distance_meters } : {}),

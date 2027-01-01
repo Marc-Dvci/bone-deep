@@ -60,7 +60,7 @@ export function Strip({ skeleton, readings, chosen, onChoose }: Props) {
               {month}
               <span className={showsYear ? undefined : "unseen"}>
                 {" "}
-                {showsYear ? String(d.getFullYear()).slice(2) : d.getFullYear()}
+                {showsYear ? `’${String(d.getFullYear()).slice(2)}` : d.getFullYear()}
               </span>
             </span>
           </button>
