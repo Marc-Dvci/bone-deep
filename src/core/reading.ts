@@ -71,9 +71,15 @@ export function monthEnds(sessions: NamedSession[], now: number, limit = 24): nu
 }
 
 export type Headline =
-  { kind: "empty" } | { kind: "all" } | { kind: "never"; site: Site } | { kind: "since"; site: Site; start: number };
+  | { kind: "empty" }
+  | { kind: "all"; shins: boolean }
+  | { kind: "never"; site: Site }
+  | { kind: "since"; site: Site; start: number };
 
-/** The order in which a quiet bone is worth saying first: a broken hip costs the most, then the spine. */
+/**
+ * The order in which a quiet bone is worth saying first: a broken hip costs the most, then the spine. Lifting hardly ever takes the shins to twice a step, so
+ * they come up only for someone who used to get them there.
+ */
 const FIRST: readonly Site[] = ["hip", "spine", "shin"];
 const QUIET_DAYS = 14;
 
@@ -82,15 +88,19 @@ export function headline(reading: Reading, sessions: NamedSession[]): Headline {
   if (!sessions.some((s) => s.start <= reading.end)) return { kind: "empty" };
   for (const site of FIRST) {
     const { strong } = reading.sites[site];
-    if (!strong) return { kind: "never", site };
+    if (!strong) {
+      if (site === "shin") continue;
+      return { kind: "never", site };
+    }
     if (reading.end - strong.start >= QUIET_DAYS * DAY) return { kind: "since", site, start: strong.start };
   }
-  return { kind: "all" };
+  const shins = reading.sites.shin.strong;
+  return { kind: "all", shins: !!shins && reading.end - shins.start < QUIET_DAYS * DAY };
 }
 
-/** Force that leaves a bone fully white on the film, in walking steps. */
-export const WHITE = 4;
-/** Brightness on the film: a bone stays grey up to one walking step and is fully white at four. */
-export const brightness = (n: number): number => Math.sqrt(Math.min(1, Math.max(0, (n - 1) / (WHITE - 1))));
+/** Force that leaves a bone fully white on the film, in walking steps. In nine published logs out of ten the spine stays near or below it, so that a heavier month still shows. */
+export const WHITE = 8;
+/** Brightness on the film: a bone stays grey up to one walking step and is fully white at eight. The curve keeps the hips, at two or three, easy to see. */
+export const brightness = (n: number): number => Math.min(1, Math.max(0, (n - 1) / (WHITE - 1))) ** (1 / 3);
 
 export const levels = (reading: Reading): number[] => SITES.map((s) => brightness(reading.sites[s].best?.steps ?? 0));

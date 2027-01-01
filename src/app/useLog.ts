@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import exercises from "../../data/exercises.json";
 import { toSession, type HevyWorkout, type NamedSession } from "../core/convert";
-import { classify, type Exercise } from "../core/families";
+import { classify, classifyOwn, type Exercise } from "../core/families";
 import { EXAMPLE_BODY_KG, exampleLog } from "../example/log";
 import * as hevy from "../hevy/client";
 import { forget, keepBody, keepLog, lastUser, readBody, readLog } from "./keep";
@@ -22,7 +22,7 @@ export interface Log {
 }
 
 interface Saved {
-  version: 2;
+  version: 3;
   username: string;
   synced: number;
   unit: Unit;
@@ -59,15 +59,16 @@ export function useLog() {
     const { username } = account;
     const base = { mine: true, signIn: true, username, bodyKg: readBody() };
     const saved = await readLog<Saved>();
-    const usable = saved?.version === 2 && saved.username === username ? saved : undefined;
+    const usable = saved?.version === 3 && saved.username === username ? saved : undefined;
     const synced = Date.now();
     const byId = new Map((usable?.sessions ?? []).map((s) => [s.id, s]));
     const now = () => [...byId.values()].sort((a, b) => b.start - a.start);
     setLog({ ...base, unit: usable?.unit ?? "kg", sessions: usable?.sessions ?? [], progress: usable ? undefined : 0 });
     try {
       const [own, unit] = await Promise.all([hevy.customExercises(), hevy.weightUnit()]);
-      const custom = new Map(own.map((t) => [t.id, classify(t.title, t.equipment)]));
-      const convert = (w: HevyWorkout) => toSession(w, (id, title) => known[id] ?? custom.get(id) ?? classify(title));
+      const custom = new Map(own.map((t) => [t.id, classifyOwn(t.title, t.equipment, t.primary_muscle_group)]));
+      const convert = (w: HevyWorkout) =>
+        toSession(w, (id, title) => known[id] ?? custom.get(id) ?? classifyOwn(title));
       if (usable) {
         const { updated, deleted } = await hevy.changes(usable.synced);
         for (const w of updated) byId.set(w.id, convert(w));
@@ -77,12 +78,16 @@ export function useLog() {
         await hevy.workouts((list, done, of) => {
           for (const w of list) byId.set(w.id, convert(w));
           const draw = Date.now() - drawn > REDRAW;
-          if (draw) drawn = Date.now();
+          if (draw) {
+            // The pause starts once this drawing is on the screen, so that a slow machine isn't asked for the next one before.
+            drawn = Infinity;
+            requestAnimationFrame(() => setTimeout(() => (drawn = Date.now())));
+          }
           setLog((l) => ({ ...l, unit, progress: done / Math.max(1, of), ...(draw ? { sessions: now() } : {}) }));
         });
       }
       const sessions = now();
-      await keepLog(username, { version: 2, username, synced, unit, sessions } satisfies Saved);
+      await keepLog(username, { version: 3, username, synced, unit, sessions } satisfies Saved);
       setLog((l) => ({ ...l, unit, sessions, progress: undefined }));
     } catch {
       setLog((l) => ({ ...l, sessions: now(), progress: undefined, failed: true }));

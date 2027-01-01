@@ -14,7 +14,8 @@ Every gym app colours in your muscles. The bones underneath feel your training t
 [14 to 25% less than walking](https://pubmed.ncbi.nlm.nih.gov/35402408/) does, as seven people with force sensors in an artificial hip have shown. A bent-over row
 hardly looks like a leg exercise, and yet with 40 kg on the bar, the [lever model](https://bone-deep.pages.dev/method#levers) puts it above walking.
 
-Connect Hevy and you get an X-ray of a skeleton, lit by your own sets. It says in one sentence which bone has gone quiet, and which of your own lifts would wake it up.
+Connect Hevy and you get an X-ray of a skeleton, lit by your own sets at the lower spine, the hips and the shins. One sentence says what the weight on the bar doesn't: that your 80 kg row loads your hips more than your 200 kg leg press, or
+that your hips haven't had a strong set for six weeks, and which of your own lifts would change that.
 
 ![The hips opened in place: the X-ray moves closer, and each lift shows its force next to walking with a link to its source](docs/images/hips.png)
 
@@ -25,7 +26,7 @@ Connect Hevy and you get an X-ray of a skeleton, lit by your own sets. It says i
 | Clear presentation | One sentence, one picture, one change. A row opens in place and ranks your lifts for that bone |
 | Accurate use of training data | Every lift links to the study or the model behind its number, and [`docs/METHOD.md`](docs/METHOD.md) lists them all. [`data/model.json`](data/model.json) holds the numbers |
 | Thoughtful design | [`film.ts`](src/film/film.ts) adds up the thickness of bone along each ray, as an X-ray does |
-| Something hard to see before | The same log read by bone instead of muscle, month by month |
+| Something hard to see before | The same log read by bone instead of muscle, with the highest force of each month on each bone, and the lighter lift that does more than a heavier one ([`surprise.ts`](src/core/surprise.ts)) |
 
 To try it with your own account, open [bone-deep.pages.dev](https://bone-deep.pages.dev), press **Connect Hevy** and type your body weight. The latest workouts appear at once and the
 older ones follow. The page also opens on an example log, without an account.
@@ -35,17 +36,17 @@ older ones follow. The page also opens on an example log, without an account.
 1. The server signs you in with Hevy and passes your requests on. It stores nothing: the sign-in lives in an encrypted cookie in your browser.
 2. Your browser reads the workouts, newest first, and keeps them on your device. The next visit only asks Hevy for what changed.
 3. Each set becomes a force on the lower spine, the hips and the shins, next to the force of walking ([`src/core`](src/core)).
-4. The picture lights each bone by the highest force of the last 28 days, and the strip below holds one small film for each of the last 24 months.
+4. The picture lights each bone by the highest force of the last 28 days. Below it, each of the last 24 months has a small film and a bar for each bone, dark when the month held a strong set.
 5. For the first bone without a strong set in two weeks, Bone Deep looks through your own lifts and picks the one that loads it hardest, at a weight your log
-   supports. A runner gets a run. Then come the lifts of the past year, at 80% of their weight, and a jump for a log where nothing is enough. It places the exercise in the workout where you used to do it, or else in the latest
-   one that already works that bone. One press shows the new routine, and a second one saves it to Hevy. It starts from your
+   supports. Then come the lifts of the past year, at 80% of their weight, a lift that is nearly heavy enough, with the weight to work up to, a run for a runner, and a jump for a log where nothing comes near. It places the exercise in the
+   workout where you used to do it, in the latest one that already works that bone, or in a routine of its own. One press shows the new routine, and a second one saves it to Hevy. It starts from your
    routine of that name or, if you log without routines, from your last workout. What you had stays as it was.
 
 | Hevy API | What it does here |
 |---|---|
 | OAuth | Connects the account, with read access to workouts and exercises, and permission to add a routine |
 | `GET /v1/workouts`, `/v1/workouts/events` | The whole history once, then only the changes |
-| `GET /v1/exercise_templates` | Recognises the exercises you made yourself |
+| `GET /v1/exercise_templates` | Recognises the exercises you made yourself, by their name in six languages or by their muscle and equipment |
 | `GET /v1/user/info` | Shows weights in your unit |
 | `GET /v1/routines`, `POST /v1/routines` | Shows and saves the new routine |
 
@@ -70,11 +71,11 @@ npm start              # http://localhost:8787
 
 | Kind | Tests | What they cover |
 |---|---|---|
-| Unit | 75 | Forces against published studies, the reading, the advice, the routine, the words |
+| Unit | 103 | Forces against published studies, the reading, the advice, the routine, the words |
 | Integration | 19 | Sign-in, the encrypted session, the short list of Hevy calls the server passes on |
-| Browser | 22 | The built page at five sizes and in distant time zones, a ten-year history, the routine, axe-core accessibility rules |
+| Browser | 24 | The built page at five sizes and in distant time zones, a ten-year history, the months, the routine, axe-core accessibility rules |
 
-`npm test` runs the first two in a new random order, with 100% of the lines and 94% of the branches of `src/core` covered. `npm run test:e2e` runs the third.
+`npm test` runs the first two in a new random order, with 99% of the lines and 95% of the branches of `src/core` covered. `npm run test:e2e` runs the third.
 
 ## Layout
 

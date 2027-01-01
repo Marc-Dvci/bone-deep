@@ -138,4 +138,36 @@ describe("the one change", () => {
     const log = [day(5, "Legs", set("jump", 0, 20), set("jump", 0, 8))];
     expect(oneChange(jumps, log, "hip", 80, NOW)?.lift).toMatchObject({ family: "jump", reps: 10, loggedKg: 0 });
   });
+  it("asks for a little more on a lift that is nearly heavy enough", () => {
+    // At 80 kg of body weight, a hinge is strong for the hip from 32 kg.
+    const log = [day(2, "Legs", set("hinge", 30, 8))];
+    expect(change(log)).toMatchObject({
+      from: "more",
+      workout: "Legs",
+      goal: 32.5,
+      lift: { family: "hinge", loggedKg: 30 },
+    });
+    expect(change(log)!.steps).toBeGreaterThan(1.95);
+    expect(change([day(2, "Legs", set("hinge", 20, 8))])).toBeUndefined();
+  });
+  it("asks for tens on a calf raise, and never for heavy leg extensions", () => {
+    const calves = { ...model, loads: { ...model.loads, calf_raise: { hip: { body: 4, external: 2 } } } };
+    const log = [day(2, "Legs", set("calf_raise", 100, 10), set("leg_extension", 300, 5))];
+    expect(oneChange(calves, log, "hip", 80, NOW)?.lift).toMatchObject({
+      family: "calf_raise",
+      reps: 10,
+      loggedKg: 95,
+    });
+  });
+  it("gives a run or a jump a day of its own when no workout reaches the bone", () => {
+    const starter: Lift = { template: "jump", title: "Box Jump", family: "squat", reps: 5, loggedKg: 0, weightKg: 0 };
+    const a = change([day(1, "Chest", set("bench", 60)), day(3, "Arms", set("curl", 20))], starter);
+    expect(a).toMatchObject({ from: "new", workout: "" });
+    expect(a?.session).toBeUndefined();
+  });
+  it("means the workout that holds the lift, when several have the same name", () => {
+    const title = "Evening workout";
+    const log = [day(1, title, set("bench", 60)), day(3, title, set("hinge", 80)), day(5, title, set("curl", 20))];
+    expect(change(log)).toMatchObject({ workout: title, session: `${title}3` });
+  });
 });

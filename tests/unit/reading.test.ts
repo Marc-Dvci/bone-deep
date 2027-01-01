@@ -65,24 +65,26 @@ describe("a reading", () => {
 
 describe("the sentence at the top", () => {
   const says = (...log: NamedSession[]) => headline(at(log), log);
-  it("starts with the hips, then the spine, then the shins", () => {
+  it("starts with the hips, then the spine, and leaves out shins that no lift ever reached", () => {
     expect(says()).toEqual({ kind: "empty" });
     expect(says(day(2, set("row", 80)))).toEqual({ kind: "never", site: "hip" });
     expect(says(day(2, set("jump", 0)))).toEqual({ kind: "never", site: "spine" });
-    expect(says(day(2, set("squat", 80)))).toEqual({ kind: "never", site: "shin" });
-    expect(says(day(2, set("squat", 80), set("jump", 0)))).toEqual({ kind: "all" });
+    expect(says(day(2, set("squat", 80)))).toEqual({ kind: "all", shins: false });
+    expect(says(day(2, set("squat", 80), set("jump", 0)))).toEqual({ kind: "all", shins: true });
+    expect(says(day(2, set("squat", 80)), day(20, set("jump", 0)))).toMatchObject({ kind: "since", site: "shin" });
   });
   it("speaks up after two weeks without a strong set, not before", () => {
     const strong = (ago: number) => [day(ago, set("squat", 80), set("jump", 0)), day(1, set("row", 20))];
     expect(says(...strong(14))).toEqual({ kind: "since", site: "hip", start: NOW - 14 * DAY });
-    expect(says(...strong(13))).toEqual({ kind: "all" });
+    expect(says(...strong(13))).toEqual({ kind: "all", shins: true });
   });
 });
 
 describe("the film", () => {
-  it("leaves a bone grey up to a walking step and white from four", () => {
-    expect([0, 1, 1.75, 4, 9].map(brightness)).toEqual([0, 0, 0.5, 1, 1]);
-    expect(levels(at([day(1, set("squat", 80))]))).toEqual([1, brightness(3), 0]);
+  it("leaves a bone grey up to a walking step and white from eight", () => {
+    expect([0, 1, 8, 12].map(brightness)).toEqual([0, 0, 1, 1]);
+    expect(brightness(1.875)).toBeCloseTo(0.5);
+    expect(levels(at([day(1, set("squat", 80))]))).toEqual([brightness(4), brightness(3), 0]);
   });
   it("has one frame a month, from the first workout to today", () => {
     const ends = monthEnds([day(70, set("squat", 80))], NOW);

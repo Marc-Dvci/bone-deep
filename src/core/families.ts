@@ -9,6 +9,8 @@ export interface Exercise {
   oneLeg?: true;
   /** The logged weight is help, not load. */
   assisted?: true;
+  /** Worked out from the muscle and the equipment, because the name says nothing. */
+  guess?: true;
 }
 
 /** Load family by exercise name. The first rule that matches wins; anything else is "light". */
@@ -70,6 +72,55 @@ const RULES: readonly (readonly [string, RegExp])[] = [
 const ONE_HAND =
   /single arm|one arm|goblet|sumo|pullover|snatch|side bend|suitcase|hip thrust|glute bridge|frog pumps|triceps extension|kickback|dumbbell row|bent over row \(dumbbell\)|swing|wide-elbow/;
 const ONE_LEG = /lunge|split squat|step ?-?up|pistol|curtsy|single leg|one leg/;
+
+/** What lifters call these in French, Spanish, Portuguese, Italian and German, for the exercises they name themselves. The first match wins. */
+const ABROAD: readonly (readonly [RegExp, string])[] = [
+  [/soulevé de terre|peso muerto|levantamento terra|stacco|kreuzheben/, "deadlift"],
+  [/presse à cuisses|prensa|pressa|beinpresse/, "leg press"],
+  [/(búlgar|bulgar|bulgár)/, "split squat"],
+  [/fentes?\b|zancada|estocada|afundo|affond|ausfallschritt/, "lunge"],
+  [/hanches|cadera|pélvic|pelvic|bassin|hüftheben/, "hip thrust"],
+  [/sentadilla|agachamento|kniebeuge/, "squat"],
+  [/développé militaire|press militar|desenvolvimento|lento avanti|schulterdrücken/, "overhead press"],
+  [/mollet|gemelo|pantorrilla|panturrilha|polpacc|wadenheben/, "calf raise"],
+  [/extensions? (de |des |aux )?jambes|extensión de (cuádriceps|piernas)|extensora|beinstrecker/, "leg extension"],
+  [/ischio|femoral|flexora|beinbeuger/, "leg curl"],
+  [/extensions? lombaires|lombaires|hiperextens|rückenstrecker/, "back extension"],
+  [/tirage horizontal|\bremo\b|remada|rematore|rudern|rowing/, "row"],
+  [/corde à sauter|\bcomba\b|saltar la cuerda|pular corda|seilspringen/, "jump rope"],
+  [/sauts? sur|salto al caj|salto na caixa|kastensprung/, "box jump"],
+  [/course à pied|\bcorrer\b|carrera|corrida|\bcorsa\b|\blaufen\b|joggen/, "running"],
+];
+const ROMANIAN = /roumain|rumano|romeno|rumeno|rumänisch|jambes tendues|piernas rígidas/;
+const SEATED = /assis|sentad|seduto|sitzend|machine|máquina|macchina|maschine|poulie|polea|polia|cavo|kabel/;
+
+/** A title in English as far as the table goes, or as it was. */
+function english(t: string): string {
+  const word = ABROAD.find(([pattern]) => pattern.test(t))?.[1];
+  if (!word) return t;
+  if (word === "deadlift" && ROMANIAN.test(t)) return "romanian deadlift";
+  if (word === "row" && (SEATED.test(t) || /horizontal/.test(t))) return "seated row";
+  return word;
+}
+
+/** Without a name to go by, the muscle and the equipment leave few lifts to choose from. The lighter one for the bones wins. */
+const GUESS: Record<string, Record<string, string>> = {
+  quadriceps: { barbell: "squat", machine: "leg_press", dumbbell: "front_squat", kettlebell: "front_squat" },
+  hamstrings: { barbell: "good_morning", dumbbell: "good_morning", machine: "leg_curl" },
+  glutes: { barbell: "hip_thrust", machine: "hip_thrust" },
+  lower_back: { barbell: "deadlift", dumbbell: "deadlift", machine: "back_extension", none: "back_extension" },
+  upper_back: { barbell: "row", machine: "row_supported", dumbbell: "row_supported" },
+  calves: { barbell: "calf_raise", machine: "calf_raise", dumbbell: "calf_raise", none: "calf_raise" },
+  shoulders: { barbell: "press_standing" },
+};
+
+/** An exercise that the lifter made, by its name in any of six languages, or else by what Hevy knows about it. */
+export function classifyOwn(title: string, equipment = "none", muscle = ""): Exercise {
+  const named = { ...classify(english(title.toLowerCase()), equipment), title };
+  if (named.family !== "light") return named;
+  const family = GUESS[muscle]?.[equipment];
+  return family ? { ...named, family, guess: true } : named;
+}
 
 export function classify(title: string, equipment?: string): Exercise {
   const t = title.toLowerCase();

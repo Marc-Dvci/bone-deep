@@ -12,7 +12,8 @@ describe("the words on the page", () => {
     expect(sentence({ kind: "never", site: "spine" }, 0)).toBe(
       "Your lower spine hasn't had one strong set in this log.",
     );
-    expect(sentence({ kind: "all" }, 0)).toContain("have all had a strong set");
+    expect(sentence({ kind: "all", shins: true }, 0)).toContain("Your spine, hips and shins have all had a strong set");
+    expect(sentence({ kind: "all", shins: false }, 0)).toContain("Your spine and hips have both had a strong set");
     expect(sentence({ kind: "empty" }, 0)).toContain("No workouts yet");
   });
   it("speak of a past month in the past, because later sets don't count there", () => {
@@ -20,7 +21,7 @@ describe("the words on the page", () => {
     expect(sentence({ kind: "since", site: "spine", start: 0 }, 21 * DAY, true)).toBe(
       "Your lower spine hadn't had a strong set for three weeks.",
     );
-    expect(sentence({ kind: "all" }, 0, true)).toContain("had all had a strong set");
+    expect(sentence({ kind: "all", shins: true }, 0, true)).toContain("had all had a strong set in those two weeks");
   });
   it("count time the way people do", () => {
     expect([0.5, 1.2, 9, 15, 100].map((d) => ago(0, d * DAY))).toEqual([

@@ -14,6 +14,7 @@ export interface Template {
   id: string;
   title: string;
   equipment?: string;
+  primary_muscle_group?: string;
   is_custom?: boolean;
 }
 

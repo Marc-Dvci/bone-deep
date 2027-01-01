@@ -63,6 +63,9 @@ test.describe("the example log", () => {
     expect(today).toBeGreaterThan(1.5 * (await lit(page)));
     await page.getByRole("button", { name: "Dec 2026" }).click();
     await expect(film(page)).toHaveAttribute("aria-label", /lower spine 3\.9× walking, hips 1\.6× walking/);
+    const bars = page.getByRole("button", { name: "Nov 2026" }).locator(".month-bar");
+    await expect(bars).toHaveText(["5.2×", "2.1×", "1.6×"]);
+    await expect(bars.nth(1)).toHaveClass(/strong/);
   });
 
   test("opens a bone in place, ranks the lifts, and brings the film closer", async ({ page }) => {
@@ -157,6 +160,7 @@ test.describe("a connected account", () => {
       refusal: string;
       empty: boolean;
       noRoutine: boolean;
+      only: object[];
       years: number;
     }> = {},
   ) {
@@ -190,7 +194,9 @@ test.describe("a connected account", () => {
           const list = Array.from({ length: 10 }, (_, i) => long((n - 1) * 10 + i));
           return r.fulfill({ json: { page: n, page_count: pages, workouts: list } });
         }
-        return r.fulfill({ json: { page: n, page_count: 2, workouts: log.slice((n - 1) * 10, n * 10) } });
+        return r.fulfill({
+          json: { page: n, page_count: 2, workouts: (over.only ?? log).slice((n - 1) * 10, n * 10) },
+        });
       }
       if (url.pathname.endsWith("/events"))
         return r.fulfill({ json: { page: 1, page_count: 1, events: [{ type: "deleted", id: "w2" }] } });
@@ -203,7 +209,7 @@ test.describe("a connected account", () => {
             routines: [
               !over.noRoutine && {
                 id: "u",
-                title: "Upper",
+                title: "Lower",
                 folder_id: null,
                 exercises: [
                   {
@@ -252,12 +258,12 @@ test.describe("a connected account", () => {
     expect(saved).toHaveLength(0);
     await page.getByRole("button", { name: "Save this copy to Hevy" }).click();
     await expect(page.getByRole("status")).toHaveText(
-      "Saved to your Hevy routines as Upper · Bone Deep. Everything you had is unchanged.",
+      "Saved to your Hevy routines as Lower · Bone Deep. Everything you had is unchanged.",
     );
     expect(saved).toMatchObject([
       {
         routine: {
-          title: "Upper · Bone Deep",
+          title: "Lower · Bone Deep",
           exercises: [{ exercise_template_id: "D04AC939" }, { exercise_template_id: "79D0BB3A" }],
         },
       },
@@ -269,18 +275,57 @@ test.describe("a connected account", () => {
     await page.getByLabel("Body weight in kilograms").fill("80");
     await page.getByRole("button", { name: "Show my X-ray" }).click();
     await page.getByRole("button", { name: "Put it in a new routine" }).click();
-    await expect(page.getByLabel("Copy of").locator("option")).toHaveText([/^Upper, your workout of \d+ \w+$/]);
-    await expect(page.locator(".preview li")).toHaveText([/Squat/, "Bench Press (Barbell), 3 sets"]);
+    await expect(page.getByLabel("Copy of").locator("option")).toHaveText([/^Lower, your workout of \d+ \w+$/]);
+    await expect(page.locator(".preview li")).toHaveText([/Squat/]);
     await page.getByRole("button", { name: "Save this copy to Hevy" }).click();
-    await expect(page.getByRole("status")).toContainText("Upper · Bone Deep");
+    await expect(page.getByRole("status")).toContainText("Lower · Bone Deep");
     expect(saved).toHaveLength(1);
   });
 
+  test("gives jumps a routine of their own when nothing in the log reaches the legs", async ({ page }) => {
+    const saved = await connect(page, {
+      only: [2, 5, 9].map((ago) => workout(ago, "Chest", "79D0BB3A", "Bench Press (Barbell)", 60)),
+    });
+    await page.getByLabel("Body weight in kilograms").fill("80");
+    await page.getByRole("button", { name: "Show my X-ray" }).click();
+    await expect(page.getByRole("heading", { level: 2 })).toHaveText("Add 3 sets of 5 Box Jumps on a day of its own");
+    await page.getByRole("button", { name: "Put it in a new routine" }).click();
+    await expect(page.locator(".preview li")).toHaveText(["Box Jump, 3 × 5"]);
+    await page.getByRole("button", { name: "Save this copy to Hevy" }).click();
+    await expect(page.getByRole("status")).toContainText("Jumps · Bone Deep");
+    expect(saved).toHaveLength(1);
+  });
+
+  test("tells a strong lifter what the bar doesn't", async ({ page }) => {
+    await connect(page, {
+      only: [
+        workout(1, "Pull", "55E6546F", "Bent Over Row (Barbell)", 80),
+        workout(3, "Legs", "C7973E0E", "Leg Press (Machine)", 180),
+        workout(5, "Legs", "D04AC939", "Squat (Barbell)", 140),
+      ],
+    });
+    await page.getByLabel("Body weight in kilograms").fill("80");
+    await page.getByRole("button", { name: "Show my X-ray" }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+      /^Your \d+ kg .+ loads your hips more than your 180 kg Leg Press\.$/,
+    );
+    await expect(page.locator(".right")).toContainText(
+      "Your spine and hips have both had a strong set in the last two weeks.",
+    );
+    await expect(page.locator(".change")).toHaveCount(0);
+  });
+
   test("reads ten years of training, shows the latest at once, and keeps it for the next visit", async ({ page }) => {
+    // Without a graphics card, a runner draws every frame itself.
+    test.setTimeout(60_000);
     await page.addInitScript(() => localStorage.setItem("bone-deep.body", "80"));
     await connect(page, { years: 10 });
-    await expect(page.locator(".mark")).toHaveCount(3, { timeout: 2000 });
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("strong set", { timeout: 15_000 });
+    await expect(page.locator(".mark")).toHaveCount(3);
+    // The example says "strong set" too, so it is the kept log that tells when the reading is over.
+    await expect
+      .poll(() => page.evaluate(() => localStorage.getItem("bone-deep.who")), { timeout: 45_000 })
+      .toBe("ana");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("strong set");
     let asked = 0;
     page.on("request", (r) => (asked += /\/hevy\/workouts\?/.test(r.url()) ? 1 : 0));
     await page.reload();

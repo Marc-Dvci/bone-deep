@@ -1,19 +1,20 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { oneChange, type Lift } from "../core/advice";
 import { model } from "../core/model";
-import { headline, monthEnds, read } from "../core/reading";
+import { headline, monthEnds, read, WHITE } from "../core/reading";
+import { hardest, surprise } from "../core/surprise";
 import type { Site } from "../core/types";
 import { Bones } from "./Bones";
 import { Change } from "./Change";
 import { FilmView, useSkeleton } from "./FilmView";
 import { Strip } from "./Strip";
 import { useLog, type Log } from "./useLog";
-import { day, KG_PER_LB, sentence, weight } from "./words";
+import { day, hardestText, KG_PER_LB, sentence, surpriseText, times, weight } from "./words";
 
 /** For a log without a lift that loads the bone enough: jumps for the hips and shins, a light hinge for the spine. */
 const starter = (site: Site, bodyKg: number): Lift => {
   if (site !== "spine")
-    return { template: "56092DD1", title: "Box Jump", family: "jump", reps: 10, loggedKg: 0, weightKg: 0 };
+    return { template: "56092DD1", title: "Box Jump", family: "jump", reps: 5, loggedKg: 0, weightKg: 0 };
   const kg = Math.max(4, Math.round((bodyKg * 0.15) / 2) * 2);
   return {
     template: "72CFFAD5",
@@ -56,6 +57,9 @@ export function App() {
   const says = reading && headline(reading, sessions);
   const isToday = chosen === readings.length - 1;
   const quiet = says && "site" in says ? says.site : undefined;
+  const pair = reading && surprise(reading);
+  const top = reading && hardest(reading);
+  const shins = reading?.sites.shin.best?.steps ?? 0;
   const advice = useMemo(
     () => (isToday && quiet ? oneChange(model, sessions, quiet, bodyKg, now, starter(quiet, bodyKg)) : undefined),
     [isToday, quiet, sessions, bodyKg, now],
@@ -87,7 +91,7 @@ export function App() {
             <i />
             <span>1× walking</span>
             <span>Brighter means more force</span>
-            <span>4× or more</span>
+            <span>{WHITE}× or more</span>
           </div>
         </div>
         <div className="right">
@@ -97,12 +101,30 @@ export function App() {
             <BodyWeight log={log} onSet={setBody} />
           ) : (
             <>
-              {!log.mine && <p className="quiet example">The log of an example lifter</p>}
+              {!log.mine && (
+                <p className="quiet example">
+                  Bone Deep shows which of your Hevy lifts load your bones. This is an example lifter.
+                </p>
+              )}
               <h1 aria-live="polite">
                 {reads
                   ? `Reading your history, ${Math.round((log.progress ?? 0) * 100)}%`
-                  : sentence(says, reading.end, !isToday)}
+                  : says.kind === "all" && (pair || top)
+                    ? pair
+                      ? surpriseText(pair, log.unit, !isToday)
+                      : top && hardestText(top, log.unit, !isToday)
+                    : sentence(says, reading.end, !isToday)}
               </h1>
+              {says.kind === "all" && !reads && (pair || top) && (
+                <p>
+                  {pair &&
+                    `${times(pair.light.steps)} the force of walking, against ${times(pair.heavy.steps)}: what the bar weighs says little about what reaches the bone. `}
+                  {sentence(says, reading.end, !isToday)}
+                  {!says.shins &&
+                    shins > 0 &&
+                    ` Your shins got ${times(shins)} at most. Lifting seldom takes them to 2×, while a run or a jump does.`}
+                </p>
+              )}
               {notice && !log.mine && <p role="alert">{notice}</p>}
               {blank && !reads && (
                 <>
@@ -129,14 +151,18 @@ export function App() {
                   connected={log.mine}
                 />
               )}
+              {says.kind !== "all" && !blank && !reads && pair && (
+                <p className="also">{surpriseText(pair, log.unit, !isToday)}</p>
+              )}
               {!blank && (
                 <>
                   <Bones reading={reading} quiet={quiet} past={!isToday} unit={log.unit} open={site} onOpen={setSite} />
-                  <Strip skeleton={skeleton} readings={readings} chosen={chosen} onChoose={setPast} />
+                  <Strip skeleton={skeleton} readings={readings} chosen={chosen} onChoose={setPast} reads={reads} />
                   <p className="about">
                     1× is the force of one walking step on this bone, at {weight(bodyKg, log.unit)} of body weight. Bone
-                    answers to loads beyond what it meets every day, so a set counts as strong from 2×. The picture
-                    shows the estimated force of your sets, and only a scan shows bone density.
+                    answers to loads beyond what it meets every day, so a set counts as strong from 2×. The film scores
+                    the three places where studies have measured the force of lifts, so a bench press or a curl leaves
+                    it dark. It shows the estimated force of your sets, and only a scan shows bone density.
                   </p>
                 </>
               )}
@@ -147,6 +173,7 @@ export function App() {
       <footer>
         <a href="/method.html">How it is scored</a>
         <a href="/privacy.html">Privacy</a>
+        <a href="https://github.com/Marc-Dvci/bone-deep">Source code</a>
         <span>
           An independent companion for Hevy. Skeleton: BodyParts3D, © The Database Center for Life Science, CC BY 4.0
         </span>

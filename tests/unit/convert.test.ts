@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import exercises from "../../data/exercises.json";
 import { carried, cycles, gait, toSession } from "../../src/core/convert";
-import { classify, type Exercise } from "../../src/core/families";
+import { classify, type Exercise, classifyOwn } from "../../src/core/families";
 
 describe("naming the load of an exercise", () => {
   it.each([
@@ -96,5 +96,37 @@ describe("reading a set", () => {
     expect(s.sets).toEqual([
       { title: "Fentes", template: "X", family: "lunge", weightKg: 20, loggedKg: 10, reps: 8, warmup: true },
     ]);
+  });
+});
+
+describe("an exercise that the lifter made", () => {
+  it.each([
+    ["Presse à cuisses", "leg_press"],
+    ["Soulevé de terre", "deadlift"],
+    ["Soulevé de terre roumain", "good_morning"],
+    ["Fentes marchées", "lunge"],
+    ["Sentadilla", "squat"],
+    ["Sentadilla búlgara", "lunge"],
+    ["Peso muerto rumano", "good_morning"],
+    ["Prensa inclinada", "leg_press"],
+    ["Remo con barra", "row"],
+    ["Remo sentado en polea", "row_supported"],
+    ["Agachamento livre", "squat"],
+    ["Levantamento terra", "deadlift"],
+    ["Stacco rumeno", "good_morning"],
+    ["Kniebeuge", "squat"],
+    ["Kreuzheben", "deadlift"],
+    ["Wadenheben", "calf_raise"],
+    ["Développé couché", "light"],
+    ["Curl de bíceps", "light"],
+    ["My box squat", "squat"],
+  ])("%s is %s", (title, family) => {
+    expect(classifyOwn(title)).toMatchObject({ title, family });
+    expect(classifyOwn(title).guess).toBeUndefined();
+  });
+  it("is a guess from its muscle and equipment when its name says nothing", () => {
+    expect(classifyOwn("The red one", "machine", "quadriceps")).toMatchObject({ family: "leg_press", guess: true });
+    expect(classifyOwn("The red one", "machine", "chest")).toMatchObject({ family: "light" });
+    expect(classifyOwn("The red one", "machine", "chest").guess).toBeUndefined();
   });
 });

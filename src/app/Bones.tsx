@@ -78,7 +78,8 @@ function Lifts({ r, past, unit }: { r: SiteReading; past: boolean; unit: Unit })
                 {h.set.title}
                 <small>
                   {setText(h.set, unit)}
-                  {source && (
+                  {h.set.guess && ", my guess from its muscle and equipment"}
+                  {source && !h.set.guess && (
                     <>
                       {", "}
                       <a href={source.url} title={source.text}>

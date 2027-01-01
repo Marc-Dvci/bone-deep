@@ -556,6 +556,48 @@ main {
   outline: 3px solid var(--press);
   outline-offset: 1px;
 }
+/* Under each film, a bar for each bone. Each bone has its own scale, and the names stand beside the row. */
+.months {
+  --bar: 2.25rem;
+  --row: calc(var(--bar) + 1.5rem);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-3);
+}
+.months-names {
+  display: grid;
+  grid-auto-rows: var(--row);
+  align-content: end;
+  align-items: end;
+  padding-bottom: var(--space-1);
+  font-size: var(--text-small);
+  line-height: 1.2;
+}
+.months-names small {
+  order: -1;
+  font-size: inherit;
+  color: var(--muted);
+}
+.month-bar {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  height: var(--row);
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+.month-bar i {
+  flex: none;
+  max-height: var(--bar);
+  border-radius: 3px 3px 0 0;
+  background: #90a4b2;
+}
+.month-bar.strong i {
+  background: var(--ink);
+}
+.asks,
 .about {
   max-width: 44rem;
   font-size: var(--text-small);

@@ -18,16 +18,21 @@ The coefficients of 28 kinds of exercise are in [`data/model.json`](../data/mode
 | `near` | Taken from the closest activity that was studied | The shins in a lunge, from walking down stairs with a sensor in the knee[^2] |
 | `lever` | Calculated from the levers of the body | The spine in a deadlift |
 
+The figures for the shins come from the knee, where the shin bone begins: sensors inside an artificial knee for walking, stairs and lunges, and models of the knee for squats, leg presses and running. Arms, shoulders and wrists are left out, because no study gives
+the force of gym lifts there.
+
 Hevy's 452 built-in exercises are mapped to these kinds by their ID, so the app works in every language of Hevy. Exercises a lifter made themselves are recognised by
-name. Two dumbbells count twice, and help from an assisted machine doesn't count as load. Warm-up sets count, because a bone feels the weight whatever the set is called.
+their name in English, French, Spanish, Portuguese, Italian or German, or else guessed from their muscle and equipment, and the page marks a guess. Two dumbbells count twice, and help from an assisted machine doesn't count as load. Warm-up sets count, because a bone feels the weight whatever the set is called.
 
 Each repetition is read at its peak, so a set of five and a set of fifteen at one weight give the same number.
 
 ## What to say first, and what to propose
 
-When several bones have gone two weeks without a strong set, the hips come first, then the spine, then the shins, because a broken hip costs the most. The lift proposed is the
-one, among the lifter's own of the last four months, that loads that bone hardest. Its weight is 95% of what the best recent set says for five repetitions, and never above the heaviest weight already
-lifted.
+When several bones have gone two weeks without a strong set, the hips come first, then the spine, because a broken hip costs the most. Lifting seldom takes the shins to 2×, so they only come up for someone who used to run or jump. The
+lift proposed is the one, among the lifter's own of the last four months, that loads that bone hardest. Its weight is 95% of what the best recent set says for five repetitions, and never above the heaviest weight already
+lifted. Then come the lifts of the past year at 80% of their weight, a lift that needs at most a quarter more weight, a run, and last a jump.
+
+When no bone is quiet, the page opens on two lifts of the last 28 days where the lighter one loads a bone more than the heavier one. They have to differ by a quarter in weight and by 15% in force, and a guessed exercise never counts.
 
 ## The levers
 

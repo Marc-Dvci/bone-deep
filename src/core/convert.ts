@@ -63,6 +63,8 @@ export interface NamedSet extends LoadedSet {
   /** Weight as it was logged, in kilograms. */
   loggedKg: number;
   warmup: boolean;
+  /** What it loads is a guess. */
+  guess?: true;
   /** How long and how far, for a run. */
   seconds?: number;
   meters?: number;
@@ -84,6 +86,7 @@ export function toSession(workout: HevyWorkout, find: (template: string, title: 
       loggedKg: Math.max(0, s.weight_kg ?? 0),
       reps: cycles(gait(exercise, s), s),
       warmup: s.type === "warmup",
+      ...(exercise.guess ? { guess: true as const } : {}),
       ...(s.duration_seconds ? { seconds: s.duration_seconds } : {}),
       ...(s.distance_meters ? { meters: s.distance_meters } : {}),
     }));

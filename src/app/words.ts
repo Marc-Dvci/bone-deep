@@ -1,5 +1,6 @@
 import type { NamedSet } from "../core/convert";
-import type { Headline } from "../core/reading";
+import type { Headline, Hit } from "../core/reading";
+import type { Surprise } from "../core/surprise";
 import type { Site } from "../core/types";
 
 export const NAMES: Record<Site, string> = { spine: "Lower spine", hip: "Hips", shin: "Shins" };
@@ -29,16 +30,28 @@ export function ago(ms: number, now: number): string {
 /** The headline, for today or for the end of a past month. */
 export function sentence(h: Headline, end: number, past = false): string {
   if (h.kind === "empty") return "No workouts yet. Your skeleton lights up with the first one.";
-  if (h.kind === "all")
-    return past
-      ? "Your spine, hips and shins had all had a strong set in those two weeks."
-      : "Your spine, hips and shins have all had a strong set in the last two weeks.";
+  if (h.kind === "all") {
+    const who = h.shins ? "Your spine, hips and shins" : "Your spine and hips";
+    return `${who} ${past ? "had" : "have"} ${h.shins ? "all" : "both"} had a strong set in ${past ? "those" : "the last"} two weeks.`;
+  }
   const [who, many] = YOUR[h.site];
   const have = past ? "hadn't" : many ? "haven't" : "hasn't";
   return h.kind === "never"
     ? `${who} ${have} had one strong set ${past ? "by then" : "in this log"}.`
     : `${who} ${have} had a strong set for ${weeks(end - h.start)}.`;
 }
+
+const plain = (title: string): string => title.replace(/ \((.*)\)$/, "");
+const lower = (site: Site): string => NAMES[site].toLowerCase();
+
+/** What the bar doesn't tell: "Your 80 kg Bent Over Row loads your hips more than your 200 kg Leg Press." */
+export function surpriseText({ site, light, heavy }: Surprise, unit: Unit, past = false): string {
+  const name = ({ set }: Hit) => `${weight(set.loggedKg, unit)} ${plain(set.title)}`;
+  return `Your ${name(light)} ${past ? "loaded" : "loads"} your ${lower(site)} more than your ${name(heavy)}.`;
+}
+/** The same place on the page for a log without such a pair. */
+export const hardestText = ({ set, steps, site }: Hit & { site: Site }, unit: Unit, past = false): string =>
+  `Your ${set.loggedKg > 0 ? `${weight(set.loggedKg, unit)} ` : ""}${plain(set.title)} ${past ? "put" : "puts"} ${times(steps)} the force of a step on your ${lower(site)}.`;
 
 const COUNT = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
 export function weeks(ms: number): string {
